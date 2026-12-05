@@ -41,6 +41,8 @@ COPY --from=builder /app/prisma ./prisma
 COPY --from=builder /app/prisma ./prisma-image
 COPY --from=builder /app/scripts ./scripts
 COPY --from=builder /app/next.config.js ./next.config.js
+# Reference data (wards, constituencies, categories) read by scripts/seed-reference.mjs.
+COPY --from=builder /app/src/data ./src/data
 
 # public/ holds static assets and the uploads tree written at runtime by
 # /api/vegetation/photos. Omitting it previously 404'd every uploaded image.
@@ -52,4 +54,6 @@ RUN mkdir -p /app/public/uploads/greenery
 
 EXPOSE 3000
 
-CMD ["sh", "-c", "npx prisma db push --schema /app/prisma-image/schema.prisma --skip-generate && npm start"]
+# Startup: sync schema, add any missing reference data (insert-only, never overwrites; a failure
+# is logged but does not stop the app), then serve.
+CMD ["sh", "-c", "npx prisma db push --schema /app/prisma-image/schema.prisma --skip-generate && (node scripts/seed-reference.mjs || echo '[seed-reference] failed; continuing without it') && npm start"]
