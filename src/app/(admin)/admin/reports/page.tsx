@@ -5,6 +5,7 @@ import { StatusBadge } from '@/components/ui/Badge';
 import { Shield, RefreshCw, Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import { APP_BASE_PATH } from '@/lib/base-path';
+import WasteAnalysisPanel, { WasteAiSummary } from '@/components/admin/WasteAnalysisPanel';
 
 export default function AdminReportsPage() {
   const [reports, setReports] = useState<any[]>([]);
@@ -121,6 +122,9 @@ export default function AdminReportsPage() {
         </Link>
       </div>
 
+      {/* Shadow-mode AI scoreboard (renders nothing unless enabled on this environment) */}
+      <WasteAiSummary refreshKey={activeReport?.id ?? 'closed'} />
+
       {/* Filter Toolbar */}
       <div className="bg-slate-900 p-4 rounded-xl border border-slate-800 flex flex-wrap gap-4 text-xs">
         <div>
@@ -214,7 +218,7 @@ export default function AdminReportsPage() {
       {/* Action Workflow Modal */}
       {activeReport && (
         <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 text-white shadow-2xl space-y-5">
+          <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 text-white shadow-2xl space-y-5">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div>
                 <span className="text-xs font-mono font-bold text-emerald-400">{activeReport.publicReportId}</span>
@@ -222,6 +226,8 @@ export default function AdminReportsPage() {
               </div>
               <button onClick={() => setActiveReport(null)} className="text-slate-400 hover:text-white">✕</button>
             </div>
+
+            <WasteAnalysisPanel reportId={activeReport.id} citizenCategory={activeReport.category?.name ?? ''} />
 
             <div className="space-y-3 text-xs">
               <label className="font-semibold text-slate-300 block">Transition Status</label>
