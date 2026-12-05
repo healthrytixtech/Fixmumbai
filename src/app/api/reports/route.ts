@@ -6,6 +6,7 @@ import { db } from '@/lib/db';
 import { mapCoordinatesToCivicBoundary } from '@/lib/gis';
 import { generatePublicReportId } from '@/lib/id-generator';
 import { detectAndLinkDuplicate } from '@/lib/duplicate-detector';
+import { ensureDefaultCategories } from '@/lib/report-categories';
 import { scheduleWasteAnalysis } from '@/lib/waste-cv';
 
 export async function GET(req: NextRequest) {
@@ -77,6 +78,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Resolve valid Category from database (by ID, by name match, or first category fallback)
+    await ensureDefaultCategories();
     let categoryRecord = await db.category.findUnique({ where: { id: categoryId } });
     if (!categoryRecord) {
       categoryRecord = await db.category.findFirst({
