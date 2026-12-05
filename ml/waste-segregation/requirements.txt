@@ -1,0 +1,18 @@
+# Install torch/torchvision first from the matching index, e.g.
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128   (NVIDIA GPU)
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu     (CPU only)
+transformers>=4.49        # SigLIP 2 support
+huggingface_hub
+sentencepiece             # SigLIP tokenizer
+protobuf
+numpy
+pillow
+scikit-learn
+pyarrow
+requests
+tqdm
+fastapi
+uvicorn
+python-multipart
+pytest
+httpx                     # FastAPI TestClient
