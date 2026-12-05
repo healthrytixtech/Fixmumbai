@@ -1,0 +1,14 @@
+# Runtime-only deps for the inference container (torch is installed separately, CPU wheel).
+# Pinned: an unpinned rebuild on 2026-12-05 pulled opentelemetry-api 1.46.0, whose
+# get_logger() signature breaks FastAPI's built-in telemetry (every request -> HTTP 500).
+transformers==5.26.0
+huggingface_hub
+sentencepiece
+protobuf
+numpy
+pillow
+fastapi==0.165.1
+starlette==1.10.0
+opentelemetry-api==1.45.3
+uvicorn==0.55.0
+python-multipart

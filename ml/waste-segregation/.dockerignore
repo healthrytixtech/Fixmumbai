@@ -1,0 +1,7 @@
+.venv
+data
+artifacts/holdout
+artifacts/*.html
+**/__pycache__
+.pytest_cache
+tests

@@ -1,0 +1,32 @@
+# Waste-segregation sidecar for STAGING (shadow mode: the app does not call it yet).
+# Separate compose project on purpose: CI overwrites deploy/stage/compose.yml on every
+# deploy, and this service must never be able to take the app down with it.
+#
+# On the VPS:  $STAGE_DIR/waste-cv/{compose.yml,.env}   then   docker compose up -d
+services:
+  waste-cv:
+    image: waste-cv:${WASTE_CV_TAG:?set WASTE_CV_TAG in .env}
+    container_name: waste-cv-staging
+    restart: unless-stopped
+    environment:
+      WASTE_MODE: ${WASTE_MODE:-ensemble}
+    # Hard caps so inference can never starve the app or Postgres on the shared VPS.
+    cpus: "2"
+    mem_limit: 2g
+    read_only: true
+    tmpfs:
+      - /tmp
+    volumes:
+      # Read-only view of staging uploads, for offline batch review (scripts/predict.py).
+      - ${UPLOADS_DIR:?set UPLOADS_DIR in .env}:/uploads:ro
+      - ./out:/out
+    networks:
+      - app_network
+    # No published ports: reachable only from containers on app_network.
+    expose:
+      - "8000"
+
+networks:
+  app_network:
+    external: true
+    name: ${DOCKER_NETWORK:?set DOCKER_NETWORK in .env}

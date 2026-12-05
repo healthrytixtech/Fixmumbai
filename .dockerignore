@@ -45,3 +45,5 @@ public/uploads
 
 # deploy folder
 deploy/
+# ML prototype (own image, own build context; its .venv is several GB)
+ml/
