@@ -1,0 +1,9 @@
+[
+  { "name": "Garbage pile", "description": "Uncollected accumulated trash or refuse pile", "icon": "Trash2" },
+  { "name": "Overflowing garbage bin", "description": "Public bin overflowing with waste onto surrounding ground", "icon": "Container" },
+  { "name": "Open dumping", "description": "Unauthorized open dumping of household or commercial waste", "icon": "AlertTriangle" },
+  { "name": "Construction waste", "description": "Debris, concrete, plaster, sand, or building material dumped illegally", "icon": "Building2" },
+  { "name": "Illegal dumping", "description": "Bulk dumping by trucks or private vendors in non-designated zones", "icon": "Truck" },
+  { "name": "Sanitation issue", "description": "Public toilet cleanliness, drainage overflow, or foul odor", "icon": "Droplets" },
+  { "name": "Other civic issue", "description": "Other civic cleanliness and public amenity concerns", "icon": "HelpCircle" }
+]
