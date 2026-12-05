@@ -1,11 +1,53 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { Camera, MapPin, CheckCircle, ArrowRight, ArrowLeft, AlertCircle, Sparkles, X, Search, Building, ShieldAlert } from 'lucide-react';
+import { Camera, ImageUp, MapPin, CheckCircle, ArrowRight, ArrowLeft, AlertCircle, Sparkles, X, Search, Building, ShieldAlert } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { isLocationInMumbai, searchMumbaiPlaces, mapCoordinatesToCivicBoundary, MumbaiPlaceItem } from '@/lib/gis';
 import wardsData from '@/data/mumbai-wards.json';
 import { APP_BASE_PATH } from '@/lib/base-path';
+
+// Photos are re-encoded in the browser before upload: the API accepts only JPEG/PNG/WebP data
+// URLs up to 10 MB, while phones produce HEIC and 12+ MP files. Re-encoding also drops EXIF
+// metadata (including GPS) from the uploaded photo.
+const MAX_PHOTO_DIMENSION = 1600;
+const MAX_INPUT_BYTES = 30 * 1024 * 1024;
+
+async function fileToJpegDataUrl(file: File): Promise<string> {
+  let source: CanvasImageSource;
+  let width: number;
+  let height: number;
+  try {
+    // imageOrientation applies the EXIF rotation, so portrait phone photos stay upright.
+    const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    source = bitmap;
+    width = bitmap.width;
+    height = bitmap.height;
+  } catch {
+    const url = URL.createObjectURL(file);
+    try {
+      const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+        const el = new Image();
+        el.onload = () => resolve(el);
+        el.onerror = () => reject(new Error('unreadable'));
+        el.src = url;
+      });
+      source = img;
+      width = img.naturalWidth;
+      height = img.naturalHeight;
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+  const scale = Math.min(1, MAX_PHOTO_DIMENSION / Math.max(width, height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(width * scale);
+  canvas.height = Math.round(height * scale);
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('unreadable');
+  ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL('image/jpeg', 0.85);
+}
 
 const categories = [
   { id: '1', name: 'Garbage pile', icon: '🗑️', desc: 'Uncollected accumulated trash pile' },
@@ -55,11 +97,13 @@ export default function ReportingWizard() {
           setDbCategories(data.data.map((c: any) => ({
             id: c.id,
             name: c.name,
-            icon: c.icon === 'Trash2' ? '🗑️' : c.icon === 'Container' ? '🚮' : c.icon === 'AlertTriangle' ? '⚠️' : c.icon === 'Building2' ? '🏗️' : c.icon === 'Truck' ? '🚛' : '🚾',
+            icon: c.icon === 'Trash2' ? '🗑️' : c.icon === 'Container' ? '🚮' : c.icon === 'AlertTriangle' ? '⚠️' : c.icon === 'Building2' ? '🏗️' : c.icon === 'Truck' ? '🚛' : c.icon === 'HelpCircle' ? '🔧' : '🚾',
             desc: c.description
           })));
-          setCategoryId(data.data[0].id);
-          setSelectedCategory(data.data[0].name);
+          // Categories come back alphabetically; keep the most common one as the default.
+          const initial = data.data.find((c: any) => c.name === 'Garbage pile') ?? data.data[0];
+          setCategoryId(initial.id);
+          setSelectedCategory(initial.name);
         }
       })
       .catch(() => {});
@@ -126,21 +170,32 @@ export default function ReportingWizard() {
     }
   };
 
-  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+  const [photoProcessing, setPhotoProcessing] = useState(false);
+
+  const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const input = e.target;
+    const file = input.files?.[0];
+    input.value = ''; // allow picking the same file again after an error
     if (!file) return;
-    if (file.size > 10 * 1024 * 1024) {
-      setError('Photo file size must be under 10MB.');
+    if (file.type && !file.type.startsWith('image/')) {
+      setError('Please choose an image file (JPG, PNG, WebP or HEIC).');
       return;
     }
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      if (event.target?.result) {
-        setPhotoUrl(event.target.result as string);
-        setError(null);
-      }
-    };
-    reader.readAsDataURL(file);
+    if (file.size > MAX_INPUT_BYTES) {
+      setError('Photo file is too large. Please choose a photo under 30 MB.');
+      return;
+    }
+    if (isCameraActive) stopCamera();
+    setPhotoProcessing(true);
+    try {
+      setPhotoUrl(await fileToJpegDataUrl(file));
+      setError(null);
+      setCameraError(null);
+    } catch {
+      setError('This photo format could not be read by your browser. Please choose a JPG or PNG photo.');
+    } finally {
+      setPhotoProcessing(false);
+    }
   };
 
   // Mumbai Autocomplete & Geofence State
@@ -249,6 +304,15 @@ export default function ReportingWizard() {
 
   return (
     <div className="max-w-2xl mx-auto bg-white border border-slate-200 rounded-3xl shadow-xl p-6 sm:p-8 text-slate-900">
+      {/* Hidden input for choosing an existing photo from the device / gallery */}
+      <input
+        type="file"
+        ref={fileInputRef}
+        accept="image/*"
+        onChange={handleFileSelect}
+        className="hidden"
+      />
+
       {/* Hidden input for camera capture on mobile devices */}
       <input
         type="file"
@@ -286,10 +350,10 @@ export default function ReportingWizard() {
           <div>
             <h2 className="text-xl font-black text-slate-900 flex items-center gap-2">
               <Camera className="w-5 h-5 text-red-600" />
-              Capture Waste Photo
+              Add Waste Photo
             </h2>
             <p className="text-xs text-slate-500 mt-1">
-              Click a live photograph of the waste issue directly using your device camera.
+              Take a live photo with your camera, or upload one from your device.
             </p>
           </div>
 
@@ -329,6 +393,8 @@ export default function ReportingWizard() {
                   </button>
                 </div>
               </div>
+            ) : photoProcessing ? (
+              <div className="text-xs font-semibold text-slate-300">Preparing photo…</div>
             ) : photoUrl ? (
               <div className="relative w-full h-full group bg-slate-100">
                 <img src={photoUrl} alt="Evidence Preview" className="w-full h-full object-cover" />
@@ -338,7 +404,14 @@ export default function ReportingWizard() {
                     onClick={startCamera}
                     className="bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-5 py-2.5 rounded-full flex items-center gap-2 shadow-md scale-105 transition"
                   >
-                    <Camera className="w-4 h-4" /> Retake Photo with Camera
+                    <Camera className="w-4 h-4" /> Retake with Camera
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs px-5 py-2.5 rounded-full flex items-center gap-2 shadow-md transition"
+                  >
+                    <ImageUp className="w-4 h-4" /> Upload Another
                   </button>
                 </div>
               </div>
@@ -346,23 +419,33 @@ export default function ReportingWizard() {
               <div className="p-6 text-center space-y-3 bg-slate-50 w-full h-full flex flex-col items-center justify-center">
                 <Camera className="w-12 h-12 text-slate-400 mx-auto" />
                 <div>
-                  <div className="text-sm font-extrabold text-slate-800">No Photo Taken</div>
-                  <div className="text-xs text-slate-500 mt-0.5">Click the camera button below to take a live photo</div>
+                  <div className="text-sm font-extrabold text-slate-800">No Photo Yet</div>
+                  <div className="text-xs text-slate-500 mt-0.5">Take a live photo or upload one from your device below</div>
                 </div>
               </div>
             )}
           </div>
 
-          {/* Camera-Only Action Button */}
+          {/* Photo source buttons: live camera or upload from device */}
           {!isCameraActive && (
-            <div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <button
                 type="button"
                 onClick={startCamera}
+                disabled={photoProcessing}
                 className="w-full bg-red-600 hover:bg-red-700 text-white font-extrabold py-4 px-6 rounded-2xl flex items-center justify-center gap-2.5 shadow-lg shadow-red-600/25 text-sm transition active:scale-95"
               >
                 <Camera className="w-5 h-5" />
-                {photoUrl ? 'RETAKE PHOTO WITH CAMERA' : 'OPEN CAMERA & TAKE PHOTO'}
+                {photoUrl ? 'RETAKE WITH CAMERA' : 'TAKE PHOTO'}
+              </button>
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                disabled={photoProcessing}
+                className="w-full bg-white hover:bg-slate-50 text-slate-900 border-2 border-slate-300 font-extrabold py-4 px-6 rounded-2xl flex items-center justify-center gap-2.5 text-sm transition active:scale-95"
+              >
+                <ImageUp className="w-5 h-5" />
+                {photoProcessing ? 'PREPARING…' : 'UPLOAD FROM DEVICE'}
               </button>
             </div>
           )}
@@ -409,9 +492,9 @@ export default function ReportingWizard() {
               if (isCameraActive) stopCamera();
               setStep(2);
             }}
-            disabled={!photoUrl}
+            disabled={!photoUrl || photoProcessing}
             className={`w-full font-extrabold py-3.5 rounded-full shadow-md flex items-center justify-center gap-2 transition ${
-              photoUrl
+              photoUrl && !photoProcessing
                 ? 'bg-red-600 hover:bg-red-700 text-white shadow-red-600/25'
                 : 'bg-slate-200 text-slate-400 cursor-not-allowed'
             }`}
