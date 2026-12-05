@@ -6,6 +6,7 @@ import { db } from '@/lib/db';
 import { mapCoordinatesToCivicBoundary } from '@/lib/gis';
 import { generatePublicReportId } from '@/lib/id-generator';
 import { detectAndLinkDuplicate } from '@/lib/duplicate-detector';
+import { scheduleWasteAnalysis } from '@/lib/waste-cv';
 
 export async function GET(req: NextRequest) {
   try {
@@ -187,6 +188,10 @@ export async function POST(req: NextRequest) {
 
     // 6. Trigger automatic duplicate detection
     await detectAndLinkDuplicate(newReport.id, categoryId, latitude, longitude);
+
+    // 7. Shadow-mode AI waste segregation (staging only: no-op unless WASTE_CV_URL is set).
+    // Runs in the background after the report is saved; it cannot fail or slow the submission.
+    scheduleWasteAnalysis(newReport.id);
 
     return NextResponse.json({ success: true, data: newReport });
   } catch (error: any) {
