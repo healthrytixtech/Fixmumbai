@@ -1,0 +1,192 @@
+name: Deploy production
+
+# Manual, deliberate production deploy. Run it from the Actions tab:
+#   Actions -> Deploy production -> Run workflow -> enter a release tag (v1.2.3)
+# The same workflow is the rollback: enter an older tag.
+#
+# Nothing is rebuilt. The tag is resolved to a commit and the image that CI
+# already published for that commit (ghcr.io/.../fixmumbai:<sha>) is deployed.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to deploy (vX.Y.Z). Use an older tag to roll back."
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  packages: read
+
+# One prod deploy at a time; a queued run waits instead of cancelling a live one.
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash # bash -eo pipefail
+
+env:
+  IMAGE_REPO: ghcr.io/healthrytixtech/fixmumbai
+  # Only this GitHub user may deploy. Guards against accidents; anyone with write
+  # access can still edit this file, so it is not a security boundary on Free.
+  DEPLOY_ACTOR: Anantha-Shayan
+
+jobs:
+  deploy:
+    name: Deploy ${{ inputs.tag }} to production
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      TAG: ${{ inputs.tag }}
+      PROD_DIR: ${{ vars.PROD_DIR }}
+      PROD_HEALTH_URL: ${{ vars.PROD_HEALTH_URL }}
+      PG_CONTAINER: ${{ vars.PG_CONTAINER }}
+      PG_USER: ${{ vars.PG_USER }}
+      PG_DB: ${{ vars.PG_DB }}
+      SSH_TARGET: ${{ secrets.PROD_SSH_USER }}@${{ secrets.PROD_SSH_HOST }}
+
+    steps:
+      - name: Authorize and validate input
+        env:
+          ACTOR: ${{ github.actor }}
+          TRIGGERING_ACTOR: ${{ github.triggering_actor }}
+          REF: ${{ github.ref }}
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          [ "$REF" = "refs/heads/main" ] || fail "Run this workflow from the main branch (got $REF)."
+          [ "$ACTOR" = "$DEPLOY_ACTOR" ] || fail "$ACTOR is not allowed to deploy to production."
+          [ "$TRIGGERING_ACTOR" = "$DEPLOY_ACTOR" ] || fail "$TRIGGERING_ACTOR is not allowed to deploy to production."
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail "Tag must look like v1.2.3 (got '$TAG')."
+          for v in PROD_DIR PROD_HEALTH_URL PG_CONTAINER PG_USER PG_DB SSH_TARGET; do
+            [ -n "${!v}" ] && [ "${!v}" != "@" ] || fail "Missing required secret/variable for $v."
+          done
+
+      - name: Check out repository (full history and tags)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve tag to commit and verify it is on main
+        run: |
+          git fetch --force --tags origin
+          SHA=$(git rev-parse --verify "refs/tags/${TAG}^{commit}") \
+            || { echo "::error::Tag $TAG does not exist."; exit 1; }
+          git merge-base --is-ancestor "$SHA" origin/main \
+            || { echo "::error::$TAG ($SHA) is not on main, so it never passed CI."; exit 1; }
+          # Use the compose file as of the release, so a rollback gets its matching config.
+          git show "$SHA:deploy/prod/compose.yml" > "$RUNNER_TEMP/compose.yml" \
+            || { echo "::error::deploy/prod/compose.yml does not exist at $TAG."; exit 1; }
+          echo "SHA=$SHA" >> "$GITHUB_ENV"
+          echo "Deploying $TAG = $SHA"
+
+      - name: Verify the image exists in GHCR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker manifest inspect "$IMAGE_REPO:$SHA" > /dev/null \
+            || { echo "::error::No image $IMAGE_REPO:$SHA. CI never published it."; exit 1; }
+          echo "Image found: $IMAGE_REPO:$SHA"
+
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.PROD_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.PROD_SSH_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+          # Pinned host key, key-only auth, never prompt.
+          cat > ~/.ssh/config <<'CFG'
+          Host *
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            BatchMode yes
+            StrictHostKeyChecking yes
+            UserKnownHostsFile ~/.ssh/known_hosts
+          CFG
+
+      - name: Upload compose file (staged, not yet active)
+        run: scp "$RUNNER_TEMP/compose.yml" "$SSH_TARGET:$PROD_DIR/compose.yml.new"
+
+      - name: Back up database and deploy on VPS
+        run: |
+          ssh "$SSH_TARGET" \
+            "PROD_DIR='$PROD_DIR' PG_CONTAINER='$PG_CONTAINER' PG_USER='$PG_USER' PG_DB='$PG_DB' TAG='$TAG' IMAGE_TAG='$SHA' bash -se" \
+            <<'REMOTE' | tee "$RUNNER_TEMP/remote.log"
+          set -euo pipefail
+          cd "$PROD_DIR"
+
+          prev=$(grep -E '^IMAGE_TAG=' .env | cut -d= -f2- || true)
+          echo "PREVIOUS_IMAGE_TAG=${prev:-none}"
+          echo "NEW_IMAGE_TAG=$IMAGE_TAG"
+
+          # 1. Database backup. Any failure here aborts before prod is touched.
+          umask 077
+          mkdir -p "$HOME/backups"
+          ts=$(date +%Y-%m-%d-%H%M%S)
+          part="$HOME/backups/.prod-$ts.part"
+          out="$HOME/backups/prod-$ts-before-$TAG.dump"
+          docker exec "$PG_CONTAINER" pg_dump -U "$PG_USER" -Fc "$PG_DB" > "$part"
+          [ -s "$part" ] || { echo "Backup is empty"; exit 1; }
+          docker exec -i "$PG_CONTAINER" pg_restore -l < "$part" > /dev/null
+          mv "$part" "$out"
+          echo "BACKUP_FILE=$out ($(du -h "$out" | cut -f1))"
+          # Keep the 10 newest backups.
+          ls -1t "$HOME"/backups/prod-*.dump | tail -n +11 | xargs -r rm -f --
+
+          # 2. Pull first, using the staged compose file. If this fails, nothing has changed.
+          IMAGE_TAG="$IMAGE_TAG" docker compose -f compose.yml.new pull
+
+          # 3. Activate: keep the old compose file, swap in the new one, point .env at the new tag.
+          [ -f compose.yml ] && cp compose.yml compose.yml.prev
+          mv compose.yml.new compose.yml
+          if grep -qE '^IMAGE_TAG=' .env; then
+            sed -i "s/^IMAGE_TAG=.*/IMAGE_TAG=$IMAGE_TAG/" .env
+          else
+            printf '\nIMAGE_TAG=%s\n' "$IMAGE_TAG" >> .env
+          fi
+          docker compose up -d
+          REMOTE
+
+      - name: Wait for health check
+        run: |
+          for i in $(seq 1 24); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "$PROD_HEALTH_URL" || true)
+            echo "attempt $i: HTTP $code"
+            if [ "$code" = "200" ]; then
+              echo "Production responded 200"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Health check failed. Recent container logs follow."
+          ssh "$SSH_TARGET" "cd '$PROD_DIR' && docker compose logs --tail=100" || true
+          exit 1
+
+      - name: Verify the running container uses the expected image
+        run: |
+          running=$(ssh "$SSH_TARGET" "cd '$PROD_DIR' && docker inspect \"\$(docker compose ps -q | head -n1)\" --format '{{.Config.Image}}'")
+          echo "Running image: $running"
+          [ "$running" = "$IMAGE_REPO:$SHA" ] \
+            || { echo "::error::Expected $IMAGE_REPO:$SHA"; exit 1; }
+
+      - name: Job summary
+        if: always()
+        run: |
+          {
+            echo "### Production deploy: $TAG"
+            echo "- Result: **${{ job.status }}**"
+            echo "- Commit: \`${SHA:-unresolved}\`"
+            if [ -f "$RUNNER_TEMP/remote.log" ]; then
+              echo "- $(grep -m1 '^PREVIOUS_IMAGE_TAG=' "$RUNNER_TEMP/remote.log" | sed 's/^PREVIOUS_IMAGE_TAG=/Previous (rollback target): /')"
+              echo "- $(grep -m1 '^BACKUP_FILE=' "$RUNNER_TEMP/remote.log" | sed 's/^BACKUP_FILE=/Backup: /')"
+            fi
+            echo "- Roll back by running this workflow again with the previous release tag."
+          } >> "$GITHUB_STEP_SUMMARY"
