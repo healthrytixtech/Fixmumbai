@@ -4,3 +4,6 @@ artifacts/
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# internal engineering docs (not committed)
+docs/ML_PIPELINE.md
