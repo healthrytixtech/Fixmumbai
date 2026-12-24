@@ -33,13 +33,13 @@ type Analysis = {
 };
 
 const STREAMS: { key: string; label: string; bin: string; cls: string }[] = [
-  { key: 'wet', label: 'Wet', bin: 'Green bin', cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40' },
+  { key: 'wet', label: 'Wet', bin: 'Green bin', cls: 'bg-jade-500/15 text-jade-300 border-jade-500/40' },
   { key: 'dry', label: 'Dry', bin: 'Blue bin', cls: 'bg-sky-500/15 text-sky-300 border-sky-500/40' },
   { key: 'sanitary', label: 'Sanitary', bin: 'Wrapped, marked bag', cls: 'bg-pink-500/15 text-pink-300 border-pink-500/40' },
   { key: 'special_care', label: 'Special care', bin: 'Hazardous drop-off', cls: 'bg-amber-500/15 text-amber-300 border-amber-500/40' },
   { key: 'construction_debris', label: 'C&D debris', bin: 'C&D cell', cls: 'bg-orange-500/15 text-orange-300 border-orange-500/40' },
 ];
-const streamInfo = (k: string) => STREAMS.find((s) => s.key === k) ?? { key: k, label: k, bin: '', cls: 'bg-slate-800 text-slate-300 border-slate-700' };
+const streamInfo = (k: string) => STREAMS.find((s) => s.key === k) ?? { key: k, label: k, bin: '', cls: 'bg-surface-subtle text-ink-secondary border-hairline' };
 const pretty = (m: string) => m.replace(/_/g, ' ');
 const pct = (p: number | null | undefined) => (p == null ? '-' : `${Math.round(p * 100)}%`);
 
@@ -115,19 +115,19 @@ export default function WasteAnalysisPanel({ reportId, citizenCategory }: { repo
           </span>
         </div>
         {analysis && analysis.status !== 'PENDING' && (
-          <button onClick={run} disabled={running} className="text-slate-400 hover:text-white inline-flex items-center gap-1" title="Run the model again">
+          <button onClick={run} disabled={running} className="text-ink-muted hover:text-ink inline-flex items-center gap-1" title="Run the model again">
             <RefreshCw className={`w-3.5 h-3.5 ${running ? 'animate-spin' : ''}`} /> Re-run
           </button>
         )}
       </div>
-      <p className="text-[10px] text-slate-500">Not shown to citizens. Your review below is used to measure and improve the model.</p>
+      <p className="text-[10px] text-ink-muted">Not shown to citizens. Your review below is used to measure and improve the model.</p>
 
-      {enabled === null && <div className="text-slate-400">Loading…</div>}
+      {enabled === null && <div className="text-ink-muted">Loading…</div>}
       {error && <div className="text-rose-300">{error}</div>}
 
       {enabled && !analysis && (
         <div className="flex items-center justify-between gap-3">
-          <span className="text-slate-400">This report has not been analysed yet.</span>
+          <span className="text-ink-muted">This report has not been analysed yet.</span>
           <button onClick={run} disabled={running} className="bg-violet-500 hover:bg-violet-400 text-slate-950 font-bold px-3 py-1.5 rounded-lg">
             {running ? 'Analysing…' : 'Run AI analysis'}
           </button>
@@ -159,19 +159,19 @@ export default function WasteAnalysisPanel({ reportId, citizenCategory }: { repo
                 src={`${url}/photo`}
                 alt="Report photo"
                 onError={() => setPhotoOk(false)}
-                className="w-24 h-24 rounded-lg object-cover border border-slate-800"
+                className="w-24 h-24 rounded-lg object-cover border border-hairline"
               />
             ) : (
-              <div className="w-24 h-24 rounded-lg border border-slate-800 bg-slate-950" />
+              <div className="w-24 h-24 rounded-lg border border-hairline bg-surface-subtle" />
             )}
             <div className="space-y-2">
               <div>
                 {analysis.isWaste ? (
-                  <span className="text-emerald-300 font-semibold">Waste detected</span>
+                  <span className="text-jade-300 font-semibold">Waste detected</span>
                 ) : (
                   <span className="text-rose-300 font-semibold">No waste detected - possible invalid photo</span>
                 )}
-                <span className="text-slate-500"> · waste probability {pct(analysis.wasteProbability)}</span>
+                <span className="text-ink-muted"> · waste probability {pct(analysis.wasteProbability)}</span>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {analysis.streamsPresent.map((s) => (
@@ -180,20 +180,20 @@ export default function WasteAnalysisPanel({ reportId, citizenCategory }: { repo
                   </span>
                 ))}
                 {analysis.streamsPossible.map((s) => (
-                  <span key={s} className="border border-dashed border-slate-600 text-slate-400 rounded-md px-2 py-0.5" title="Possible (lower confidence)">
+                  <span key={s} className="border border-dashed border-hairline-strong text-ink-muted rounded-md px-2 py-0.5" title="Possible (lower confidence)">
                     {streamInfo(s).label}?
                   </span>
                 ))}
                 {analysis.isWaste && !analysis.streamsPresent.length && !analysis.streamsPossible.length && (
-                  <span className="text-slate-500">No stream above threshold</span>
+                  <span className="text-ink-muted">No stream above threshold</span>
                 )}
               </div>
               <div>
-                <span className="text-slate-500">Suggested category: </span>
-                <span className="text-white font-semibold">{analysis.suggestedCategory ?? '-'}</span>
+                <span className="text-ink-muted">Suggested category: </span>
+                <span className="text-ink font-semibold">{analysis.suggestedCategory ?? '-'}</span>
                 {analysis.suggestedCategory &&
                   (analysis.suggestedCategory === citizenCategory ? (
-                    <span className="text-emerald-400"> ✓ matches citizen</span>
+                    <span className="text-jade-400"> ✓ matches citizen</span>
                   ) : (
                     <span className="text-amber-300"> · citizen chose {citizenCategory}</span>
                   ))}
@@ -211,14 +211,14 @@ export default function WasteAnalysisPanel({ reportId, citizenCategory }: { repo
                   const maybe = analysis.materialsPossible.includes(m);
                   return (
                     <div key={m} className="grid grid-cols-[110px_1fr_34px] items-center gap-2">
-                      <span className={on ? 'text-white' : 'text-slate-400'}>{pretty(m)}</span>
-                      <div className="h-1.5 rounded bg-slate-800">
+                      <span className={on ? 'text-ink' : 'text-ink-muted'}>{pretty(m)}</span>
+                      <div className="h-1.5 rounded bg-surface-subtle">
                         <div
-                          className={`h-1.5 rounded ${on ? 'bg-emerald-500' : maybe ? 'bg-amber-500' : 'bg-slate-600'}`}
+                          className={`h-1.5 rounded ${on ? 'bg-jade-500' : maybe ? 'bg-amber-500' : 'bg-hairline-strong'}`}
                           style={{ width: `${Math.round(p * 100)}%` }}
                         />
                       </div>
-                      <span className="text-right text-slate-400">{pct(p)}</span>
+                      <span className="text-right text-ink-muted">{pct(p)}</span>
                     </div>
                   );
                 })}
@@ -233,7 +233,7 @@ export default function WasteAnalysisPanel({ reportId, citizenCategory }: { repo
 
           <ReviewBox url={url} analysis={analysis} onSaved={setAnalysis} />
 
-          <div className="text-[10px] text-slate-600 break-all">
+          <div className="text-[10px] text-ink-secondary break-all">
             {analysis.modelVersion} · {analysis.latencyMs != null ? `${analysis.latencyMs} ms` : ''}
           </div>
         </>
@@ -293,17 +293,17 @@ function ReviewBox({ url, analysis, onSaved }: { url: string; analysis: Analysis
   const review = analysis.review;
 
   return (
-    <div className="border-t border-slate-800 pt-3 space-y-2">
+    <div className="border-t border-hairline pt-3 space-y-2">
       {review && !verdict && (
         <div className="flex items-center justify-between gap-2">
-          <span className={review.verdict === 'CORRECT' ? 'text-emerald-300' : review.verdict === 'INCORRECT' ? 'text-rose-300' : 'text-amber-300'}>
+          <span className={review.verdict === 'CORRECT' ? 'text-jade-300' : review.verdict === 'INCORRECT' ? 'text-rose-300' : 'text-amber-300'}>
             Reviewed: {VERDICT_LABEL[review.verdict]}
             {review.correctedStreams && review.verdict !== 'CORRECT' && (
-              <span className="text-slate-400"> · actual: {review.correctedStreams.map((s) => streamInfo(s).label).join(', ') || 'none'}</span>
+              <span className="text-ink-muted"> · actual: {review.correctedStreams.map((s) => streamInfo(s).label).join(', ') || 'none'}</span>
             )}
-            <span className="text-slate-500"> · {review.reviewedBy}</span>
+            <span className="text-ink-muted"> · {review.reviewedBy}</span>
           </span>
-          <button onClick={() => start(review.verdict)} className="text-slate-400 hover:text-white">
+          <button onClick={() => start(review.verdict)} className="text-ink-muted hover:text-ink">
             Edit
           </button>
         </div>
@@ -311,8 +311,8 @@ function ReviewBox({ url, analysis, onSaved }: { url: string; analysis: Analysis
 
       {!review && !verdict && (
         <div className="flex items-center gap-2">
-          <span className="text-slate-400 mr-1">Is the AI right?</span>
-          <button disabled={saving} onClick={() => save('CORRECT')} className="inline-flex items-center gap-1 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10 rounded-lg px-2.5 py-1">
+          <span className="text-ink-muted mr-1">Is the AI right?</span>
+          <button disabled={saving} onClick={() => save('CORRECT')} className="inline-flex items-center gap-1 border border-jade-500/40 text-jade-300 hover:bg-jade-500/10 rounded-lg px-2.5 py-1">
             <ThumbsUp className="w-3.5 h-3.5" /> Correct
           </button>
           <button onClick={() => start('PARTLY_CORRECT')} className="border border-amber-500/40 text-amber-300 hover:bg-amber-500/10 rounded-lg px-2.5 py-1">
@@ -331,7 +331,7 @@ function ReviewBox({ url, analysis, onSaved }: { url: string; analysis: Analysis
               <button
                 key={v}
                 onClick={() => setVerdict(v)}
-                className={`rounded-lg px-2.5 py-1 border ${verdict === v ? 'border-violet-400 text-white bg-violet-500/20' : 'border-slate-700 text-slate-400'}`}
+                className={`rounded-lg px-2.5 py-1 border ${verdict === v ? 'border-violet-400 text-white bg-violet-500/20' : 'border-hairline text-ink-muted'}`}
               >
                 {VERDICT_LABEL[v]}
               </button>
@@ -339,7 +339,7 @@ function ReviewBox({ url, analysis, onSaved }: { url: string; analysis: Analysis
           </div>
           {verdict !== 'CORRECT' && (
             <>
-              <div className="text-slate-300 font-semibold">What is actually in the photo?</div>
+              <div className="text-ink-secondary font-semibold">What is actually in the photo?</div>
               <div className="flex flex-wrap gap-1.5">
                 {STREAMS.map((s) => {
                   const on = streams.includes(s.key);
@@ -347,7 +347,7 @@ function ReviewBox({ url, analysis, onSaved }: { url: string; analysis: Analysis
                     <button
                       key={s.key}
                       onClick={() => setStreams(on ? streams.filter((x) => x !== s.key) : [...streams, s.key])}
-                      className={`border rounded-md px-2 py-0.5 inline-flex items-center gap-1 ${on ? s.cls : 'border-slate-700 text-slate-500'}`}
+                      className={`border rounded-md px-2 py-0.5 inline-flex items-center gap-1 ${on ? s.cls : 'border-hairline text-ink-muted'}`}
                     >
                       {on ? <Check className="w-3 h-3" /> : <X className="w-3 h-3" />} {s.label}
                     </button>
@@ -357,7 +357,7 @@ function ReviewBox({ url, analysis, onSaved }: { url: string; analysis: Analysis
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-white"
+                className="w-full bg-surface-subtle border border-hairline rounded-lg p-2 text-ink"
               >
                 <option value="">Correct category (optional)</option>
                 {categories.map((c) => (
@@ -370,12 +370,12 @@ function ReviewBox({ url, analysis, onSaved }: { url: string; analysis: Analysis
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Notes (optional), e.g. 'bags hide food waste'"
-                className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-white"
+                className="w-full bg-surface-subtle border border-hairline rounded-lg p-2 text-ink"
               />
             </>
           )}
           <div className="flex gap-2">
-            <button onClick={() => setVerdict(null)} className="bg-slate-800 text-slate-300 rounded-lg px-3 py-1.5">
+            <button onClick={() => setVerdict(null)} className="bg-surface-subtle text-ink-secondary rounded-lg px-3 py-1.5">
               Cancel
             </button>
             <button disabled={saving} onClick={() => save(verdict)} className="bg-violet-500 hover:bg-violet-400 text-slate-950 font-bold rounded-lg px-3 py-1.5">
@@ -410,18 +410,18 @@ export function WasteAiSummary({ refreshKey }: { refreshKey?: string }) {
         <Bot className="w-4 h-4" /> AI waste segregation
         <span className="rounded-full border border-violet-400/40 px-2 py-0.5 text-[9px] uppercase tracking-wider text-violet-300">Shadow mode · staging</span>
       </span>
-      <span className="text-slate-300"><b className="text-white">{data.analysed}</b> analysed</span>
-      <span className="text-slate-300"><b className="text-white">{data.reviewed}</b> reviewed by admins</span>
-      <span className="text-slate-300">
-        marked correct: <b className="text-white">{data.correctRate == null ? '-' : pct(data.correctRate)}</b>
+      <span className="text-ink-secondary"><b className="text-ink">{data.analysed}</b> analysed</span>
+      <span className="text-ink-secondary"><b className="text-ink">{data.reviewed}</b> reviewed by admins</span>
+      <span className="text-ink-secondary">
+        marked correct: <b className="text-ink">{data.correctRate == null ? '-' : pct(data.correctRate)}</b>
         {data.reviewed > 0 && (
-          <span className="text-slate-500"> ({data.verdicts.CORRECT ?? 0} correct · {data.verdicts.PARTLY_CORRECT ?? 0} partly · {data.verdicts.INCORRECT ?? 0} wrong)</span>
+          <span className="text-ink-muted"> ({data.verdicts.CORRECT ?? 0} correct · {data.verdicts.PARTLY_CORRECT ?? 0} partly · {data.verdicts.INCORRECT ?? 0} wrong)</span>
         )}
       </span>
       {(data.failed > 0 || data.pending > 0) && (
         <span className="text-amber-300">{data.pending} pending · {data.failed} failed</span>
       )}
-      <span className="text-slate-500">Open a report&apos;s Action Workflow to see and review its AI result.</span>
+      <span className="text-ink-muted">Open a report&apos;s Action Workflow to see and review its AI result.</span>
     </div>
   );
 }

@@ -4,7 +4,7 @@
  * GreenExplorer — Main orchestrator for Green Density & Nature Intelligence Explorer.
  *
  * Premium Environmental Intelligence Dashboard:
- * - Clean white (#FFFFFF) page header with forest-green (#087F5B) accents.
+ * - Clean white (#FFFFFF) page header with forest-green (#1F7A5C) accents.
  * - Collapsible white left sidebar with accordion sections.
  * - Hero central map with floating white controls.
  * - Right intelligence panel with soft-green tabs.
@@ -42,10 +42,10 @@ const CitizenPhotoUpload = dynamic(() => import('./CitizenPhotoUpload'), { ssr: 
 const GreenMap = dynamic(() => import('./GreenMap'), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-full bg-[#F7F9F8] flex items-center justify-center">
-      <div className="flex flex-col items-center gap-3 text-[#64746B]">
-        <div className="w-9 h-9 rounded-full border-4 border-[#087F5B] border-t-transparent animate-spin" />
-        <span className="text-sm font-bold text-[#14231D]">Loading Geospatial Explorer…</span>
+    <div className="w-full h-full bg-surface-page flex items-center justify-center">
+      <div className="flex flex-col items-center gap-3 text-ink-secondary">
+        <div className="w-9 h-9 rounded-full border-4 border-jade border-t-transparent animate-spin" />
+        <span className="text-sm font-bold text-ink">Loading Geospatial Explorer…</span>
       </div>
     </div>
   ),
@@ -87,14 +87,14 @@ function CitySelector({ options, current, onSelect }: {
 }) {
   return (
     <div className="flex items-center gap-1.5 flex-shrink-0">
-      <label htmlFor="city-select" className="hidden sm:inline-block text-[10px] font-black uppercase tracking-wider text-[#64746B]">
+      <label htmlFor="city-select" className="hidden sm:inline-block text-[10px] font-black uppercase tracking-wider text-ink-secondary">
         City
       </label>
       <select
         id="city-select"
         value={current}
         onChange={(e) => onSelect(e.target.value as CityId)}
-        className="text-xs font-bold rounded-lg border border-[#E5EBE7] bg-white px-2 py-1 text-[#14231D] focus:outline-none focus:ring-2 focus:ring-[#087F5B] max-w-[130px] sm:max-w-none"
+        className="text-xs font-bold rounded-lg border border-hairline bg-surface-card px-2 py-1 text-ink focus:outline-none focus:ring-2 focus:ring-jade max-w-[130px] sm:max-w-none"
       >
         {options.map((o) => (
           <option key={o.id} value={o.id}>
@@ -235,24 +235,24 @@ function ExplorerBody({ cityId }: { cityId: CityId }) {
 
   return (
     <div
-      className="flex flex-col overflow-hidden select-none bg-[#F7F9F8] h-[calc(100dvh-56px)] sm:h-[calc(100dvh-64px)]"
+      className="flex flex-col overflow-hidden select-none bg-surface-page h-[calc(100dvh-56px)] sm:h-[calc(100dvh-64px)]"
     >
       {/* ── Premium White Header ────────────────────────────────────────────── */}
-      <header className="flex items-center justify-between px-3 sm:px-5 py-2 sm:py-2.5 bg-white border-b border-[#E5EBE7] flex-shrink-0 gap-2 sm:gap-3">
+      <header className="flex items-center justify-between px-3 sm:px-5 py-2 sm:py-2.5 bg-surface-card border-b border-hairline flex-shrink-0 gap-2 sm:gap-3">
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#087F5B] text-white flex items-center justify-center font-black shadow-sm text-xs sm:text-sm flex-shrink-0">
+          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-jade text-white flex items-center justify-center font-black shadow-sm text-xs sm:text-sm flex-shrink-0">
             🌿
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-1 sm:gap-2">
-              <h1 className="text-[13px] sm:text-base font-black text-[#14231D] leading-tight whitespace-nowrap">
+              <h1 className="text-[13px] sm:text-base font-black text-ink leading-tight whitespace-nowrap">
                 Green Density
               </h1>
-              <span className="bg-[#EAF7F0] text-[#087F5B] text-[9px] sm:text-[10px] font-black uppercase tracking-wider px-1.5 sm:px-2 py-0.5 rounded-full border border-[#087F5B]/20 flex-shrink-0">
+              <span className="bg-surface-positive text-signal-green text-[9px] sm:text-[10px] font-black uppercase tracking-wider px-1.5 sm:px-2 py-0.5 rounded-full border border-jade/20 flex-shrink-0">
                 Live
               </span>
             </div>
-            <p className="text-xs text-[#64746B] font-medium hidden sm:block truncate">
+            <p className="text-xs text-ink-secondary font-medium hidden sm:block truncate">
               Discover greener spaces across {city.name}
             </p>
           </div>
@@ -262,17 +262,17 @@ function ExplorerBody({ cityId }: { cityId: CityId }) {
         <div className="flex items-center gap-2 sm:gap-3 text-xs flex-shrink-0">
 
           {/* Status badge */}
-          <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#F7F9F8] border border-[#E5EBE7]">
+          <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-page border border-hairline">
             {isNdviProcessed ? (
               <span
                 className={`flex items-center gap-1.5 font-bold text-[11px] ${
-                  tiles?.coverageLimitedToPolygon ? 'text-amber-700' : 'text-[#087F5B]'
+                  tiles?.coverageLimitedToPolygon ? 'text-amber-700' : 'text-signal-green'
                 }`}
               >
                 {tiles?.coverageLimitedToPolygon ? (
                   <ShieldAlert className="w-3.5 h-3.5 text-amber-600" />
                 ) : (
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#087F5B]" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-signal-green" />
                 )}
                 {tiles?.coverageLimitedToPolygon
                   ? `Sentinel-2 NDVI \u00b7 partial coverage (${tiles?.polygonName ?? 'registered polygon'})`
@@ -292,10 +292,10 @@ function ExplorerBody({ cityId }: { cityId: CityId }) {
 
           <div className="text-right flex flex-col items-end">
             <CitySelector options={options} current={city.id} onSelect={selectCity} />
-            <p className="text-xs font-bold text-[#14231D] hidden sm:flex items-center gap-1 justify-end mt-1">
+            <p className="text-xs font-bold text-ink hidden sm:flex items-center gap-1 justify-end mt-1">
               <span>📍</span> {centre.name}
             </p>
-            <p className="text-[10.5px] text-[#64746B] font-mono hidden sm:block">
+            <p className="text-[10.5px] text-ink-secondary font-mono hidden sm:block">
               <Calendar className="w-3 h-3 inline mr-1" />
               Obs Date: {isNdviProcessed ? `${tiles?.observationStart}` : TODAY}
             </p>
@@ -340,7 +340,7 @@ function ExplorerBody({ cityId }: { cityId: CityId }) {
               <div
                 className={`p-2.5 sm:p-3 rounded-2xl border shadow-[0_8px_24px_rgba(0,0,0,0.12)] backdrop-blur-md transition-all animate-in fade-in slide-in-from-top-2 duration-200 select-text ${
                   geoNotice.type === 'INSIDE_CITY' || geoNotice.type === 'INSIDE_MUMBAI'
-                    ? 'bg-emerald-50/95 border-emerald-300 text-emerald-950'
+                    ? 'bg-jade-50/95 border-jade-300 text-jade-950'
                     : geoNotice.type === 'OUTSIDE_CITIES' || geoNotice.type === 'OUTSIDE_MUMBAI'
                     ? 'bg-amber-50/95 border-amber-300 text-amber-950'
                     : 'bg-rose-50/95 border-rose-300 text-rose-950'
@@ -348,7 +348,7 @@ function ExplorerBody({ cityId }: { cityId: CityId }) {
               >
                 <div className="flex items-start gap-2">
                   {geoNotice.type === 'INSIDE_CITY' || geoNotice.type === 'INSIDE_MUMBAI' ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-jade-600 shrink-0 mt-0.5" />
                   ) : (
                     <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                   )}
@@ -381,7 +381,7 @@ function ExplorerBody({ cityId }: { cityId: CityId }) {
                           selectCity(geoNotice.matchedCityId!);
                           clearGeoNotice();
                         }}
-                        className="mt-2 w-full py-1.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold rounded-xl transition shadow-sm"
+                        className="mt-2 w-full py-1.5 px-3 bg-jade-700 hover:bg-jade-800 text-white text-[11px] font-bold rounded-xl transition shadow-sm"
                       >
                         Switch to {geoNotice.cityName || geoNotice.matchedCityId} →
                       </button>
@@ -422,7 +422,7 @@ function ExplorerBody({ cityId }: { cityId: CityId }) {
         </div>
 
         {/* Right Intelligence Panel + Drawer — hidden below lg */}
-        <div className="relative hidden lg:flex w-[360px] flex-shrink-0 h-full overflow-hidden bg-white border-l border-[#E5EBE7]">
+        <div className="relative hidden lg:flex w-[360px] flex-shrink-0 h-full overflow-hidden bg-surface-card border-l border-hairline">
           <GreenRightPanel
             cityId={cityId}
             centre={centre}
@@ -461,7 +461,7 @@ function ExplorerBody({ cityId }: { cityId: CityId }) {
 
           {/* Detailed Space Drawer (Overlay inside panel container) */}
           {(detailLoading || selectedSpace) && (
-            <div className="absolute inset-0 z-30 bg-white">
+            <div className="absolute inset-0 z-30 bg-surface-card">
               <GreenDetailDrawer
                 space={selectedSpace}
                 loading={detailLoading}
@@ -483,7 +483,7 @@ function ExplorerBody({ cityId }: { cityId: CityId }) {
       </div>
 
       {/* ── Mobile Bottom Navigation (< lg) ─────────────────────────────────── */}
-      <nav className="lg:hidden flex-shrink-0 grid grid-cols-4 items-center bg-white border-t border-[#E5EBE7] px-1 py-1.5 safe-area-bottom shadow-[0_-2px_10px_rgba(0,0,0,0.04)]">
+      <nav className="lg:hidden flex-shrink-0 grid grid-cols-4 items-center bg-surface-card border-t border-hairline px-1 py-1.5 safe-area-bottom shadow-[0_-2px_10px_rgba(0,0,0,0.04)]">
         {([
           { id: 'map' as MobileView, label: 'Map', icon: Map },
           { id: 'explore' as MobileView, label: 'Explore', icon: Trees },
@@ -503,8 +503,8 @@ function ExplorerBody({ cityId }: { cityId: CityId }) {
               }}
               className={`w-full flex flex-col items-center justify-center min-h-[44px] py-1 px-1 rounded-xl transition-all ${
                 active
-                  ? 'text-[#087F5B] bg-[#EAF7F0]'
-                  : 'text-[#64746B] hover:text-[#14231D]'
+                  ? 'text-signal-green bg-surface-positive'
+                  : 'text-ink-secondary hover:text-ink'
               }`}
               aria-label={label}
             >
@@ -517,12 +517,12 @@ function ExplorerBody({ cityId }: { cityId: CityId }) {
 
       {/* ── Mobile Explore Bottom Sheet (< lg) ────────────────────────────────── */}
       {mobileView === 'explore' && (
-        <div className="lg:hidden fixed inset-x-0 bottom-[58px] z-[2000] max-h-[70vh] overflow-y-auto bg-white border-t border-[#E5EBE7] rounded-t-2xl shadow-[0_-4px_24px_rgba(0,0,0,0.14)] animate-fadeIn safe-area-bottom">
-          <div className="flex items-center justify-between px-4 py-3 border-b border-[#E5EBE7] sticky top-0 bg-white z-10">
-            <h2 className="text-sm font-black text-[#14231D]">Explore Green Spaces</h2>
+        <div className="lg:hidden fixed inset-x-0 bottom-[58px] z-[2000] max-h-[70vh] overflow-y-auto bg-surface-card border-t border-hairline rounded-t-2xl shadow-[0_-4px_24px_rgba(0,0,0,0.14)] animate-fadeIn safe-area-bottom">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-hairline sticky top-0 bg-surface-card z-10">
+            <h2 className="text-sm font-black text-ink">Explore Green Spaces</h2>
             <button
               onClick={() => setMobileView('map')}
-              className="text-[#64746B] hover:text-[#14231D] p-1.5 rounded-lg transition min-w-[44px] min-h-[44px] flex items-center justify-center"
+              className="text-ink-secondary hover:text-ink p-1.5 rounded-lg transition min-w-[44px] min-h-[44px] flex items-center justify-center"
               aria-label="Close explore sheet"
             >
               <X className="w-5 h-5" />
@@ -576,12 +576,12 @@ function ExplorerBody({ cityId }: { cityId: CityId }) {
 
       {/* ── Mobile Layers Bottom Sheet (< lg) ────────────────────────────────── */}
       {mobileView === 'layers' && (
-        <div className="lg:hidden fixed inset-x-0 bottom-[58px] z-[2000] max-h-[70vh] overflow-y-auto bg-white border-t border-[#E5EBE7] rounded-t-2xl shadow-[0_-4px_24px_rgba(0,0,0,0.14)] animate-fadeIn safe-area-bottom">
-          <div className="flex items-center justify-between px-4 py-3 border-b border-[#E5EBE7] sticky top-0 bg-white z-10">
-            <h2 className="text-sm font-black text-[#14231D]">Map Layers &amp; Overlays</h2>
+        <div className="lg:hidden fixed inset-x-0 bottom-[58px] z-[2000] max-h-[70vh] overflow-y-auto bg-surface-card border-t border-hairline rounded-t-2xl shadow-[0_-4px_24px_rgba(0,0,0,0.14)] animate-fadeIn safe-area-bottom">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-hairline sticky top-0 bg-surface-card z-10">
+            <h2 className="text-sm font-black text-ink">Map Layers &amp; Overlays</h2>
             <button
               onClick={() => setMobileView('map')}
-              className="text-[#64746B] hover:text-[#14231D] p-1.5 rounded-lg transition min-w-[44px] min-h-[44px] flex items-center justify-center"
+              className="text-ink-secondary hover:text-ink p-1.5 rounded-lg transition min-w-[44px] min-h-[44px] flex items-center justify-center"
               aria-label="Close layers sheet"
             >
               <X className="w-5 h-5" />
@@ -599,7 +599,7 @@ function ExplorerBody({ cityId }: { cityId: CityId }) {
 
       {/* ── Mobile Space Detail Full Drawer (< lg) ───────────────────────────── */}
       {(detailLoading || selectedSpace) && (
-        <div className="lg:hidden fixed inset-x-0 bottom-[58px] top-14 z-[2000] bg-white overflow-hidden flex flex-col shadow-[0_-4px_24px_rgba(0,0,0,0.18)] animate-fadeIn">
+        <div className="lg:hidden fixed inset-x-0 bottom-[58px] top-14 z-[2000] bg-surface-card overflow-hidden flex flex-col shadow-[0_-4px_24px_rgba(0,0,0,0.18)] animate-fadeIn">
           <GreenDetailDrawer
             space={selectedSpace}
             loading={detailLoading}
@@ -635,13 +635,13 @@ function ExplorerBody({ cityId }: { cityId: CityId }) {
         />
       )}
 
-      <footer className="hidden sm:flex flex-shrink-0 bg-white border-t border-[#E5EBE7] px-5 py-2.5 items-center justify-end text-xs text-[#64746B]">
+      <footer className="hidden sm:flex flex-shrink-0 bg-surface-card border-t border-hairline px-5 py-2.5 items-center justify-end text-xs text-ink-secondary">
         <div className="flex items-center gap-2">
           <span className="text-base" aria-hidden>
             ⬡
           </span>
           <div>
-            <p className="font-bold text-[#14231D] leading-tight">Hexagonal Grid</p>
+            <p className="font-bold text-ink leading-tight">Hexagonal Grid</p>
             <p className="text-[11px] leading-tight">100m Turf.js short-diameter cell analysis</p>
           </div>
         </div>

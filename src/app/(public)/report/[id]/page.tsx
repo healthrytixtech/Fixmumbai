@@ -62,9 +62,9 @@ export default function PublicReportDetailPage() {
 
   if (loading) {
     return (
-      <div className="max-w-4xl mx-auto px-4 py-20 text-center text-slate-500 space-y-3">
+      <div className="max-w-4xl mx-auto px-4 py-20 text-center text-ink-muted space-y-3">
         <div className="w-8 h-8 border-4 border-red-600 border-t-transparent rounded-full animate-spin mx-auto" />
-        <div className="text-sm font-bold text-slate-700">Loading Case File {reportId}...</div>
+        <div className="text-sm font-bold text-ink-secondary">Loading Case File {reportId}...</div>
       </div>
     );
   }
@@ -73,8 +73,8 @@ export default function PublicReportDetailPage() {
     return (
       <div className="max-w-xl mx-auto px-4 py-20 text-center space-y-4">
         <AlertTriangle className="w-12 h-12 text-rose-600 mx-auto" />
-        <h2 className="text-2xl font-black text-slate-900">Case File Not Found</h2>
-        <p className="text-xs text-slate-500 font-medium">{error || 'The requested public report ID does not exist.'}</p>
+        <h2 className="text-2xl font-black text-ink">Case File Not Found</h2>
+        <p className="text-xs text-ink-muted font-medium">{error || 'The requested public report ID does not exist.'}</p>
         <Link href="/map" className="inline-block bg-red-600 text-white text-xs font-bold px-6 py-2.5 rounded-full shadow-md">
           Return to Public Map
         </Link>
@@ -95,19 +95,19 @@ export default function PublicReportDetailPage() {
   }];
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 bg-white text-slate-900">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 bg-surface-card text-ink">
       {/* Top Breadcrumb & Share */}
       <div className="flex items-center justify-between">
-        <Link href="/map" className="text-xs text-slate-600 hover:text-red-600 font-bold flex items-center gap-1">
+        <Link href="/map" className="text-xs text-ink-secondary hover:text-red-600 font-bold flex items-center gap-1">
           <ArrowLeft className="w-4 h-4" /> Back to Public Map
         </Link>
 
         <div className="flex items-center gap-3">
           <button
             onClick={handleShare}
-            className="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3.5 py-1.5 rounded-full border border-slate-200 flex items-center gap-1.5 transition"
+            className="bg-surface-subtle hover:bg-hairline text-ink text-xs font-bold px-3.5 py-1.5 rounded-full border border-hairline flex items-center gap-1.5 transition"
           >
-            {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Share2 className="w-3.5 h-3.5 text-slate-600" />}
+            {copied ? <Check className="w-3.5 h-3.5 text-jade-600" /> : <Share2 className="w-3.5 h-3.5 text-ink-secondary" />}
             {copied ? 'Link Copied!' : 'Share Report'}
           </button>
 
@@ -118,12 +118,12 @@ export default function PublicReportDetailPage() {
       </div>
 
       {/* Main Case Header */}
-      <div className="bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200 space-y-4">
+      <div className="bg-surface-subtle p-6 sm:p-8 rounded-3xl border border-hairline space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="space-y-1">
             <span className="text-xs font-black text-red-600 uppercase tracking-wider">{report.category.name}</span>
-            <h1 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">{report.locality}</h1>
-            <div className="text-xs text-slate-500 font-semibold pt-1">
+            <h1 className="text-2xl sm:text-4xl font-black text-ink tracking-tight">{report.locality}</h1>
+            <div className="text-xs text-ink-muted font-semibold pt-1">
               Reported on {new Date(report.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
             </div>
           </div>
@@ -133,25 +133,25 @@ export default function PublicReportDetailPage() {
           </div>
         </div>
 
-        <p className="text-sm text-slate-800 leading-relaxed bg-white p-4 rounded-2xl border border-slate-200 font-medium">
+        <p className="text-sm text-ink leading-relaxed bg-surface-card p-4 rounded-2xl border border-hairline font-medium">
           &quot;{report.description}&quot;
         </p>
 
         {/* Verification Alert Callout */}
         {['RESOLUTION_SUBMITTED', 'IN_PROGRESS'].includes(report.status) && (
-          <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="p-4 bg-jade-50 border border-jade-200 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-0.5">
-              <div className="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+              <div className="text-xs font-bold text-jade-900 flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-jade-600" />
                 Citizen Ground Verification Active
               </div>
-              <p className="text-[11px] text-slate-600 font-medium">
+              <p className="text-[11px] text-ink-secondary font-medium">
                 Were you at this location? Confirm if the cleanup was actually completed.
               </p>
             </div>
             <button
               onClick={() => setShowVerificationModal(true)}
-              className="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-4 py-2.5 rounded-full shrink-0 shadow-md"
+              className="bg-jade-700 hover:bg-jade-800 text-white font-extrabold text-xs px-4 py-2.5 rounded-full shrink-0 shadow-md"
             >
               Verify Ground Resolution
             </button>
@@ -161,7 +161,7 @@ export default function PublicReportDetailPage() {
 
       {/* Photo Evidence & Resolution Slider */}
       <div className="space-y-4">
-        <h2 className="text-xl font-black text-slate-900 flex items-center gap-2">
+        <h2 className="text-xl font-black text-ink flex items-center gap-2">
           <Shield className="w-5 h-5 text-red-600" />
           Cleanliness Evidence Photo
         </h2>
@@ -172,7 +172,7 @@ export default function PublicReportDetailPage() {
             afterImage={latestEvidence.afterImagePath}
           />
         ) : (
-          <div className="aspect-video max-h-96 rounded-3xl overflow-hidden border border-slate-200 bg-slate-100 shadow-md">
+          <div className="aspect-video max-h-96 rounded-3xl overflow-hidden border border-hairline bg-surface-subtle shadow-md">
             <img
               src={report.photos[0]?.storagePath || 'https://images.unsplash.com/photo-1530587191325-3db32d826c18?w=800&auto=format&fit=crop&q=60'}
               alt="Evidence photo"
@@ -184,7 +184,7 @@ export default function PublicReportDetailPage() {
 
       {/* Report Location GIS Map */}
       <div className="space-y-3">
-        <h2 className="text-xl font-black text-slate-900 flex items-center gap-2">
+        <h2 className="text-xl font-black text-ink flex items-center gap-2">
           <MapPin className="w-5 h-5 text-red-600" /> Exact Location Map
         </h2>
         <MumbaiMap
@@ -197,60 +197,60 @@ export default function PublicReportDetailPage() {
 
       {/* Geographic Boundary Hierarchy */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-1">
-          <div className="text-slate-500 text-xs font-bold flex items-center gap-1.5">
+        <div className="bg-surface-subtle p-5 rounded-2xl border border-hairline space-y-1">
+          <div className="text-ink-muted text-xs font-bold flex items-center gap-1.5">
             <Building2 className="w-4 h-4 text-red-600" /> BMC Administrative Ward
           </div>
-          <div className="text-base font-black text-slate-900">
+          <div className="text-base font-black text-ink">
             Ward {report.bmcWard?.wardCode || 'N/A'} ({report.bmcWard?.regionZone || 'Mumbai'})
           </div>
-          <p className="text-xs text-slate-500 font-medium">{report.bmcWard?.wardName}</p>
+          <p className="text-xs text-ink-muted font-medium">{report.bmcWard?.wardName}</p>
         </div>
 
-        <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-1">
-          <div className="text-slate-500 text-xs font-bold flex items-center gap-1.5">
+        <div className="bg-surface-subtle p-5 rounded-2xl border border-hairline space-y-1">
+          <div className="text-ink-muted text-xs font-bold flex items-center gap-1.5">
             <MapPin className="w-4 h-4 text-amber-600" /> Assembly Constituency
           </div>
-          <div className="text-base font-black text-slate-900">
+          <div className="text-base font-black text-ink">
             {report.assemblyConstituency ? `${report.assemblyConstituency.acNumber} - ${report.assemblyConstituency.acName}` : 'N/A'}
           </div>
-          <div className="text-xs text-slate-500 font-medium">
+          <div className="text-xs text-ink-muted font-medium">
             MLA: {report.assemblyConstituency?.representatives?.[0]?.name || 'N/A'}
           </div>
         </div>
 
-        <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-1">
-          <div className="text-slate-500 text-xs font-bold flex items-center gap-1.5">
+        <div className="bg-surface-subtle p-5 rounded-2xl border border-hairline space-y-1">
+          <div className="text-ink-muted text-xs font-bold flex items-center gap-1.5">
             <User className="w-4 h-4 text-purple-600" /> Parliamentary Constituency
           </div>
-          <div className="text-base font-black text-slate-900">
+          <div className="text-base font-black text-ink">
             {report.parliamentaryConstituency ? `${report.parliamentaryConstituency.pcNumber} - ${report.parliamentaryConstituency.pcName}` : 'N/A'}
           </div>
-          <div className="text-xs text-slate-500 font-medium">
+          <div className="text-xs text-ink-muted font-medium">
             MP: {report.parliamentaryConstituency?.representatives?.[0]?.name || 'N/A'}
           </div>
         </div>
       </div>
 
       {/* Case Timeline */}
-      <div className="bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200 space-y-4">
-        <h2 className="text-xl font-black text-slate-900 flex items-center gap-2">
+      <div className="bg-surface-subtle p-6 sm:p-8 rounded-3xl border border-hairline space-y-4">
+        <h2 className="text-xl font-black text-ink flex items-center gap-2">
           <Clock className="w-5 h-5 text-red-600" />
           Report Timeline
         </h2>
 
-        <div className="relative pl-6 border-l-2 border-slate-300 space-y-6">
+        <div className="relative pl-6 border-l-2 border-hairline-strong space-y-6">
           {report.timelineEvents.map((evt: any) => (
             <div key={evt.id} className="relative group">
-              <div className="absolute -left-[31px] top-0 w-4 h-4 rounded-full bg-white border-2 border-red-600 shadow-sm" />
+              <div className="absolute -left-[31px] top-0 w-4 h-4 rounded-full bg-surface-card border-2 border-red-600 shadow-sm" />
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-black text-red-600 uppercase font-mono">{evt.eventType}</span>
-                  <span className="text-[10px] text-slate-500 font-mono font-semibold">
+                  <span className="text-[10px] text-ink-muted font-mono font-semibold">
                     {new Date(evt.timestamp).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}
                   </span>
                 </div>
-                <p className="text-xs text-slate-700 font-medium">{evt.description}</p>
+                <p className="text-xs text-ink-secondary font-medium">{evt.description}</p>
               </div>
             </div>
           ))}

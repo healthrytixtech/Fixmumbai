@@ -4,7 +4,7 @@
  * CitizenPhotoUpload — Modal for submitting citizen greenery photographs.
  *
  * Design features:
- * - Premium white modal with clean soft-green accents (#EAF7F0, #087F5B).
+ * - Premium white modal with clean soft-green accents (#E6F4EF, #1F7A5C).
  * - Clear tabs: Take a Photo (live camera stream or native mobile capture) vs Upload Photo (drag & drop).
  * - Supports modal overlay mode (with backdrop) and embedded drawer mode.
  * - Form validation: file size, file types, consent checkbox, description.
@@ -299,18 +299,18 @@ export default function CitizenPhotoUpload({
   }, [selectedFile, consentGiven, description, category, defaultLat, defaultLon, greenSpaceId, onSuccess]);
 
   const content = (
-    <div className="w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl border-t sm:border border-[#E5EBE7] flex flex-col h-[94dvh] sm:h-auto sm:max-h-[88vh] overflow-hidden text-[#14231D] animate-fadeIn">
+    <div className="w-full sm:max-w-lg bg-surface-card rounded-t-3xl sm:rounded-3xl shadow-2xl border-t sm:border border-hairline flex flex-col h-[94dvh] sm:h-auto sm:max-h-[88vh] overflow-hidden text-ink animate-fadeIn">
       {/* ── 1. Modal Header ─────────────────────────────────────────────────── */}
-      <div className="flex items-center justify-between px-4 sm:px-5 py-3 sm:py-3.5 border-b border-[#E5EBE7] bg-white flex-shrink-0">
+      <div className="flex items-center justify-between px-4 sm:px-5 py-3 sm:py-3.5 border-b border-hairline bg-surface-card flex-shrink-0">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-8 h-8 rounded-xl bg-[#EAF7F0] text-[#087F5B] flex items-center justify-center font-bold flex-shrink-0">
+          <div className="w-8 h-8 rounded-xl bg-surface-positive text-signal-green flex items-center justify-center font-bold flex-shrink-0">
             <Camera className="w-4 h-4" />
           </div>
           <div className="min-w-0">
-            <h3 className="font-black text-sm text-[#14231D] leading-tight truncate">
+            <h3 className="font-black text-sm text-ink leading-tight truncate">
               Add Photo Evidence
             </h3>
-            <p className="text-[11px] text-[#64746B] truncate">
+            <p className="text-[11px] text-ink-secondary truncate">
               Contribute verified visual evidence of Mumbai greenery
             </p>
           </div>
@@ -318,7 +318,7 @@ export default function CitizenPhotoUpload({
         <button
           type="button"
           onClick={handleClose}
-          className="p-1.5 rounded-xl hover:bg-slate-100 text-[#64746B] hover:text-[#14231D] transition-colors min-w-[36px] min-h-[36px] flex items-center justify-center"
+          className="p-1.5 rounded-xl hover:bg-surface-subtle text-ink-secondary hover:text-ink transition-colors min-w-[36px] min-h-[36px] flex items-center justify-center"
           aria-label="Close photo upload"
         >
           <X className="w-5 h-5" />
@@ -328,14 +328,14 @@ export default function CitizenPhotoUpload({
       {/* ── Success State ─────────────────────────────────────────────────── */}
       {uploadState.status === 'success' && (
         <div className="flex-1 flex flex-col items-center justify-center p-8 gap-4 text-center">
-          <div className="w-16 h-16 rounded-full bg-[#EAF7F0] flex items-center justify-center text-[#087F5B]">
+          <div className="w-16 h-16 rounded-full bg-surface-positive flex items-center justify-center text-signal-green">
             <CheckCircle2 className="w-10 h-10" />
           </div>
           <div className="space-y-1">
-            <h4 className="text-base font-black text-[#14231D]">Photo Submitted!</h4>
-            <p className="text-xs text-[#64746B] max-w-xs">{uploadState.message}</p>
+            <h4 className="text-base font-black text-ink">Photo Submitted!</h4>
+            <p className="text-xs text-ink-secondary max-w-xs">{uploadState.message}</p>
           </div>
-          <div className="bg-[#EAF7F0] border border-[#087F5B]/30 rounded-2xl p-3 text-xs text-[#087F5B] max-w-xs text-center font-medium">
+          <div className="bg-surface-positive border border-jade/30 rounded-2xl p-3 text-xs text-signal-green max-w-xs text-center font-medium">
             📋 Your photo is in the review queue and will appear on the map once verified.
           </div>
         </div>
@@ -345,13 +345,13 @@ export default function CitizenPhotoUpload({
       {uploadState.status !== 'success' && (
         <div className="flex-1 overflow-y-auto px-4 sm:px-5 py-3.5 sm:py-4 space-y-3.5 sm:space-y-4 overscroll-contain">
           {/* 2. Location information and coordinates */}
-          <div className="bg-[#EAF7F0] border border-[#087F5B]/20 rounded-2xl p-3 flex items-start gap-2.5">
-            <MapPin className="w-4 h-4 text-[#087F5B] flex-shrink-0 mt-0.5" />
+          <div className="bg-surface-positive border border-jade/20 rounded-2xl p-3 flex items-start gap-2.5">
+            <MapPin className="w-4 h-4 text-signal-green flex-shrink-0 mt-0.5" />
             <div className="min-w-0">
-              <p className="text-xs font-bold text-[#14231D] truncate">
+              <p className="text-xs font-bold text-ink truncate">
                 {greenSpaceName || 'Mumbai Green Location'}
               </p>
-              <p className="text-[11px] text-[#087F5B] font-mono mt-0.5">
+              <p className="text-[11px] text-signal-green font-mono mt-0.5">
                 {defaultLat.toFixed(5)}, {defaultLon.toFixed(5)}
               </p>
             </div>
@@ -359,7 +359,7 @@ export default function CitizenPhotoUpload({
 
           {/* 3. Take Photo and Upload File controls */}
           {!selectedFile && (
-            <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#F7F9F8] border border-[#E5EBE7] rounded-2xl">
+            <div className="grid grid-cols-2 gap-1.5 p-1 bg-surface-page border border-hairline rounded-2xl">
               <button
                 type="button"
                 onClick={() => {
@@ -368,8 +368,8 @@ export default function CitizenPhotoUpload({
                 }}
                 className={`flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-bold transition-all min-h-[40px] ${
                   activeMode === 'camera'
-                    ? 'bg-white text-[#087F5B] shadow-xs border border-[#E5EBE7]'
-                    : 'text-[#64746B] hover:text-[#14231D]'
+                    ? 'bg-surface-card text-signal-green shadow-xs border border-hairline'
+                    : 'text-ink-secondary hover:text-ink'
                 }`}
               >
                 <Camera className="w-3.5 h-3.5" />
@@ -384,8 +384,8 @@ export default function CitizenPhotoUpload({
                 }}
                 className={`flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-bold transition-all min-h-[40px] ${
                   activeMode === 'upload'
-                    ? 'bg-white text-[#087F5B] shadow-xs border border-[#E5EBE7]'
-                    : 'text-[#64746B] hover:text-[#14231D]'
+                    ? 'bg-surface-card text-signal-green shadow-xs border border-hairline'
+                    : 'text-ink-secondary hover:text-ink'
                 }`}
               >
                 <Upload className="w-3.5 h-3.5" />
@@ -421,7 +421,7 @@ export default function CitizenPhotoUpload({
                     <button
                       type="button"
                       onClick={capturePhoto}
-                      className="px-5 py-2.5 bg-[#087F5B] hover:bg-[#076B4D] active:scale-95 text-white rounded-full text-xs font-black flex items-center gap-2 shadow-lg transition min-h-[40px]"
+                      className="px-5 py-2.5 bg-jade hover:bg-[#19624A] active:scale-95 text-white rounded-full text-xs font-black flex items-center gap-2 shadow-lg transition min-h-[40px]"
                     >
                       <Camera className="w-4 h-4" /> Capture Photo
                     </button>
@@ -429,27 +429,27 @@ export default function CitizenPhotoUpload({
                 </div>
               ) : activeMode === 'camera' ? (
                 /* Camera Prompt State */
-                <div className="border-2 border-dashed border-[#087F5B]/30 rounded-2xl p-6 text-center bg-[#EAF7F0]/30 w-full aspect-[3/4] max-h-[320px] flex flex-col items-center justify-center">
-                  <div className="w-14 h-14 rounded-2xl bg-white border border-[#E5EBE7] flex items-center justify-center mb-3 text-[#087F5B] shadow-sm">
+                <div className="border-2 border-dashed border-jade/30 rounded-2xl p-6 text-center bg-surface-positive/30 w-full aspect-[3/4] max-h-[320px] flex flex-col items-center justify-center">
+                  <div className="w-14 h-14 rounded-2xl bg-surface-card border border-hairline flex items-center justify-center mb-3 text-signal-green shadow-sm">
                     <Camera className="w-7 h-7" />
                   </div>
-                  <p className="text-xs font-black text-[#14231D]">
+                  <p className="text-xs font-black text-ink">
                     Portrait Camera
                   </p>
-                  <p className="text-[11px] text-[#64746B] mt-1 max-w-[220px]">
+                  <p className="text-[11px] text-ink-secondary mt-1 max-w-[220px]">
                     Take a live vertical photo of greenery for verified civic mapping
                   </p>
                   <button
                     type="button"
                     onClick={startCamera}
-                    className="mt-4 px-5 py-2.5 bg-[#087F5B] hover:bg-[#076B4D] active:scale-95 text-white rounded-full text-xs font-black flex items-center gap-2 shadow-sm transition min-h-[40px]"
+                    className="mt-4 px-5 py-2.5 bg-jade hover:bg-[#19624A] active:scale-95 text-white rounded-full text-xs font-black flex items-center gap-2 shadow-sm transition min-h-[40px]"
                   >
                     <Camera className="w-4 h-4" /> Open Camera
                   </button>
                   <button
                     type="button"
                     onClick={() => cameraInputRef.current?.click()}
-                    className="text-[11px] font-bold text-[#087F5B] hover:underline mt-2.5"
+                    className="text-[11px] font-bold text-signal-green hover:underline mt-2.5"
                   >
                     Or use device camera app
                   </button>
@@ -460,15 +460,15 @@ export default function CitizenPhotoUpload({
                   onDrop={handleDrop}
                   onDragOver={(e) => e.preventDefault()}
                   onClick={() => fileInputRef.current?.click()}
-                  className="border-2 border-dashed border-[#E5EBE7] hover:border-[#087F5B] rounded-2xl p-6 text-center cursor-pointer bg-[#F7F9F8] hover:bg-[#EAF7F0]/30 transition group min-h-[160px] flex flex-col items-center justify-center"
+                  className="border-2 border-dashed border-hairline hover:border-jade rounded-2xl p-6 text-center cursor-pointer bg-surface-page hover:bg-surface-positive/30 transition group min-h-[160px] flex flex-col items-center justify-center"
                 >
-                  <div className="w-12 h-12 rounded-2xl bg-white border border-[#E5EBE7] flex items-center justify-center mx-auto mb-2 text-[#087F5B] group-hover:scale-105 transition-transform">
+                  <div className="w-12 h-12 rounded-2xl bg-surface-card border border-hairline flex items-center justify-center mx-auto mb-2 text-signal-green group-hover:scale-105 transition-transform">
                     <ImageIcon className="w-6 h-6" />
                   </div>
-                  <p className="text-xs font-bold text-[#14231D]">
+                  <p className="text-xs font-bold text-ink">
                     Click to browse or drag and drop photo
                   </p>
-                  <p className="text-[11px] text-[#64746B] mt-0.5">
+                  <p className="text-[11px] text-ink-secondary mt-0.5">
                     JPEG, PNG, WebP · Up to {MAX_SIZE_MB} MB
                   </p>
                 </div>
@@ -500,7 +500,7 @@ export default function CitizenPhotoUpload({
           ) : (
             /* Selected File Portrait Preview */
             <div className="space-y-2">
-              <div className="relative rounded-2xl overflow-hidden border border-[#E5EBE7] w-full aspect-[3/4] max-h-[340px] sm:max-h-[360px] bg-slate-950 flex items-center justify-center shadow-inner">
+              <div className="relative rounded-2xl overflow-hidden border border-hairline w-full aspect-[3/4] max-h-[340px] sm:max-h-[360px] bg-surface-subtle flex items-center justify-center shadow-inner">
                 <img
                   src={previewUrl!}
                   alt="Photo preview"
@@ -516,7 +516,7 @@ export default function CitizenPhotoUpload({
                 </button>
                 <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-3 text-white text-[11px] flex justify-between items-end">
                   <span className="truncate max-w-[200px] font-medium">{selectedFile.name}</span>
-                  <span className="font-mono text-[10px] text-slate-300">
+                  <span className="font-mono text-[10px] text-ink-secondary">
                     {(selectedFile.size / 1024).toFixed(0)} KB
                   </span>
                 </div>
@@ -525,14 +525,14 @@ export default function CitizenPhotoUpload({
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="text-xs font-bold text-[#087F5B] hover:underline"
+                  className="text-xs font-bold text-signal-green hover:underline"
                 >
                   Choose different photo
                 </button>
                 <button
                   type="button"
                   onClick={clearFile}
-                  className="text-xs font-bold text-slate-400 hover:text-slate-600"
+                  className="text-xs font-bold text-ink-muted hover:text-ink-secondary"
                 >
                   Remove
                 </button>
@@ -551,7 +551,7 @@ export default function CitizenPhotoUpload({
           <div>
             <label
               htmlFor="evidence-category"
-              className="text-[10.5px] font-bold text-[#64746B] uppercase tracking-wider block mb-1.5"
+              className="text-[10.5px] font-bold text-ink-secondary uppercase tracking-wider block mb-1.5"
             >
               Greenery Category
             </label>
@@ -559,7 +559,7 @@ export default function CitizenPhotoUpload({
               id="evidence-category"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full bg-white border border-[#E5EBE7] rounded-xl px-3 py-2.5 text-xs font-bold text-[#14231D] focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
+              className="w-full bg-surface-card border border-hairline rounded-xl px-3 py-2.5 text-xs font-bold text-ink focus:outline-none focus:ring-2 focus:ring-jade"
             >
               {CATEGORIES.map((c) => (
                 <option key={c.value} value={c.value}>
@@ -574,11 +574,11 @@ export default function CitizenPhotoUpload({
             <div className="flex justify-between items-center mb-1.5">
               <label
                 htmlFor="evidence-description"
-                className="text-[10.5px] font-bold text-[#64746B] uppercase tracking-wider"
+                className="text-[10.5px] font-bold text-ink-secondary uppercase tracking-wider"
               >
-                Description <span className="font-normal text-slate-400">(optional)</span>
+                Description <span className="font-normal text-ink-muted">(optional)</span>
               </label>
-              <span className="text-[10px] text-[#64746B] font-mono">
+              <span className="text-[10px] text-ink-secondary font-mono">
                 {description.length}/500
               </span>
             </div>
@@ -588,13 +588,13 @@ export default function CitizenPhotoUpload({
               onChange={(e) => setDescription(e.target.value.slice(0, 500))}
               placeholder="e.g. 'Dense tree canopy and lit walkway inside Priyadarshini Park'"
               rows={2}
-              className="w-full bg-white border border-[#E5EBE7] rounded-xl p-2.5 text-xs text-[#14231D] focus:outline-none focus:ring-2 focus:ring-[#087F5B] resize-none"
+              className="w-full bg-surface-card border border-hairline rounded-xl p-2.5 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-jade resize-none"
             />
           </div>
 
           {/* Transparency note */}
-          <div className="bg-[#F7F9F8] border border-[#E5EBE7] rounded-xl p-3 text-[11px] text-[#64746B] space-y-1">
-            <p className="font-bold text-[#14231D]">Civic Evidence Guidelines</p>
+          <div className="bg-surface-page border border-hairline rounded-xl p-3 text-[11px] text-ink-secondary space-y-1">
+            <p className="font-bold text-ink">Civic Evidence Guidelines</p>
             <ul className="list-disc list-inside space-y-0.5 text-[10.5px]">
               <li>Photos are reviewed before being published on the map.</li>
               <li>Only genuine open greenery and public parks are accepted.</li>
@@ -608,9 +608,9 @@ export default function CitizenPhotoUpload({
               type="checkbox"
               checked={consentGiven}
               onChange={(e) => setConsentGiven(e.target.checked)}
-              className="mt-0.5 w-4 h-4 accent-[#087F5B] rounded cursor-pointer shrink-0"
+              className="mt-0.5 w-4 h-4 accent-jade rounded cursor-pointer shrink-0"
             />
-            <span className="text-[11px] text-[#64746B] leading-snug">
+            <span className="text-[11px] text-ink-secondary leading-snug">
               I confirm this photo shows real greenery in Mumbai, I hold the right to share it, and I agree to it being displayed on PriSEHAT-Pulse under Creative Commons Attribution.
             </span>
           </label>
@@ -627,11 +627,11 @@ export default function CitizenPhotoUpload({
 
       {/* ── 7. Submit Photo for Review (Dedicated Sticky Footer) ───────────── */}
       {uploadState.status !== 'success' && (
-        <div className="p-3 sm:p-4 border-t border-[#E5EBE7] bg-white flex-shrink-0 safe-area-bottom pb-[max(0.75rem,env(safe-area-inset-bottom,0px))]">
+        <div className="p-3 sm:p-4 border-t border-hairline bg-surface-card flex-shrink-0 safe-area-bottom pb-[max(0.75rem,env(safe-area-inset-bottom,0px))]">
           <button
             onClick={handleSubmit}
             disabled={!selectedFile || !consentGiven || uploadState.status === 'uploading'}
-            className="w-full flex items-center justify-center gap-2 bg-[#087F5B] hover:bg-[#076B4D] disabled:bg-slate-200 disabled:text-slate-400 text-white text-xs font-bold py-3.5 rounded-2xl shadow-xs transition active:scale-95 min-h-[44px]"
+            className="w-full flex items-center justify-center gap-2 bg-jade hover:bg-[#19624A] disabled:bg-hairline disabled:text-slate-400 text-white text-xs font-bold py-3.5 rounded-2xl shadow-xs transition active:scale-95 min-h-[44px]"
           >
             {uploadState.status === 'uploading' ? (
               <>

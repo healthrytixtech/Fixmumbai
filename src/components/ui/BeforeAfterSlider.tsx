@@ -41,12 +41,12 @@ export default function BeforeAfterSlider({
 
   return (
     <div className="space-y-2">
-      <div className="flex items-center justify-between text-xs font-bold text-slate-800">
+      <div className="flex items-center justify-between text-xs font-bold text-ink">
         <span className="px-2.5 py-1 bg-red-100 text-red-800 rounded border border-red-300">
           {beforeLabel}
         </span>
-        <span className="text-slate-500 font-medium hidden sm:inline">Drag divider to compare ground evidence</span>
-        <span className="px-2.5 py-1 bg-emerald-100 text-emerald-800 rounded border border-emerald-300">
+        <span className="text-ink-muted font-medium hidden sm:inline">Drag divider to compare ground evidence</span>
+        <span className="px-2.5 py-1 bg-jade-100 text-jade-800 rounded border border-jade-300">
           {afterLabel}
         </span>
       </div>
@@ -55,7 +55,7 @@ export default function BeforeAfterSlider({
         ref={containerRef}
         onMouseMove={handleMouseMove}
         onTouchMove={handleTouchMove}
-        className="relative w-full h-72 sm:h-96 rounded-2xl overflow-hidden shadow-xl border border-slate-200 select-none cursor-ew-resize group"
+        className="relative w-full h-72 sm:h-96 rounded-2xl overflow-hidden shadow-xl border border-hairline select-none cursor-ew-resize group"
       >
         {/* AFTER Image (Background) */}
         <img
@@ -79,7 +79,7 @@ export default function BeforeAfterSlider({
 
         {/* Divider Handle */}
         <div
-          className="absolute top-0 bottom-0 w-1 bg-white shadow-2xl z-10 flex items-center justify-center pointer-events-none"
+          className="absolute top-0 bottom-0 w-1 bg-surface-card shadow-2xl z-10 flex items-center justify-center pointer-events-none"
           style={{ left: `${sliderPosition}%` }}
         >
           <div className="w-9 h-9 rounded-full bg-red-600 text-white border-2 border-white shadow-xl flex items-center justify-center">

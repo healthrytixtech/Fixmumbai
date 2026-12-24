@@ -303,7 +303,7 @@ export default function ReportingWizard() {
   };
 
   return (
-    <div className="max-w-2xl mx-auto bg-white border border-slate-200 rounded-3xl shadow-xl p-6 sm:p-8 text-slate-900">
+    <div className="max-w-2xl mx-auto bg-surface-card border border-hairline rounded-3xl shadow-xl p-6 sm:p-8 text-ink">
       {/* Hidden input for choosing an existing photo from the device / gallery */}
       <input
         type="file"
@@ -325,11 +325,11 @@ export default function ReportingWizard() {
 
       {/* Progress Bar */}
       <div className="mb-6">
-        <div className="flex items-center justify-between text-xs font-bold text-slate-500 mb-2">
+        <div className="flex items-center justify-between text-xs font-bold text-ink-muted mb-2">
           <span>STEP {step} OF 4</span>
           <span>{step === 1 ? 'Capture Evidence' : step === 2 ? 'Confirm Location' : step === 3 ? 'Select Category' : 'Review & Submit'}</span>
         </div>
-        <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+        <div className="h-2 w-full bg-surface-subtle rounded-full overflow-hidden">
           <div
             className="h-full bg-red-600 transition-all duration-300"
             style={{ width: `${(step / 4) * 100}%` }}
@@ -348,11 +348,11 @@ export default function ReportingWizard() {
       {step === 1 && (
         <div className="space-y-6 animate-fadeIn">
           <div>
-            <h2 className="text-xl font-black text-slate-900 flex items-center gap-2">
+            <h2 className="text-xl font-black text-ink flex items-center gap-2">
               <Camera className="w-5 h-5 text-red-600" />
               Add Waste Photo
             </h2>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-xs text-ink-muted mt-1">
               Take a live photo with your camera, or upload one from your device.
             </p>
           </div>
@@ -365,7 +365,7 @@ export default function ReportingWizard() {
           )}
 
           {/* Main Photo Container */}
-          <div className="relative aspect-video rounded-2xl overflow-hidden border-2 border-dashed border-slate-300 bg-slate-900 flex flex-col items-center justify-center">
+          <div className="relative aspect-video rounded-2xl overflow-hidden border-2 border-dashed border-hairline-strong bg-surface-card flex flex-col items-center justify-center">
             {isCameraActive ? (
               <div className="relative w-full h-full flex flex-col items-center justify-center bg-black">
                 <video
@@ -380,7 +380,7 @@ export default function ReportingWizard() {
                   <button
                     type="button"
                     onClick={stopCamera}
-                    className="px-4 py-2 bg-slate-800/80 hover:bg-slate-700 text-white rounded-full text-xs font-bold flex items-center gap-1 backdrop-blur-sm"
+                    className="px-4 py-2 bg-surface-subtle/80 hover:bg-surface-subtle text-ink rounded-full text-xs font-bold flex items-center gap-1 backdrop-blur-sm"
                   >
                     <X className="w-4 h-4" /> Cancel
                   </button>
@@ -394,9 +394,9 @@ export default function ReportingWizard() {
                 </div>
               </div>
             ) : photoProcessing ? (
-              <div className="text-xs font-semibold text-slate-300">Preparing photo…</div>
+              <div className="text-xs font-semibold text-ink-secondary">Preparing photo…</div>
             ) : photoUrl ? (
-              <div className="relative w-full h-full group bg-slate-100">
+              <div className="relative w-full h-full group bg-surface-subtle">
                 <img src={photoUrl} alt="Evidence Preview" className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3 p-4">
                   <button
@@ -409,18 +409,18 @@ export default function ReportingWizard() {
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs px-5 py-2.5 rounded-full flex items-center gap-2 shadow-md transition"
+                    className="bg-surface-card hover:bg-surface-subtle text-ink font-bold text-xs px-5 py-2.5 rounded-full flex items-center gap-2 shadow-md transition"
                   >
                     <ImageUp className="w-4 h-4" /> Upload Another
                   </button>
                 </div>
               </div>
             ) : (
-              <div className="p-6 text-center space-y-3 bg-slate-50 w-full h-full flex flex-col items-center justify-center">
-                <Camera className="w-12 h-12 text-slate-400 mx-auto" />
+              <div className="p-6 text-center space-y-3 bg-surface-subtle w-full h-full flex flex-col items-center justify-center">
+                <Camera className="w-12 h-12 text-ink-muted mx-auto" />
                 <div>
-                  <div className="text-sm font-extrabold text-slate-800">No Photo Yet</div>
-                  <div className="text-xs text-slate-500 mt-0.5">Take a live photo or upload one from your device below</div>
+                  <div className="text-sm font-extrabold text-ink">No Photo Yet</div>
+                  <div className="text-xs text-ink-muted mt-0.5">Take a live photo or upload one from your device below</div>
                 </div>
               </div>
             )}
@@ -442,7 +442,7 @@ export default function ReportingWizard() {
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={photoProcessing}
-                className="w-full bg-white hover:bg-slate-50 text-slate-900 border-2 border-slate-300 font-extrabold py-4 px-6 rounded-2xl flex items-center justify-center gap-2.5 text-sm transition active:scale-95"
+                className="w-full bg-surface-card hover:bg-surface-subtle text-ink border-2 border-hairline-strong font-extrabold py-4 px-6 rounded-2xl flex items-center justify-center gap-2.5 text-sm transition active:scale-95"
               >
                 <ImageUp className="w-5 h-5" />
                 {photoProcessing ? 'PREPARING…' : 'UPLOAD FROM DEVICE'}
@@ -451,8 +451,8 @@ export default function ReportingWizard() {
           )}
 
           {/* Sample waste photos for quick testing */}
-          <div className="space-y-2 pt-2 border-t border-slate-100">
-            <span className="text-xs font-bold text-slate-600">Or use a sample waste photo for demo testing:</span>
+          <div className="space-y-2 pt-2 border-t border-hairline">
+            <span className="text-xs font-bold text-ink-secondary">Or use a sample waste photo for demo testing:</span>
             <div className="grid grid-cols-3 gap-2">
               <button
                 type="button"
@@ -460,7 +460,7 @@ export default function ReportingWizard() {
                   if (isCameraActive) stopCamera();
                   setPhotoUrl('https://images.unsplash.com/photo-1530587191325-3db32d826c18?w=800&auto=format&fit=crop&q=60');
                 }}
-                className="text-[11px] font-semibold p-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 truncate"
+                className="text-[11px] font-semibold p-2 rounded-xl bg-surface-subtle hover:bg-hairline border border-hairline text-ink-secondary truncate"
               >
                 Garbage Pile
               </button>
@@ -470,7 +470,7 @@ export default function ReportingWizard() {
                   if (isCameraActive) stopCamera();
                   setPhotoUrl('https://images.unsplash.com/photo-1605600659908-0ef719419d41?w=800&auto=format&fit=crop&q=60');
                 }}
-                className="text-[11px] font-semibold p-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 truncate"
+                className="text-[11px] font-semibold p-2 rounded-xl bg-surface-subtle hover:bg-hairline border border-hairline text-ink-secondary truncate"
               >
                 Bin Overflow
               </button>
@@ -480,7 +480,7 @@ export default function ReportingWizard() {
                   if (isCameraActive) stopCamera();
                   setPhotoUrl('https://images.unsplash.com/photo-1595278069441-2cf29f8005a4?w=800&auto=format&fit=crop&q=60');
                 }}
-                className="text-[11px] font-semibold p-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 truncate"
+                className="text-[11px] font-semibold p-2 rounded-xl bg-surface-subtle hover:bg-hairline border border-hairline text-ink-secondary truncate"
               >
                 Debris
               </button>
@@ -496,7 +496,7 @@ export default function ReportingWizard() {
             className={`w-full font-extrabold py-3.5 rounded-full shadow-md flex items-center justify-center gap-2 transition ${
               photoUrl && !photoProcessing
                 ? 'bg-red-600 hover:bg-red-700 text-white shadow-red-600/25'
-                : 'bg-slate-200 text-slate-400 cursor-not-allowed'
+                : 'bg-hairline text-ink-muted cursor-not-allowed'
             }`}
           >
             Next: Location <ArrowRight className="w-4 h-4" />
@@ -508,11 +508,11 @@ export default function ReportingWizard() {
       {step === 2 && (
         <div className="space-y-6 animate-fadeIn">
           <div>
-            <h2 className="text-xl font-black text-slate-900 flex items-center gap-2">
+            <h2 className="text-xl font-black text-ink flex items-center gap-2">
               <MapPin className="w-5 h-5 text-red-600" />
               Confirm Location & BMC Ward
             </h2>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-xs text-ink-muted mt-1">
               Civic reporting is strictly restricted to Mumbai. Search your area or select your 24 BMC Ward.
             </p>
           </div>
@@ -528,27 +528,27 @@ export default function ReportingWizard() {
             </div>
           )}
 
-          <div className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200 space-y-4">
+          <div className="bg-surface-subtle p-4 sm:p-5 rounded-2xl border border-hairline space-y-4">
             {/* GPS Detection Button */}
             <button
               type="button"
               onClick={handleDetectLocation}
               disabled={locationStatus === 'DETECTING'}
-              className="w-full bg-white hover:bg-slate-100 text-red-600 font-extrabold text-xs py-3 px-4 rounded-xl border border-slate-200 shadow-sm flex items-center justify-center gap-2 transition active:scale-95"
+              className="w-full bg-surface-card hover:bg-surface-subtle text-red-600 font-extrabold text-xs py-3 px-4 rounded-xl border border-hairline shadow-sm flex items-center justify-center gap-2 transition active:scale-95"
             >
               <MapPin className="w-4 h-4 text-red-600" />
               {locationStatus === 'DETECTING' ? 'Detecting Mumbai GPS...' : 'Use Device GPS Location'}
             </button>
 
             {locationStatus === 'SUCCESS' && isWithinMumbai && (
-              <div className="p-2.5 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800 font-semibold flex items-center gap-2">
-                <CheckCircle className="w-4 h-4 text-emerald-600" /> Location inside Mumbai verified (BMC Ward {selectedWardCode})
+              <div className="p-2.5 bg-jade-50 border border-jade-200 rounded-xl text-xs text-jade-800 font-semibold flex items-center gap-2">
+                <CheckCircle className="w-4 h-4 text-jade-600" /> Location inside Mumbai verified (BMC Ward {selectedWardCode})
               </div>
             )}
 
             {/* Mumbai Place Search Autocomplete */}
             <div className="space-y-1.5 relative">
-              <label className="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
+              <label className="text-xs font-extrabold text-ink flex items-center gap-1.5">
                 <Search className="w-3.5 h-3.5 text-red-600" />
                 Type Place / Landmark in Mumbai (Auto-Fill Details)
               </label>
@@ -562,7 +562,7 @@ export default function ReportingWizard() {
                     if (!areaSearchQuery) setPlaceSuggestions(searchMumbaiPlaces(''));
                     setShowPlaceDropdown(true);
                   }}
-                  className="w-full bg-white border-2 border-slate-200 rounded-xl px-3.5 py-3 text-sm text-slate-900 focus:outline-none focus:border-red-600 font-bold placeholder:font-normal"
+                  className="w-full bg-surface-card border-2 border-hairline rounded-xl px-3.5 py-3 text-sm text-ink focus:outline-none focus:border-red-600 font-bold placeholder:font-normal"
                 />
                 {areaSearchQuery && (
                   <button
@@ -571,7 +571,7 @@ export default function ReportingWizard() {
                       setAreaSearchQuery('');
                       setShowPlaceDropdown(false);
                     }}
-                    className="absolute right-3 top-3 text-slate-400 hover:text-slate-600"
+                    className="absolute right-3 top-3 text-ink-muted hover:text-ink-secondary"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -580,7 +580,7 @@ export default function ReportingWizard() {
 
               {/* Autocomplete Dropdown List */}
               {showPlaceDropdown && placeSuggestions.length > 0 && (
-                <div className="absolute top-full left-0 right-0 z-50 mt-1 bg-white border border-slate-200 rounded-2xl shadow-2xl max-h-56 overflow-y-auto divide-y divide-slate-100">
+                <div className="absolute top-full left-0 right-0 z-50 mt-1 bg-surface-card border border-hairline rounded-2xl shadow-2xl max-h-56 overflow-y-auto divide-y divide-hairline">
                   {placeSuggestions.map((place, idx) => (
                     <button
                       key={idx}
@@ -589,10 +589,10 @@ export default function ReportingWizard() {
                       className="w-full text-left p-3 hover:bg-red-50 flex items-center justify-between gap-2 transition"
                     >
                       <div>
-                        <div className="text-xs font-extrabold text-slate-900">{place.name}</div>
-                        <div className="text-[10px] text-slate-500 font-semibold">{place.region} • BMC Ward {place.wardCode}</div>
+                        <div className="text-xs font-extrabold text-ink">{place.name}</div>
+                        <div className="text-[10px] text-ink-muted font-semibold">{place.region} • BMC Ward {place.wardCode}</div>
                       </div>
-                      <span className="text-[10px] font-mono font-bold bg-slate-100 text-slate-700 px-2 py-1 rounded-md">
+                      <span className="text-[10px] font-mono font-bold bg-surface-subtle text-ink-secondary px-2 py-1 rounded-md">
                         {place.lat.toFixed(3)}, {place.lng.toFixed(3)}
                       </span>
                     </button>
@@ -603,24 +603,24 @@ export default function ReportingWizard() {
 
             {/* Coordinates detail readout */}
             <div className="grid grid-cols-3 gap-2 pt-1 text-xs">
-              <div className="p-2.5 bg-white rounded-xl border border-slate-200">
-                <span className="text-slate-400 text-[9px] font-bold block">BMC WARD</span>
+              <div className="p-2.5 bg-surface-card rounded-xl border border-hairline">
+                <span className="text-ink-muted text-[9px] font-bold block">BMC WARD</span>
                 <span className="font-mono text-red-600 font-black text-sm">Ward {selectedWardCode}</span>
               </div>
-              <div className="p-2.5 bg-white rounded-xl border border-slate-200">
-                <span className="text-slate-400 text-[9px] font-bold block">LATITUDE</span>
-                <span className="font-mono text-slate-800 font-bold text-xs">{latitude.toFixed(4)}</span>
+              <div className="p-2.5 bg-surface-card rounded-xl border border-hairline">
+                <span className="text-ink-muted text-[9px] font-bold block">LATITUDE</span>
+                <span className="font-mono text-ink font-bold text-xs">{latitude.toFixed(4)}</span>
               </div>
-              <div className="p-2.5 bg-white rounded-xl border border-slate-200">
-                <span className="text-slate-400 text-[9px] font-bold block">LONGITUDE</span>
-                <span className="font-mono text-slate-800 font-bold text-xs">{longitude.toFixed(4)}</span>
+              <div className="p-2.5 bg-surface-card rounded-xl border border-hairline">
+                <span className="text-ink-muted text-[9px] font-bold block">LONGITUDE</span>
+                <span className="font-mono text-ink font-bold text-xs">{longitude.toFixed(4)}</span>
               </div>
             </div>
           </div>
 
           {/* 24 BMC Wards Quick Division Selector */}
-          <div className="space-y-2 pt-2 border-t border-slate-100">
-            <span className="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
+          <div className="space-y-2 pt-2 border-t border-hairline">
+            <span className="text-xs font-extrabold text-ink flex items-center gap-1.5">
               <Building className="w-3.5 h-3.5 text-red-600" />
               Or Select directly from 24 BMC Administrative Wards:
             </span>
@@ -633,7 +633,7 @@ export default function ReportingWizard() {
                   className={`p-2 rounded-xl text-left border transition text-xs ${
                     selectedWardCode === w.wardCode
                       ? 'bg-red-600 text-white border-red-600 font-black shadow-sm'
-                      : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300 font-semibold'
+                      : 'bg-surface-subtle text-ink-secondary border-hairline hover:border-hairline-strong font-semibold'
                   }`}
                 >
                   <div className="text-[10px] opacity-75">BMC WARD</div>
@@ -646,7 +646,7 @@ export default function ReportingWizard() {
           <div className="flex gap-3">
             <button
               onClick={() => setStep(1)}
-              className="w-1/3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3.5 rounded-full flex items-center justify-center gap-1"
+              className="w-1/3 bg-surface-subtle hover:bg-hairline text-ink-secondary font-bold py-3.5 rounded-full flex items-center justify-center gap-1"
             >
               <ArrowLeft className="w-4 h-4" /> Back
             </button>
@@ -662,7 +662,7 @@ export default function ReportingWizard() {
               className={`w-2/3 font-extrabold py-3.5 rounded-full shadow-md flex items-center justify-center gap-2 transition ${
                 isWithinMumbai
                   ? 'bg-red-600 hover:bg-red-700 text-white shadow-red-600/25'
-                  : 'bg-slate-200 text-slate-400 cursor-not-allowed'
+                  : 'bg-hairline text-ink-muted cursor-not-allowed'
               }`}
             >
               Next: Category <ArrowRight className="w-4 h-4" />
@@ -675,11 +675,11 @@ export default function ReportingWizard() {
       {step === 3 && (
         <div className="space-y-6 animate-fadeIn">
           <div>
-            <h2 className="text-xl font-black text-slate-900 flex items-center gap-2">
+            <h2 className="text-xl font-black text-ink flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-red-600" />
               Select Issue Category
             </h2>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-xs text-ink-muted mt-1">
               Choose the civic cleanliness issue category.
             </p>
           </div>
@@ -696,13 +696,13 @@ export default function ReportingWizard() {
                 className={`p-3.5 rounded-2xl text-left border transition flex items-center gap-3 ${
                   selectedCategory === cat.name
                     ? 'bg-red-50 border-red-500 text-slate-900 shadow-sm'
-                    : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-300'
+                    : 'bg-surface-subtle border-hairline text-ink-secondary hover:border-hairline-strong'
                 }`}
               >
                 <span className="text-2xl">{cat.icon}</span>
                 <div>
-                  <div className="text-xs font-bold text-slate-900">{cat.name}</div>
-                  <div className="text-[10px] text-slate-500">{cat.desc}</div>
+                  <div className="text-xs font-bold text-ink">{cat.name}</div>
+                  <div className="text-[10px] text-ink-muted">{cat.desc}</div>
                 </div>
               </button>
             ))}
@@ -710,7 +710,7 @@ export default function ReportingWizard() {
 
           {/* Urgency selector */}
           <div className="space-y-2 pt-2">
-            <label className="text-xs font-bold text-slate-700">Urgency Priority Level</label>
+            <label className="text-xs font-bold text-ink-secondary">Urgency Priority Level</label>
             <div className="grid grid-cols-3 gap-2">
               {(['LOW', 'MEDIUM', 'HIGH'] as const).map((lvl) => (
                 <button
@@ -723,8 +723,8 @@ export default function ReportingWizard() {
                         ? 'bg-red-600 text-white border-red-600'
                         : lvl === 'MEDIUM'
                         ? 'bg-amber-500 text-white border-amber-500'
-                        : 'bg-slate-800 text-white border-slate-800'
-                      : 'bg-slate-100 text-slate-600 border-slate-200'
+                        : 'bg-surface-subtle text-ink border-hairline'
+                      : 'bg-surface-subtle text-ink-secondary border-hairline'
                   }`}
                 >
                   {lvl}
@@ -736,7 +736,7 @@ export default function ReportingWizard() {
           <div className="flex gap-3">
             <button
               onClick={() => setStep(2)}
-              className="w-1/3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3.5 rounded-full flex items-center justify-center gap-1"
+              className="w-1/3 bg-surface-subtle hover:bg-hairline text-ink-secondary font-bold py-3.5 rounded-full flex items-center justify-center gap-1"
             >
               <ArrowLeft className="w-4 h-4" /> Back
             </button>
@@ -754,33 +754,33 @@ export default function ReportingWizard() {
       {step === 4 && (
         <div className="space-y-6 animate-fadeIn">
           <div>
-            <h2 className="text-xl font-black text-slate-900 flex items-center gap-2">
+            <h2 className="text-xl font-black text-ink flex items-center gap-2">
               <CheckCircle className="w-5 h-5 text-red-600" />
               Review & Submit Public Case
             </h2>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-xs text-ink-muted mt-1">
               No login required. Every report creates a transparent public case file.
             </p>
           </div>
 
-          <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-4 text-xs">
+          <div className="bg-surface-subtle p-4 rounded-2xl border border-hairline space-y-4 text-xs">
             <div className="flex items-center gap-4">
-              <img src={photoUrl} alt="Evidence" className="w-16 h-16 rounded-xl object-cover border border-slate-200" />
+              <img src={photoUrl} alt="Evidence" className="w-16 h-16 rounded-xl object-cover border border-hairline" />
               <div>
                 <span className="text-[10px] text-red-600 uppercase font-black tracking-wider">{selectedCategory}</span>
-                <div className="text-sm font-extrabold text-slate-900">{locality}</div>
-                <div className="text-slate-500 text-[11px] font-semibold mt-0.5">Priority: {severity}</div>
+                <div className="text-sm font-extrabold text-ink">{locality}</div>
+                <div className="text-ink-muted text-[11px] font-semibold mt-0.5">Priority: {severity}</div>
               </div>
             </div>
 
             <div className="space-y-1">
-              <label className="text-slate-700 font-bold">Optional Details / Landmarks</label>
+              <label className="text-ink-secondary font-bold">Optional Details / Landmarks</label>
               <textarea
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Describe landmark or specific issue details..."
                 rows={2}
-                className="w-full bg-white border border-slate-300 rounded-xl p-2.5 text-xs text-slate-900 focus:outline-none focus:border-red-600 font-medium"
+                className="w-full bg-surface-card border border-hairline-strong rounded-xl p-2.5 text-xs text-ink focus:outline-none focus:border-red-600 font-medium"
               />
             </div>
           </div>
@@ -789,7 +789,7 @@ export default function ReportingWizard() {
             <button
               onClick={() => setStep(3)}
               disabled={loading}
-              className="w-1/3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3.5 rounded-full flex items-center justify-center gap-1"
+              className="w-1/3 bg-surface-subtle hover:bg-hairline text-ink-secondary font-bold py-3.5 rounded-full flex items-center justify-center gap-1"
             >
               <ArrowLeft className="w-4 h-4" /> Back
             </button>

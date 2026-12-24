@@ -31,12 +31,12 @@ interface AuroraLobe {
 }
 
 const PARTICLE_COLORS = [
-  'rgba(16,185,129,',   // emerald #10B981
-  'rgba(5,150,105,',    // deep green #059669
-  'rgba(167,243,208,',  // mint #A7F3D0
-  'rgba(52,211,153,',   // medium emerald #34D399
-  'rgba(110,231,183,',  // pale mint #6EE7B7
-  'rgba(236,253,245,',  // pale green #ECFDF5
+  'rgba(30,86,153,',   // Neelam mid #1E5699
+  'rgba(19,56,99,',    // Neelam deep #133863
+  'rgba(235,242,250,',  // Neelam tint #EBF2FA
+  'rgba(31,122,92,',   // Jade #1F7A5C
+  'rgba(230,244,239,',  // Jade soft #E6F4EF
+  'rgba(247,249,251,',  // Quartz #F7F9FB
 ];
 
 function createParticle(w: number, h: number): Particle {
@@ -57,7 +57,7 @@ function createParticle(w: number, h: number): Particle {
   };
 }
 
-export default function EmeraldParticleLayer() {
+export default function BrandParticleLayer() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -106,9 +106,9 @@ export default function EmeraldParticleLayer() {
         baseX: 0.18,
         baseY: 0.22,
         radius: 460,
-        colorCenter: 'rgba(16,185,129,',   // #10B981
-        colorMid: 'rgba(167,243,208,',     // #A7F3D0
-        colorOuter: 'rgba(236,253,245,0)', // #ECFDF5
+        colorCenter: 'rgba(30,86,153,',   // Neelam mid
+        colorMid: 'rgba(235,242,250,',     // #A7F3D0
+        colorOuter: 'rgba(247,249,251,0)', // #ECFDF5
         baseOpacity: 0.09,
         speedX: 0.00028,
         speedY: 0.00032,
@@ -118,9 +118,9 @@ export default function EmeraldParticleLayer() {
         baseX: 0.82,
         baseY: 0.35,
         radius: 420,
-        colorCenter: 'rgba(5,150,105,',    // #059669 deep green
-        colorMid: 'rgba(52,211,153,',      // #34D399
-        colorOuter: 'rgba(16,185,129,0)',
+        colorCenter: 'rgba(19,56,99,',    // Neelam deep
+        colorMid: 'rgba(31,122,92,',      // Jade
+        colorOuter: 'rgba(30,86,153,0)',
         baseOpacity: 0.075,
         speedX: 0.00022,
         speedY: 0.00026,
@@ -130,9 +130,9 @@ export default function EmeraldParticleLayer() {
         baseX: 0.45,
         baseY: 0.80,
         radius: 480,
-        colorCenter: 'rgba(167,243,208,',  // mint
-        colorMid: 'rgba(16,185,129,',      // emerald
-        colorOuter: 'rgba(236,253,245,0)',
+        colorCenter: 'rgba(235,242,250,',  // Neelam tint
+        colorMid: 'rgba(30,86,153,',      // Neelam mid
+        colorOuter: 'rgba(247,249,251,0)',
         baseOpacity: 0.08,
         speedX: 0.00025,
         speedY: 0.00020,
@@ -142,9 +142,9 @@ export default function EmeraldParticleLayer() {
         baseX: 0.15,
         baseY: 0.75,
         radius: 360,
-        colorCenter: 'rgba(16,185,129,',
-        colorMid: 'rgba(5,150,105,',
-        colorOuter: 'rgba(167,243,208,0)',
+        colorCenter: 'rgba(30,86,153,',
+        colorMid: 'rgba(19,56,99,',
+        colorOuter: 'rgba(235,242,250,0)',
         baseOpacity: 0.06,
         speedX: 0.00030,
         speedY: 0.00024,
@@ -246,10 +246,10 @@ export default function EmeraldParticleLayer() {
           );
           // Very soft diffuse emerald/mint gradient
           const glowAlpha = 0.095 * cursor.opacity;
-          cGrad.addColorStop(0, `rgba(16,185,129,${glowAlpha})`);
-          cGrad.addColorStop(0.35, `rgba(52,211,153,${glowAlpha * 0.6})`);
-          cGrad.addColorStop(0.70, `rgba(167,243,208,${glowAlpha * 0.25})`);
-          cGrad.addColorStop(1, 'rgba(16,185,129,0)');
+          cGrad.addColorStop(0, `rgba(30,86,153,${glowAlpha})`);
+          cGrad.addColorStop(0.35, `rgba(31,122,92,${glowAlpha * 0.6})`);
+          cGrad.addColorStop(0.70, `rgba(235,242,250,${glowAlpha * 0.25})`);
+          cGrad.addColorStop(1, 'rgba(30,86,153,0)');
 
           ctx.fillStyle = cGrad;
           ctx.beginPath();
@@ -269,7 +269,7 @@ export default function EmeraldParticleLayer() {
             const dist = Math.hypot(dx, dy);
             if (dist < 85) {
               const lineAlpha = (1 - dist / 85) * 0.065;
-              ctx.strokeStyle = `rgba(16,185,129,${lineAlpha})`;
+              ctx.strokeStyle = `rgba(30,86,153,${lineAlpha})`;
               ctx.beginPath();
               ctx.moveTo(particles[i].x, particles[i].y);
               ctx.lineTo(particles[j].x, particles[j].y);

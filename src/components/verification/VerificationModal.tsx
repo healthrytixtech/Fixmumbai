@@ -53,14 +53,14 @@ export default function VerificationModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 text-white shadow-2xl space-y-5 animate-fadeIn">
-        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+    <div className="fixed inset-0 z-50 bg-surface-subtle/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="bg-surface-card border border-hairline rounded-2xl max-w-md w-full p-6 text-ink shadow-2xl space-y-5 animate-fadeIn">
+        <div className="flex items-center justify-between border-b border-hairline pb-3">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-emerald-400" />
+            <ShieldCheck className="w-5 h-5 text-jade-400" />
             <span className="font-bold text-base">Citizen Verification</span>
           </div>
-          <span className="text-xs font-mono text-slate-400">{publicReportId}</span>
+          <span className="text-xs font-mono text-ink-muted">{publicReportId}</span>
         </div>
 
         {error && (
@@ -70,7 +70,7 @@ export default function VerificationModal({
         )}
 
         <div className="space-y-3">
-          <label className="text-sm font-semibold text-slate-200 block">
+          <label className="text-sm font-semibold text-ink-secondary block">
             Was this civic cleanliness issue actually resolved on ground?
           </label>
 
@@ -80,11 +80,11 @@ export default function VerificationModal({
               onClick={() => setIsResolved(true)}
               className={`p-3.5 rounded-xl border font-bold text-xs flex flex-col items-center gap-2 transition ${
                 isResolved === true
-                  ? 'bg-emerald-950/80 border-emerald-500 text-emerald-300 shadow-md'
-                  : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'
+                  ? 'bg-jade-950/80 border-jade-500 text-jade-300 shadow-md'
+                  : 'bg-surface-subtle border-hairline text-ink-muted hover:border-hairline'
               }`}
             >
-              <CheckCircle2 className="w-6 h-6 text-emerald-400" />
+              <CheckCircle2 className="w-6 h-6 text-jade-400" />
               YES, RESOLVED
             </button>
 
@@ -94,7 +94,7 @@ export default function VerificationModal({
               className={`p-3.5 rounded-xl border font-bold text-xs flex flex-col items-center gap-2 transition ${
                 isResolved === false
                   ? 'bg-rose-950/80 border-rose-500 text-rose-300 shadow-md'
-                  : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'
+                  : 'bg-surface-subtle border-hairline text-ink-muted hover:border-hairline'
               }`}
             >
               <XCircle className="w-6 h-6 text-rose-400" />
@@ -105,7 +105,7 @@ export default function VerificationModal({
 
         {isResolved === true && (
           <div className="space-y-2 animate-fadeIn">
-            <label className="text-xs font-semibold text-slate-300">Rate Cleanliness Quality</label>
+            <label className="text-xs font-semibold text-ink-secondary">Rate Cleanliness Quality</label>
             <div className="flex items-center gap-2">
               {[1, 2, 3, 4, 5].map((star) => (
                 <button
@@ -116,7 +116,7 @@ export default function VerificationModal({
                 >
                   <Star
                     className={`w-6 h-6 ${
-                      star <= rating ? 'fill-amber-400 text-amber-400' : 'text-slate-600'
+                      star <= rating ? 'fill-amber-400 text-amber-400' : 'text-ink-secondary'
                     }`}
                   />
                 </button>
@@ -133,13 +133,13 @@ export default function VerificationModal({
         )}
 
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-300">Citizen Comments / Verification Notes</label>
+          <label className="text-xs font-semibold text-ink-secondary">Citizen Comments / Verification Notes</label>
           <textarea
             value={comments}
             onChange={(e) => setComments(e.target.value)}
             placeholder={isResolved ? 'Confirmed area is completely clean...' : 'Explain why issue is still unresolved...'}
             rows={3}
-            className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-emerald-500"
+            className="w-full bg-surface-subtle border border-hairline rounded-lg p-2.5 text-xs text-ink focus:outline-none focus:border-jade-500"
           />
         </div>
 
@@ -147,7 +147,7 @@ export default function VerificationModal({
           <button
             type="button"
             onClick={onClose}
-            className="w-1/3 bg-slate-800 text-slate-300 font-semibold py-2.5 rounded-xl text-xs hover:bg-slate-700"
+            className="w-1/3 bg-surface-subtle text-ink-secondary font-semibold py-2.5 rounded-xl text-xs hover:bg-surface-subtle"
           >
             Cancel
           </button>
@@ -155,7 +155,7 @@ export default function VerificationModal({
             type="button"
             onClick={handleSubmit}
             disabled={isResolved === null || loading}
-            className="w-2/3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-2.5 rounded-xl text-xs disabled:opacity-50 transition shadow-lg shadow-emerald-500/20"
+            className="w-2/3 bg-jade-500 hover:bg-jade-400 text-slate-950 font-bold py-2.5 rounded-xl text-xs disabled:opacity-50 transition shadow-lg shadow-jade-500/20"
           >
             {loading ? 'Submitting...' : 'Submit Verification'}
           </button>

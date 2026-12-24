@@ -5,10 +5,10 @@ import dynamic from 'next/dynamic';
 const GreenExplorer = dynamic(() => import('@/components/green/GreenExplorer'), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-[calc(100dvh-64px)] bg-[#F7F9F8] flex items-center justify-center">
-      <div className="flex flex-col items-center gap-3 text-[#64746B]">
-        <div className="w-9 h-9 rounded-full border-4 border-[#087F5B] border-t-transparent animate-spin" />
-        <span className="text-sm font-bold text-[#14231D]">Loading Green Density Explorer…</span>
+    <div className="w-full h-[calc(100dvh-64px)] bg-surface-page flex items-center justify-center">
+      <div className="flex flex-col items-center gap-3 text-ink-secondary">
+        <div className="w-9 h-9 rounded-full border-4 border-jade border-t-transparent animate-spin" />
+        <span className="text-sm font-bold text-ink">Loading Green Density Explorer…</span>
       </div>
     </div>
   ),

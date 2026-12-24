@@ -16,8 +16,8 @@ export function StatusBadge({ status, size = 'md' }: BadgeProps) {
   switch (status) {
     case 'SUBMITTED':
       return (
-        <span className={`inline-flex items-center font-bold rounded-full bg-slate-100 text-slate-700 border border-slate-200 shadow-sm ${sizeClasses}`}>
-          <Clock className="w-3.5 h-3.5 text-slate-500" />
+        <span className={`inline-flex items-center font-bold rounded-full bg-surface-subtle text-ink-secondary border border-hairline shadow-sm ${sizeClasses}`}>
+          <Clock className="w-3.5 h-3.5 text-ink-muted" />
           Submitted
         </span>
       );
@@ -51,8 +51,8 @@ export function StatusBadge({ status, size = 'md' }: BadgeProps) {
       );
     case 'VERIFIED':
       return (
-        <span className={`inline-flex items-center font-bold rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 shadow-sm ${sizeClasses}`}>
-          <UserCheck className="w-3.5 h-3.5 text-emerald-600" />
+        <span className={`inline-flex items-center font-bold rounded-full bg-jade-50 text-jade-800 border border-jade-200 shadow-sm ${sizeClasses}`}>
+          <UserCheck className="w-3.5 h-3.5 text-jade-600" />
           Verified Cleaned
         </span>
       );
@@ -65,14 +65,14 @@ export function StatusBadge({ status, size = 'md' }: BadgeProps) {
       );
     case 'REJECTED':
       return (
-        <span className={`inline-flex items-center font-bold rounded-full bg-slate-100 text-slate-500 border border-slate-200 line-through ${sizeClasses}`}>
-          <XCircle className="w-3.5 h-3.5 text-slate-400" />
+        <span className={`inline-flex items-center font-bold rounded-full bg-surface-subtle text-ink-muted border border-hairline line-through ${sizeClasses}`}>
+          <XCircle className="w-3.5 h-3.5 text-ink-muted" />
           Rejected
         </span>
       );
     default:
       return (
-        <span className={`inline-flex items-center font-bold rounded-full bg-slate-100 text-slate-700 border border-slate-200 ${sizeClasses}`}>
+        <span className={`inline-flex items-center font-bold rounded-full bg-surface-subtle text-ink-secondary border border-hairline ${sizeClasses}`}>
           {status}
         </span>
       );
@@ -96,7 +96,7 @@ export function SeverityBadge({ severity }: { severity: string }) {
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-800 border border-slate-300">
+    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-surface-subtle text-ink border border-hairline-strong">
       Low Priority
     </span>
   );

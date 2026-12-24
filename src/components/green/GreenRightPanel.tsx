@@ -315,9 +315,9 @@ export default function GreenRightPanel({
   const radiusKm = (filters.radiusM / 1000).toFixed(0);
 
   return (
-    <aside className="w-full flex flex-col h-full overflow-hidden bg-white text-[#14231D] border-l border-[#E5EBE7]">
+    <aside className="w-full flex flex-col h-full overflow-hidden bg-surface-card text-ink border-l border-hairline">
       {/* ── Top Navigation Tabs ────────────────────────────────────────────── */}
-      <div className="flex-shrink-0 flex items-center bg-white p-1.5 border-b border-[#E5EBE7] overflow-x-auto no-scrollbar gap-0.5">
+      <div className="flex-shrink-0 flex items-center bg-surface-card p-1.5 border-b border-hairline overflow-x-auto no-scrollbar gap-0.5">
         {TABS.map((t) => {
           const Icon = t.icon;
           const isActive = currentTab === t.id;
@@ -335,8 +335,8 @@ export default function GreenRightPanel({
               onClick={() => setTab(t.id)}
               className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition flex-shrink-0 ${
                 isActive
-                  ? 'bg-[#EAF7F0] text-[#087F5B] shadow-xs border border-[#087F5B]/20'
-                  : 'text-[#64746B] hover:text-[#14231D] hover:bg-[#F7F9F8]'
+                  ? 'bg-surface-positive text-signal-green shadow-xs border border-jade/20'
+                  : 'text-ink-secondary hover:text-ink hover:bg-surface-page'
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -358,15 +358,15 @@ export default function GreenRightPanel({
 
           {/* Nearest Walkable Chip */}
           {nearestVerified && (
-            <div className="flex-shrink-0 px-3.5 pt-3 pb-2 border-b border-[#E5EBE7] bg-white">
+            <div className="flex-shrink-0 px-3.5 pt-3 pb-2 border-b border-hairline bg-surface-card">
               <div
                 onClick={() => onSpaceClick(nearestVerified.id)}
                 role="button"
                 tabIndex={0}
-                className="bg-[#EAF7F0] border border-[#087F5B]/20 rounded-2xl p-3 cursor-pointer hover:border-[#087F5B]/40 hover:shadow-xs transition-all group"
+                className="bg-surface-positive border border-jade/20 rounded-2xl p-3 cursor-pointer hover:border-jade/40 hover:shadow-xs transition-all group"
               >
                 <div className="flex items-center justify-between gap-1 mb-1">
-                  <span className="text-[10px] font-black uppercase tracking-wider text-[#087F5B] flex items-center gap-1">
+                  <span className="text-[10px] font-black uppercase tracking-wider text-signal-green flex items-center gap-1">
                     🌿 Nearest Walkable
                   </span>
                   <div className="flex items-center gap-1.5">
@@ -376,17 +376,17 @@ export default function GreenRightPanel({
                           e.stopPropagation();
                           onZoomTo5km();
                         }}
-                        className="inline-flex items-center gap-1 px-2.5 py-0.5 bg-[#087F5B] hover:bg-[#076B4D] text-white rounded-full text-[10px] font-bold shadow-xs transition"
+                        className="inline-flex items-center gap-1 px-2.5 py-0.5 bg-jade hover:bg-[#19624A] text-white rounded-full text-[10px] font-bold shadow-xs transition"
                       >
                         Zoom 5 km
                       </button>
                     )}
-                    <span className="text-[#087F5B] text-xs font-bold flex-shrink-0">
+                    <span className="text-signal-green text-xs font-bold flex-shrink-0">
                       {(nearestVerified.distanceM / 1000).toFixed(2)} km
                     </span>
                   </div>
                 </div>
-                <p className="text-xs font-black text-[#14231D] group-hover:text-[#087F5B] transition leading-snug line-clamp-2">
+                <p className="text-xs font-black text-ink group-hover:text-signal-green transition leading-snug line-clamp-2">
                   {nearestVerified.name}
                 </p>
               </div>
@@ -408,10 +408,10 @@ export default function GreenRightPanel({
             </div>
           )}
           {(geoNotice?.type === 'INSIDE_MUMBAI' || geoNotice?.type === 'INSIDE_CITY') && (
-            <div className="mx-3.5 mt-2.5 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+            <div className="mx-3.5 mt-2.5 p-2.5 rounded-xl bg-jade-50 border border-jade-200 text-jade-900 flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-jade-600 shrink-0" />
               <div className="flex-1 min-w-0">
-                <p className="text-[11px] font-bold text-emerald-900">
+                <p className="text-[11px] font-bold text-jade-900">
                   {geoNotice.message}
                 </p>
               </div>
@@ -419,7 +419,7 @@ export default function GreenRightPanel({
           )}
 
           {/* Filter Toolbar */}
-          <div className="flex-shrink-0 px-3.5 py-2.5 border-b border-[#E5EBE7] bg-[#F7F9F8]/60 space-y-2">
+          <div className="flex-shrink-0 px-3.5 py-2.5 border-b border-hairline bg-surface-page/60 space-y-2">
             {/* Category Filter Pills */}
             <div className="flex flex-wrap items-center gap-1.5 py-0.5">
               {CATEGORIES.map((cat) => (
@@ -428,8 +428,8 @@ export default function GreenRightPanel({
                   onClick={() => onCategoryFilterChange && onCategoryFilterChange(cat)}
                   className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition ${
                     categoryFilter === cat
-                      ? 'bg-[#087F5B] text-white shadow-xs'
-                      : 'bg-white border border-[#E5EBE7] text-[#64746B] hover:text-[#14231D] hover:border-[#087F5B]/30'
+                      ? 'bg-jade text-white shadow-xs'
+                      : 'bg-surface-card border border-hairline text-ink-secondary hover:text-ink hover:border-jade/30'
                   }`}
                 >
                   {cat}
@@ -439,7 +439,7 @@ export default function GreenRightPanel({
 
             {/* Radius Selector */}
             <div className="flex items-center justify-between pt-1">
-              <span className="text-[10px] font-black text-[#64746B] uppercase tracking-wider">
+              <span className="text-[10px] font-black text-ink-secondary uppercase tracking-wider">
                 Radius: {radiusKm} km
               </span>
               <div className="flex gap-1">
@@ -449,8 +449,8 @@ export default function GreenRightPanel({
                     onClick={() => onRadiusChange(r)}
                     className={`px-2 py-0.5 rounded-lg text-[10.5px] font-bold transition ${
                       filters.radiusM === r
-                        ? 'bg-[#087F5B] text-white shadow-xs'
-                        : 'bg-white border border-[#E5EBE7] text-[#64746B] hover:bg-[#F7F9F8]'
+                        ? 'bg-jade text-white shadow-xs'
+                        : 'bg-surface-card border border-hairline text-ink-secondary hover:bg-surface-page'
                     }`}
                   >
                     {r / 1000}k
@@ -462,7 +462,7 @@ export default function GreenRightPanel({
 
           {/* Spaces Card List */}
           <div className="flex-1 min-h-0 overflow-y-auto px-3.5 py-2 space-y-2 custom-scrollbar">
-            <div className="flex items-center justify-between text-[11px] font-bold text-[#64746B] px-1">
+            <div className="flex items-center justify-between text-[11px] font-bold text-ink-secondary px-1">
               <span>MAPPED GREEN AREAS</span>
               <span>
                 {spacesHasMore ? `${filteredSpaces.length} of ${spacesTotal}` : `${filteredSpaces.length} locations`}
@@ -470,8 +470,8 @@ export default function GreenRightPanel({
             </div>
 
             {spacesLoading ? (
-              <div className="py-12 flex flex-col items-center justify-center gap-3 text-[#64746B]">
-                <div className="w-7 h-7 rounded-full border-3 border-[#087F5B] border-t-transparent animate-spin" />
+              <div className="py-12 flex flex-col items-center justify-center gap-3 text-ink-secondary">
+                <div className="w-7 h-7 rounded-full border-3 border-jade border-t-transparent animate-spin" />
                 <span className="text-xs font-semibold">Loading {cityName} green spaces…</span>
               </div>
             ) : spacesUnavailableReason ? (
@@ -491,7 +491,7 @@ export default function GreenRightPanel({
                 </p>
               </div>
             ) : filteredSpaces.length === 0 ? (
-              <div className="bg-[#F7F9F8] border border-[#E5EBE7] rounded-2xl p-6 text-center text-xs text-[#64746B]">
+              <div className="bg-surface-page border border-hairline rounded-2xl p-6 text-center text-xs text-ink-secondary">
                 No green spaces match current category or radius.
               </div>
             ) : (
@@ -507,7 +507,7 @@ export default function GreenRightPanel({
                 {filteredSpaces.length > visibleSpacesCount && (
                   <button
                     onClick={() => setVisibleSpacesCount((prev) => Math.min(filteredSpaces.length, prev + 60))}
-                    className="w-full py-2.5 px-4 bg-[#EAF7F0] hover:bg-[#087F5B]/20 text-[#087F5B] text-xs font-bold rounded-xl transition text-center shadow-xs border border-[#087F5B]/20"
+                    className="w-full py-2.5 px-4 bg-surface-positive hover:bg-jade/20 text-signal-green text-xs font-bold rounded-xl transition text-center shadow-xs border border-jade/20"
                   >
                     Load more (+60 of {filteredSpaces.length - visibleSpacesCount} remaining)
                   </button>
@@ -543,53 +543,53 @@ export default function GreenRightPanel({
         <div className="flex-1 overflow-y-auto p-4 space-y-4">
           {/* Loading skeleton while metricsData is being computed asynchronously */}
           {!metricsDataComputed && (
-            <div className="flex flex-col items-center justify-center py-12 gap-3 text-slate-500">
-              <div className="w-8 h-8 rounded-full border-4 border-emerald-600 border-t-transparent animate-spin" />
-              <span className="text-xs font-semibold text-slate-600">Computing green metrics…</span>
+            <div className="flex flex-col items-center justify-center py-12 gap-3 text-ink-muted">
+              <div className="w-8 h-8 rounded-full border-4 border-jade-600 border-t-transparent animate-spin" />
+              <span className="text-xs font-semibold text-ink-secondary">Computing green metrics…</span>
             </div>
           )}
           {metricsDataComputed && (
           <>
 
-          <div className="bg-gradient-to-br from-emerald-950 via-slate-900 to-teal-950 text-white p-4 rounded-2xl border border-emerald-800/80 shadow-md">
+          <div className="bg-gradient-to-br from-jade-950 via-slate-900 to-teal-950 text-white p-4 rounded-2xl border border-jade-800/80 shadow-md">
             {/* Header eyebrow: label + badge. flex-wrap lets the badge drop to its
                 own line on very narrow panels instead of both items wrapping into
                 an uneven two-line block; whitespace-nowrap keeps whichever row we
                 are on visually flat. */}
             <div className="flex items-center justify-between gap-x-1.5 gap-y-1.5 mb-1.5">
-              <div className="flex items-center gap-1 text-emerald-400 text-[11px] font-black uppercase tracking-normal whitespace-nowrap">
-                <BarChart3 className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" /> Geospatial Engine
+              <div className="flex items-center gap-1 text-jade-400 text-[11px] font-black uppercase tracking-normal whitespace-nowrap">
+                <BarChart3 className="w-3.5 h-3.5 text-jade-400 flex-shrink-0" /> Geospatial Engine
               </div>
-              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-900/80 text-emerald-200 border border-emerald-700/60 whitespace-nowrap">
+              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-jade-900/80 text-jade-200 border border-jade-700/60 whitespace-nowrap">
                 Civic Open Methodology
               </span>
             </div>
-            <h2 className="text-base font-black text-white leading-tight">
+            <h2 className="text-base font-black text-ink leading-tight">
               HUGSI-Inspired Urban Green Metrics
             </h2>
-            <p className="text-[11px] text-slate-300 mt-1 leading-relaxed">
+            <p className="text-[11px] text-ink-secondary mt-1 leading-relaxed">
               Calculated on actual mapped green polygons clipped to BMC study boundaries,
               Census 2011 population figures, and a 100m hexagonal spatial grid.
             </p>
             {/* items-start (not center) so the shield aligns with the FIRST line of the
                 sentence rather than floating against the middle of a 2-line block. */}
-            <div className="mt-2.5 pt-2.5 border-t border-emerald-900/60 flex items-start gap-1.5 text-[10px] leading-relaxed text-emerald-300/80">
-              <Shield className="w-3 h-3 mt-[1px] text-emerald-400 flex-shrink-0" />
+            <div className="mt-2.5 pt-2.5 border-t border-jade-900/60 flex items-start gap-1.5 text-[10px] leading-relaxed text-jade-300/80">
+              <Shield className="w-3 h-3 mt-[1px] text-jade-400 flex-shrink-0" />
               <span>Independent Mumbai civic methodology; not an official HUGSI certification.</span>
             </div>
           </div>
 
           {/* Interactive Calculation Controls */}
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
+          <div className="bg-surface-subtle border border-hairline rounded-2xl p-3.5 space-y-2.5">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-1.5 text-xs font-black text-slate-800">
-                <Sliders className="w-3.5 h-3.5 text-emerald-600" />
+              <div className="flex items-center gap-1.5 text-xs font-black text-ink">
+                <Sliders className="w-3.5 h-3.5 text-jade-600" />
                 <span>Calculation Boundary &amp; Baseline</span>
               </div>
               <button
                 onClick={() => recalculateMetrics(metricsBoundary, metricsYear, metricsDimension)}
                 disabled={metricsLoading}
-                className="flex items-center gap-1 text-[11px] font-bold text-emerald-700 hover:text-emerald-800 bg-emerald-100 hover:bg-emerald-200/80 px-2.5 py-1 rounded-xl transition disabled:opacity-50"
+                className="flex items-center gap-1 text-[11px] font-bold text-jade-700 hover:text-jade-800 bg-jade-100 hover:bg-jade-200/80 px-2.5 py-1 rounded-xl transition disabled:opacity-50"
                 title="Recalculate metrics for selected boundary"
               >
                 <RefreshCw className={`w-3 h-3 ${metricsLoading ? 'animate-spin' : ''}`} />
@@ -600,7 +600,7 @@ export default function GreenRightPanel({
             <div className="space-y-2">
               {/* Study Boundary Selector */}
               <div>
-                <label className="text-[10.5px] font-bold text-slate-600 mb-0.5 block">
+                <label className="text-[10.5px] font-bold text-ink-secondary mb-0.5 block">
                   Study Boundary Extent:
                 </label>
                 <select
@@ -610,7 +610,7 @@ export default function GreenRightPanel({
                     setMetricsBoundary(b);
                     recalculateMetrics(b, metricsYear, metricsDimension);
                   }}
-                  className="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none focus:border-emerald-600"
+                  className="w-full bg-surface-card border border-hairline-strong rounded-xl px-2.5 py-1.5 text-xs font-semibold text-ink focus:outline-none focus:border-jade-600"
                 >
                   <option value="ALL">Greater Mumbai (All 24 BMC Wards — 603.4 km²)</option>
                   <optgroup label="Island City Wards">
@@ -649,7 +649,7 @@ export default function GreenRightPanel({
               {/* Year & Hex Dimension Selectors */}
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="text-[10px] font-bold text-slate-600 mb-0.5 block">
+                  <label className="text-[10px] font-bold text-ink-secondary mb-0.5 block">
                     Reference Year:
                   </label>
                   <select
@@ -659,7 +659,7 @@ export default function GreenRightPanel({
                       setMetricsYear(y);
                       recalculateMetrics(metricsBoundary, y, metricsDimension);
                     }}
-                    className="w-full bg-white border border-slate-300 rounded-xl px-2 py-1 text-xs font-semibold text-slate-800 focus:outline-none focus:border-emerald-600"
+                    className="w-full bg-surface-card border border-hairline-strong rounded-xl px-2 py-1 text-xs font-semibold text-ink focus:outline-none focus:border-jade-600"
                   >
                     <option value="2024">2024 (Current Est.)</option>
                     <option value="2021">2021 (BMC DP-2034)</option>
@@ -668,7 +668,7 @@ export default function GreenRightPanel({
                 </div>
 
                 <div>
-                  <label className="text-[10px] font-bold text-slate-600 mb-0.5 block">
+                  <label className="text-[10px] font-bold text-ink-secondary mb-0.5 block">
                     Hexagon Dimension:
                   </label>
                   <select
@@ -678,7 +678,7 @@ export default function GreenRightPanel({
                       setMetricsDimension(d);
                       recalculateMetrics(metricsBoundary, metricsYear, d);
                     }}
-                    className="w-full bg-white border border-slate-300 rounded-xl px-2 py-1 text-xs font-semibold text-slate-800 focus:outline-none focus:border-emerald-600"
+                    className="w-full bg-surface-card border border-hairline-strong rounded-xl px-2 py-1 text-xs font-semibold text-ink focus:outline-none focus:border-jade-600"
                   >
                     <option value="PARALLEL_SIDES_100M">100m Flat-to-Flat (8,660 m²)</option>
                     <option value="OPPOSITE_VERTICES_100M">100m Vertex-to-Vertex (6,495 m²)</option>
@@ -687,7 +687,7 @@ export default function GreenRightPanel({
               </div>
             </div>
 
-            <div className="flex items-center justify-between text-[10px] text-slate-500 pt-1 border-t border-slate-200">
+            <div className="flex items-center justify-between text-[10px] text-ink-muted pt-1 border-t border-hairline">
               <span>Boundary: <strong>{metricsData.boundaryName}</strong></span>
               <span>Obs Date: <strong>{metricsData.hexStats.observationDate}</strong></span>
             </div>
@@ -718,94 +718,94 @@ export default function GreenRightPanel({
               </details>
             )}
             {mayPresentAsValidated(metricsValidation) && (
-              <p className="mt-2 rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-[11px] font-bold text-emerald-800">
+              <p className="mt-2 rounded-xl border border-jade-300 bg-jade-50 px-3 py-1.5 text-[11px] font-bold text-jade-800">
                 ✓ Inputs validated and approved for publication.
               </p>
             )}
           </div>
 
           {/* Metric 1: Percentage of Urban Green Space Card */}
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5 relative">
+          <div className="bg-surface-subtle border border-hairline rounded-2xl p-3.5 space-y-2.5 relative">
             <div className="flex items-start justify-between">
               <div>
-                <span className="text-[10.5px] font-black uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">
+                <span className="text-[10.5px] font-black uppercase tracking-wider text-jade-800 bg-jade-100 px-2 py-0.5 rounded-full">
                   Metric 1
                 </span>
-                <h3 className="text-xs font-extrabold text-slate-800 mt-1">
+                <h3 className="text-xs font-extrabold text-ink mt-1">
                   Percentage of Urban Green Space
                 </h3>
               </div>
               <button
                 onClick={() => setActiveTooltipMetric(metricsData.metrics[0])}
-                className="text-slate-400 hover:text-emerald-700 p-1 rounded-lg hover:bg-slate-200 transition"
+                className="text-ink-muted hover:text-jade-700 p-1 rounded-lg hover:bg-hairline transition"
                 title="View formula & methodology tooltip"
               >
-                <Info className="w-4 h-4 text-emerald-700" />
+                <Info className="w-4 h-4 text-jade-700" />
               </button>
             </div>
 
             <div className="flex items-baseline justify-between">
-              <span className="text-2xl font-black text-emerald-700">
+              <span className="text-2xl font-black text-jade-700">
                 {metricsData.urbanGreenPercentage}%
               </span>
-              <span className="text-[11px] font-semibold text-slate-500">
+              <span className="text-[11px] font-semibold text-ink-muted">
                 of study area land
               </span>
             </div>
 
             {/* Visual Progress Bar */}
-            <div className="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+            <div className="w-full bg-hairline rounded-full h-2 overflow-hidden">
               <div
-                className="bg-emerald-600 h-2 rounded-full transition-all duration-500"
+                className="bg-jade-600 h-2 rounded-full transition-all duration-500"
                 style={{ width: `${Math.min(100, metricsData.urbanGreenPercentage)}%` }}
               />
             </div>
 
             {/* Area Stats Grid */}
-            <div className="grid grid-cols-2 gap-2 text-[10.5px] bg-white p-2.5 rounded-xl border border-slate-200">
+            <div className="grid grid-cols-2 gap-2 text-[10.5px] bg-surface-card p-2.5 rounded-xl border border-hairline">
               <div>
-                <span className="text-slate-500 block">Mapped Green Area:</span>
-                <strong className="text-slate-800">
+                <span className="text-ink-muted block">Mapped Green Area:</span>
+                <strong className="text-ink">
                   {metricsData.mappedGreenAreaHa.toLocaleString('en-IN')} ha ({metricsData.mappedGreenAreaKm2} km²)
                 </strong>
               </div>
               <div>
-                <span className="text-slate-500 block">Total Study Boundary:</span>
-                <strong className="text-slate-800">
+                <span className="text-ink-muted block">Total Study Boundary:</span>
+                <strong className="text-ink">
                   {metricsData.cityTotalAreaKm2} km²
                 </strong>
               </div>
             </div>
 
             {/* Spatial Distinction Callout */}
-            <div className="p-2 bg-emerald-50/70 border border-emerald-200/80 rounded-xl text-[10px] text-emerald-950 space-y-1">
-              <div className="flex items-center gap-1 font-bold text-emerald-900">
-                <Layers className="w-3 h-3 text-emerald-700" />
+            <div className="p-2 bg-jade-50/70 border border-jade-200/80 rounded-xl text-[10px] text-jade-950 space-y-1">
+              <div className="flex items-center gap-1 font-bold text-jade-900">
+                <Layers className="w-3 h-3 text-jade-700" />
                 <span>Mapped Polygons vs Satellite Raster:</span>
               </div>
-              <p className="text-slate-600 leading-snug">
+              <p className="text-ink-secondary leading-snug">
                 • <strong>Mapped Features:</strong> OpenStreetMap verified parks, mangroves &amp; BMC garden inventory clipped with spatial union (no double-counting).
               </p>
-              <p className="text-slate-600 leading-snug">
+              <p className="text-ink-secondary leading-snug">
                 • <strong>Satellite Live NDVI:</strong> Live Sentinel-2 photosynthetic canopy reflectance (distinguished from legal boundaries).
               </p>
             </div>
           </div>
 
           {/* Metric 2: Urban Population Density Card */}
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5 relative">
+          <div className="bg-surface-subtle border border-hairline rounded-2xl p-3.5 space-y-2.5 relative">
             <div className="flex items-start justify-between">
               <div>
                 <span className="text-[10.5px] font-black uppercase tracking-wider text-blue-800 bg-blue-100 px-2 py-0.5 rounded-full">
                   Metric 2
                 </span>
-                <h3 className="text-xs font-extrabold text-slate-800 mt-1">
+                <h3 className="text-xs font-extrabold text-ink mt-1">
                   Urban Population Density
                 </h3>
               </div>
               <button
                 onClick={() => setActiveTooltipMetric(metricsData.metrics[1])}
-                className="text-slate-400 hover:text-blue-700 p-1 rounded-lg hover:bg-slate-200 transition"
+                className="text-ink-muted hover:text-blue-700 p-1 rounded-lg hover:bg-hairline transition"
                 title="View formula & methodology tooltip"
               >
                 <Info className="w-4 h-4 text-blue-700" />
@@ -816,54 +816,54 @@ export default function GreenRightPanel({
               <span className="text-2xl font-black text-blue-700">
                 {metricsData.populationDensityKm2.toLocaleString('en-IN')}
               </span>
-              <span className="text-[11px] font-semibold text-slate-500">
+              <span className="text-[11px] font-semibold text-ink-muted">
                 people / km²
               </span>
             </div>
 
             {/* Population Stats Grid */}
-            <div className="grid grid-cols-2 gap-2 text-[10.5px] bg-white p-2.5 rounded-xl border border-slate-200">
+            <div className="grid grid-cols-2 gap-2 text-[10.5px] bg-surface-card p-2.5 rounded-xl border border-hairline">
               <div>
-                <span className="text-slate-500 block">Resident Population:</span>
-                <strong className="text-slate-800">
+                <span className="text-ink-muted block">Resident Population:</span>
+                <strong className="text-ink">
                   {metricsData.population.toLocaleString('en-IN')} persons
                 </strong>
               </div>
               <div>
-                <span className="text-slate-500 block">Land Area:</span>
-                <strong className="text-slate-800">
+                <span className="text-ink-muted block">Land Area:</span>
+                <strong className="text-ink">
                   {metricsData.cityTotalAreaKm2} km²
                 </strong>
               </div>
             </div>
 
-            <div className="text-[10.5px] text-slate-600 bg-white p-2.5 rounded-xl border border-slate-200 space-y-1">
+            <div className="text-[10.5px] text-ink-secondary bg-surface-card p-2.5 rounded-xl border border-hairline space-y-1">
               <div>
-                <strong className="text-slate-800">Formula:</strong> Total Population / Geographic Area in km²
+                <strong className="text-ink">Formula:</strong> Total Population / Geographic Area in km²
               </div>
               <div>
-                <strong className="text-slate-800">Source:</strong> Census of India 2011 Primary Census Abstract (PCA) &amp; BMC DP-2034 ({metricsData.populationReferenceYear})
+                <strong className="text-ink">Source:</strong> Census of India 2011 Primary Census Abstract (PCA) &amp; BMC DP-2034 ({metricsData.populationReferenceYear})
               </div>
-              <div className="text-slate-500 text-[10px] leading-snug">
+              <div className="text-ink-muted text-[10px] leading-snug">
                 Official decennial census enumeration across administrative wards without arbitrary extrapolation.
               </div>
             </div>
           </div>
 
           {/* Metric 3: Distribution of Urban Green Space Card */}
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5 relative">
+          <div className="bg-surface-subtle border border-hairline rounded-2xl p-3.5 space-y-2.5 relative">
             <div className="flex items-start justify-between">
               <div>
                 <span className="text-[10.5px] font-black uppercase tracking-wider text-teal-800 bg-teal-100 px-2 py-0.5 rounded-full">
                   Metric 3
                 </span>
-                <h3 className="text-xs font-extrabold text-slate-800 mt-1">
+                <h3 className="text-xs font-extrabold text-ink mt-1">
                   Distribution of Urban Green Space
                 </h3>
               </div>
               <button
                 onClick={() => setActiveTooltipMetric(metricsData.metrics[2])}
-                className="text-slate-400 hover:text-teal-700 p-1 rounded-lg hover:bg-slate-200 transition"
+                className="text-ink-muted hover:text-teal-700 p-1 rounded-lg hover:bg-hairline transition"
                 title="View formula & methodology tooltip"
               >
                 <Info className="w-4 h-4 text-teal-700" />
@@ -874,73 +874,73 @@ export default function GreenRightPanel({
               <span className="text-2xl font-black text-teal-700">
                 {metricsData.hexStats.medianGreenCoverPct}%
               </span>
-              <span className="text-[11px] font-semibold text-slate-500">
+              <span className="text-[11px] font-semibold text-ink-muted">
                 Median across 100m hex cells
               </span>
             </div>
 
             {/* Hex Distribution Statistics Grid */}
-            <div className="grid grid-cols-2 gap-2 text-[10.5px] bg-white p-2.5 rounded-xl border border-slate-200">
+            <div className="grid grid-cols-2 gap-2 text-[10.5px] bg-surface-card p-2.5 rounded-xl border border-hairline">
               <div>
-                <span className="text-slate-500 block">Valid Cells Analyzed:</span>
-                <strong className="text-slate-800">
+                <span className="text-ink-muted block">Valid Cells Analyzed:</span>
+                <strong className="text-ink">
                   {metricsData.hexStats.validCellsCount.toLocaleString('en-IN')} cells
                 </strong>
               </div>
               <div>
-                <span className="text-slate-500 block">Mean Cell Cover:</span>
-                <strong className="text-slate-800">
+                <span className="text-ink-muted block">Mean Cell Cover:</span>
+                <strong className="text-ink">
                   {metricsData.hexStats.meanGreenCoverPct}%
                 </strong>
               </div>
               <div>
-                <span className="text-slate-500 block">Vegetated Cells Median:</span>
-                <strong className="text-slate-800">
+                <span className="text-ink-muted block">Vegetated Cells Median:</span>
+                <strong className="text-ink">
                   {metricsData.hexStats.vegetatedCellsMedianPct}%
                 </strong>
               </div>
               <div>
-                <span className="text-slate-500 block">Cells with Greenery:</span>
-                <strong className="text-slate-800">
+                <span className="text-ink-muted block">Cells with Greenery:</span>
+                <strong className="text-ink">
                   {metricsData.hexStats.vegetatedCellsCount} ({metricsData.hexStats.vegetatedCellsRatioPct}%)
                 </strong>
               </div>
             </div>
 
             {/* Technical Grid Specification Box */}
-            <div className="p-2.5 bg-white rounded-xl border border-slate-200 text-[10px] text-slate-600 space-y-1">
+            <div className="p-2.5 bg-surface-card rounded-xl border border-hairline text-[10px] text-ink-secondary space-y-1">
               <div>
-                <strong className="text-slate-800">100m Hex Measurement:</strong>{' '}
+                <strong className="text-ink">100m Hex Measurement:</strong>{' '}
                 {metricsData.hexStats.interpretation === 'PARALLEL_SIDES_100M'
                   ? 'Flat-to-flat short diameter d = 100m (s = 57.7m, regular area = 8,660.25 m²)'
                   : 'Vertex-to-vertex long diameter D = 100m (s = 50m, regular area = 6,495.19 m²)'}
               </div>
               <div>
-                <strong className="text-slate-800">Boundary Clipping:</strong>{' '}
+                <strong className="text-ink">Boundary Clipping:</strong>{' '}
                 {metricsData.hexStats.partialBoundaryCellsCount} partial boundary cells clipped to urban perimeter.
               </div>
               <div>
-                <strong className="text-slate-800">Exclusion Rule:</strong>{' '}
+                <strong className="text-ink">Exclusion Rule:</strong>{' '}
                 Cells with valid boundary area &lt; 50 m² excluded as edge slivers ({metricsData.hexStats.excludedSliverCellsCount} slivers excluded).
               </div>
-              <div className="text-slate-500 pt-0.5 leading-snug">
+              <div className="text-ink-muted pt-0.5 leading-snug">
                 Uses actual mapped green-space geometries, not merely NDVI thresholds. Missing satellite observations are NOT counted as zero vegetation.
               </div>
             </div>
           </div>
 
           {/* Ward Distribution Breakdown Table */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-3 space-y-2.5">
+          <div className="bg-surface-card border border-hairline rounded-2xl p-3 space-y-2.5">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-xs font-black text-slate-900">
+                <h3 className="text-xs font-black text-ink">
                   All 24 BMC Administrative Wards
                 </h3>
-                <span className="text-[10px] text-slate-500">
+                <span className="text-[10px] text-ink-muted">
                   Census 2011 &amp; Mapped Green Infrastructure
                 </span>
               </div>
-              <span className="text-[10px] font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full border border-slate-200">
+              <span className="text-[10px] font-bold bg-surface-subtle text-ink-secondary px-2 py-0.5 rounded-full border border-hairline">
                 24 Wards
               </span>
             </div>
@@ -952,17 +952,17 @@ export default function GreenRightPanel({
                 value={wardTableSearch}
                 onChange={(e) => setWardTableSearch(e.target.value)}
                 placeholder="Filter by ward (e.g. Bandra, D, Colaba, S)…"
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-7 pr-2 py-1 text-xs text-slate-800 focus:outline-none focus:border-emerald-600"
+                className="w-full bg-surface-subtle border border-hairline rounded-xl pl-7 pr-2 py-1 text-xs text-ink focus:outline-none focus:border-jade-600"
               />
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2 top-2" />
+              <Search className="w-3.5 h-3.5 text-ink-muted absolute left-2 top-2" />
             </div>
 
-            <div className="overflow-x-auto max-h-72 overflow-y-auto border border-slate-100 rounded-xl">
+            <div className="overflow-x-auto max-h-72 overflow-y-auto border border-hairline rounded-xl">
               <table className="w-full text-left text-[11px]">
-                <thead className="sticky top-0 bg-slate-100 border-b border-slate-200 text-slate-600 font-bold z-10">
+                <thead className="sticky top-0 bg-surface-subtle border-b border-hairline text-ink-secondary font-bold z-10">
                   <tr>
                     <th
-                      className="py-1.5 px-2 cursor-pointer hover:text-emerald-700"
+                      className="py-1.5 px-2 cursor-pointer hover:text-jade-700"
                       onClick={() => {
                         setWardSortKey('wardCode');
                         setWardSortAsc(!wardSortAsc);
@@ -971,7 +971,7 @@ export default function GreenRightPanel({
                       Ward <ArrowUpDown className="w-2.5 h-2.5 inline" />
                     </th>
                     <th
-                      className="py-1.5 px-2 cursor-pointer hover:text-emerald-700"
+                      className="py-1.5 px-2 cursor-pointer hover:text-jade-700"
                       onClick={() => {
                         setWardSortKey('greenCoverPercent');
                         setWardSortAsc(!wardSortAsc);
@@ -980,7 +980,7 @@ export default function GreenRightPanel({
                       % Cover <ArrowUpDown className="w-2.5 h-2.5 inline" />
                     </th>
                     <th
-                      className="py-1.5 px-2 cursor-pointer hover:text-emerald-700"
+                      className="py-1.5 px-2 cursor-pointer hover:text-jade-700"
                       onClick={() => {
                         setWardSortKey('populationDensityKm2');
                         setWardSortAsc(!wardSortAsc);
@@ -989,7 +989,7 @@ export default function GreenRightPanel({
                       Density <ArrowUpDown className="w-2.5 h-2.5 inline" />
                     </th>
                     <th
-                      className="py-1.5 px-2 cursor-pointer hover:text-emerald-700"
+                      className="py-1.5 px-2 cursor-pointer hover:text-jade-700"
                       onClick={() => {
                         setWardSortKey('greenPerCapitaM2');
                         setWardSortAsc(!wardSortAsc);
@@ -999,7 +999,7 @@ export default function GreenRightPanel({
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 font-medium">
+                <tbody className="divide-y divide-hairline font-medium">
                   {metricsData.wardBreakdown
                     .filter(
                       (w) =>
@@ -1027,14 +1027,14 @@ export default function GreenRightPanel({
                           setMetricsBoundary(w.wardCode);
                           recalculateMetrics(w.wardCode, metricsYear, metricsDimension);
                         }}
-                        className={`hover:bg-emerald-50/60 cursor-pointer transition ${
-                          metricsBoundary === w.wardCode ? 'bg-emerald-50 font-bold' : ''
+                        className={`hover:bg-jade-50/60 cursor-pointer transition ${
+                          metricsBoundary === w.wardCode ? 'bg-jade-50 font-bold' : ''
                         }`}
                         title="Click to calculate metrics for this ward"
                       >
                         <td className="py-1.5 px-2">
-                          <span className="font-bold text-slate-900">Ward {w.wardCode}</span>
-                          <span className="block text-[9.5px] text-slate-400 truncate max-w-[110px]">
+                          <span className="font-bold text-ink">Ward {w.wardCode}</span>
+                          <span className="block text-[9.5px] text-ink-muted truncate max-w-[110px]">
                             {w.wardName.replace(/Ward [A-Z/]+ \((.*)\)/, '$1')}
                           </span>
                         </td>
@@ -1042,7 +1042,7 @@ export default function GreenRightPanel({
                           <span
                             className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
                               w.greenCoverPercent > 20
-                                ? 'bg-emerald-100 text-emerald-800'
+                                ? 'bg-jade-100 text-jade-800'
                                 : w.greenCoverPercent > 5
                                 ? 'bg-amber-100 text-amber-800'
                                 : 'bg-red-100 text-red-800'
@@ -1051,10 +1051,10 @@ export default function GreenRightPanel({
                             {w.greenCoverPercent}%
                           </span>
                         </td>
-                        <td className="py-1.5 px-2 text-slate-600">
+                        <td className="py-1.5 px-2 text-ink-secondary">
                           {w.populationDensityKm2.toLocaleString('en-IN')}/km²
                         </td>
-                        <td className="py-1.5 px-2 text-slate-600">
+                        <td className="py-1.5 px-2 text-ink-secondary">
                           {w.greenPerCapitaM2.toFixed(1)} m²
                         </td>
                       </tr>
@@ -1062,7 +1062,7 @@ export default function GreenRightPanel({
                 </tbody>
               </table>
             </div>
-            <p className="text-[10px] text-slate-400 italic">
+            <p className="text-[10px] text-ink-muted italic">
               Tip: Click any ward row to recalculate metrics specifically for that ward.
             </p>
           </div>
@@ -1070,62 +1070,62 @@ export default function GreenRightPanel({
           {/* Interactive Information Tooltip Modal / Popover */}
           {activeTooltipMetric && (
             <div className="fixed inset-0 z-[1200] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-              <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-                <div className="bg-slate-900 text-white p-4 flex items-center justify-between">
+              <div className="bg-surface-card rounded-2xl max-w-md w-full shadow-2xl border border-hairline overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+                <div className="bg-surface-card text-ink p-4 flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Info className="w-4 h-4 text-emerald-400" />
-                    <h4 className="text-sm font-black text-white">
+                    <Info className="w-4 h-4 text-jade-400" />
+                    <h4 className="text-sm font-black text-ink">
                       {activeTooltipMetric.name}
                     </h4>
                   </div>
                   <button
                     onClick={() => setActiveTooltipMetric(null)}
-                    className="text-slate-400 hover:text-white p-1 rounded-lg"
+                    className="text-ink-muted hover:text-ink p-1 rounded-lg"
                     aria-label="Close tooltip"
                   >
                     <X className="w-4 h-4" />
                   </button>
                 </div>
 
-                <div className="p-4 space-y-3 max-h-[75vh] overflow-y-auto text-xs text-slate-700">
+                <div className="p-4 space-y-3 max-h-[75vh] overflow-y-auto text-xs text-ink-secondary">
                   {/* Formula */}
-                  <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-1">
-                    <span className="text-[10px] font-black uppercase text-emerald-800 tracking-wider block">
+                  <div className="bg-jade-50 border border-jade-200 rounded-xl p-3 space-y-1">
+                    <span className="text-[10px] font-black uppercase text-jade-800 tracking-wider block">
                       Mathematical Formula
                     </span>
-                    <code className="text-xs font-mono font-bold text-emerald-950 block">
+                    <code className="text-xs font-mono font-bold text-jade-950 block">
                       {activeTooltipMetric.tooltip.formula}
                     </code>
                   </div>
 
                   {/* Data Source & Year */}
                   <div className="grid grid-cols-2 gap-2 text-[11px]">
-                    <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-                      <span className="text-[10px] font-bold text-slate-500 block">Data Source</span>
-                      <strong className="text-slate-900 text-[11px] block mt-0.5">
+                    <div className="bg-surface-subtle p-2.5 rounded-xl border border-hairline">
+                      <span className="text-[10px] font-bold text-ink-muted block">Data Source</span>
+                      <strong className="text-ink text-[11px] block mt-0.5">
                         {activeTooltipMetric.tooltip.dataSource}
                       </strong>
                     </div>
-                    <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-                      <span className="text-[10px] font-bold text-slate-500 block">Reference Year</span>
-                      <strong className="text-slate-900 text-[11px] block mt-0.5">
+                    <div className="bg-surface-subtle p-2.5 rounded-xl border border-hairline">
+                      <span className="text-[10px] font-bold text-ink-muted block">Reference Year</span>
+                      <strong className="text-ink text-[11px] block mt-0.5">
                         {activeTooltipMetric.tooltip.referenceYear}
                       </strong>
                     </div>
                   </div>
 
                   {/* Geographic Extent */}
-                  <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-[11px]">
-                    <span className="text-[10px] font-bold text-slate-500 block">Geographic Extent</span>
-                    <p className="text-slate-800 font-semibold mt-0.5">
+                  <div className="bg-surface-subtle p-2.5 rounded-xl border border-hairline text-[11px]">
+                    <span className="text-[10px] font-bold text-ink-muted block">Geographic Extent</span>
+                    <p className="text-ink font-semibold mt-0.5">
                       {activeTooltipMetric.tooltip.geographicExtent}
                     </p>
                   </div>
 
                   {/* Calculation Methodology */}
-                  <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-[11px]">
-                    <span className="text-[10px] font-bold text-slate-500 block">Calculation Method</span>
-                    <p className="text-slate-700 mt-0.5 leading-relaxed">
+                  <div className="bg-surface-subtle p-2.5 rounded-xl border border-hairline text-[11px]">
+                    <span className="text-[10px] font-bold text-ink-muted block">Calculation Method</span>
+                    <p className="text-ink-secondary mt-0.5 leading-relaxed">
                       {activeTooltipMetric.tooltip.calculationMethod}
                     </p>
                   </div>
@@ -1138,11 +1138,11 @@ export default function GreenRightPanel({
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between pt-2 border-t border-slate-200 text-[10px] text-slate-500">
+                  <div className="flex items-center justify-between pt-2 border-t border-hairline text-[10px] text-ink-muted">
                     <span>Confidence: <strong>{activeTooltipMetric.confidence}</strong></span>
                     <button
                       onClick={() => setActiveTooltipMetric(null)}
-                      className="bg-slate-900 text-white font-bold px-3 py-1.5 rounded-xl hover:bg-slate-800"
+                      className="bg-surface-card text-ink font-bold px-3 py-1.5 rounded-xl hover:bg-surface-subtle"
                     >
                       Got it
                     </button>
@@ -1166,10 +1166,10 @@ export default function GreenRightPanel({
             <div className="flex items-center gap-1.5 text-amber-800 text-[10px] font-black uppercase tracking-wider">
               <Sprout className="w-3.5 h-3.5" /> BMC Citizen&apos;s Handbook Annexure
             </div>
-            <h2 className="text-sm font-black text-slate-900 mt-0.5">
+            <h2 className="text-sm font-black text-ink mt-0.5">
               {hasNurseries ? 'All 27 BMC Wardwise Nurseries' : 'Nurseries'}
             </h2>
-            <p className="text-[10px] text-slate-600 mt-0.5">
+            <p className="text-[10px] text-ink-secondary mt-0.5">
               {hasNurseries ? (
                 <>Source: Greening Mumbai Handbook (pp. 82–83) · BMC &amp; WRI India.</>
               ) : (
@@ -1198,14 +1198,14 @@ export default function GreenRightPanel({
                   value={nurserySearch}
                   onChange={(e) => setNurserySearch(e.target.value)}
                   placeholder="Search plant or location…"
-                  className="w-full bg-white border border-slate-300 rounded-xl pl-7 pr-2 py-1 text-xs text-slate-800 focus:outline-none focus:border-amber-600"
+                  className="w-full bg-surface-card border border-hairline-strong rounded-xl pl-7 pr-2 py-1 text-xs text-ink focus:outline-none focus:border-amber-600"
                 />
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2 top-2" />
+                <Search className="w-3.5 h-3.5 text-ink-muted absolute left-2 top-2" />
               </div>
               <select
                 value={nurseryWard}
                 onChange={(e) => onNurseryWardChange && onNurseryWardChange(e.target.value)}
-                className="w-full bg-white border border-slate-300 rounded-xl px-2 py-1 text-xs text-slate-800 focus:outline-none focus:border-amber-600 font-semibold"
+                className="w-full bg-surface-card border border-hairline-strong rounded-xl px-2 py-1 text-xs text-ink focus:outline-none focus:border-amber-600 font-semibold"
               >
                 <option value="ALL">
                   {hasNurseries
@@ -1226,7 +1226,7 @@ export default function GreenRightPanel({
             <div className="flex-shrink-0 p-3 bg-amber-500/10 border-b border-amber-300 relative">
               <button
                 onClick={onCloseNursery}
-                className="absolute top-2 right-2 text-slate-400 hover:text-slate-700 p-1"
+                className="absolute top-2 right-2 text-ink-muted hover:text-ink-secondary p-1"
                 aria-label="Close nursery view"
               >
                 <X className="w-4 h-4" />
@@ -1234,23 +1234,23 @@ export default function GreenRightPanel({
               <span className="text-[10px] font-black uppercase tracking-wider bg-amber-200 text-amber-900 px-2 py-0.5 rounded-full">
                 Active Ward {selectedNursery.ward}
               </span>
-              <h3 className="text-sm font-black text-slate-900 mt-1">{selectedNursery.name}</h3>
-              <p className="text-[11px] text-slate-700 mt-0.5 font-medium leading-relaxed">
+              <h3 className="text-sm font-black text-ink mt-1">{selectedNursery.name}</h3>
+              <p className="text-[11px] text-ink-secondary mt-0.5 font-medium leading-relaxed">
                 {selectedNursery.sourceAddress}
               </p>
-              <div className="mt-2 text-[10.5px] space-y-0.5 text-slate-600">
+              <div className="mt-2 text-[10.5px] space-y-0.5 text-ink-secondary">
                 <div>
-                  <strong className="text-slate-800">Status:</strong>{' '}
+                  <strong className="text-ink">Status:</strong>{' '}
                   {selectedNursery.verificationStatus === 'VERIFIED'
                     ? '✓ Handbook Geocoded'
                     : '⚠️ Location Needs Verification'}
                 </div>
                 <div>
-                  <strong className="text-slate-800">Available Species:</strong>{' '}
+                  <strong className="text-ink">Available Species:</strong>{' '}
                   {selectedNursery.speciesAvailable.join(', ')}
                 </div>
                 <div>
-                  <strong className="text-slate-800">Operating Hours:</strong>{' '}
+                  <strong className="text-ink">Operating Hours:</strong>{' '}
                   {selectedNursery.operatingHours}
                 </div>
               </div>
@@ -1268,7 +1268,7 @@ export default function GreenRightPanel({
                   className={`p-3 rounded-2xl border transition cursor-pointer ${
                     isSelected
                       ? 'bg-amber-50 border-amber-500 shadow-xs'
-                      : 'bg-white border-slate-200 hover:border-slate-300 hover:shadow-xs'
+                      : 'bg-surface-card border-hairline hover:border-hairline-strong hover:shadow-xs'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1 mb-1">
@@ -1277,17 +1277,17 @@ export default function GreenRightPanel({
                     </span>
                     <span
                       className={`text-[9.5px] font-bold ${
-                        n.verificationStatus === 'VERIFIED' ? 'text-emerald-700' : 'text-amber-700'
+                        n.verificationStatus === 'VERIFIED' ? 'text-jade-700' : 'text-amber-700'
                       }`}
                     >
                       {n.verificationStatus === 'VERIFIED' ? '✓ Verified' : 'Check Location'}
                     </span>
                   </div>
-                  <h4 className="text-xs font-black text-slate-900 leading-snug">{n.name}</h4>
-                  <p className="text-[10.5px] text-slate-600 mt-1 line-clamp-2 leading-relaxed">
+                  <h4 className="text-xs font-black text-ink leading-snug">{n.name}</h4>
+                  <p className="text-[10.5px] text-ink-secondary mt-1 line-clamp-2 leading-relaxed">
                     {n.sourceAddress}
                   </p>
-                  <div className="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-500">
+                  <div className="mt-2 pt-2 border-t border-hairline flex items-center justify-between text-[10px] text-ink-muted">
                     <span>{n.speciesAvailable[0] || 'Saplings'}</span>
                     <span className="font-bold text-amber-700">Locate on Map →</span>
                   </div>
@@ -1301,28 +1301,28 @@ export default function GreenRightPanel({
       {/* ── TAB 4: 100M HEXAGON CELL INSPECTOR ─────────────────────────────── */}
       {currentTab === 'HEXAGON' && (
         <div className="flex-1 overflow-y-auto p-4 space-y-4">
-          <div className="bg-slate-900 text-white p-4 rounded-2xl border border-slate-800">
+          <div className="bg-surface-card text-ink p-4 rounded-2xl border border-hairline">
             <div className="flex items-center gap-1.5 text-cyan-400 text-xs font-black uppercase tracking-wider mb-1">
               <Hexagon className="w-4 h-4" /> 100m Hexagonal Grid Engine
             </div>
-            <h2 className="text-sm font-black text-white leading-tight">
+            <h2 className="text-sm font-black text-ink leading-tight">
               100-Metre Cell Intelligence Inspector
             </h2>
-            <p className="text-[11px] text-slate-300 mt-1 leading-relaxed">
+            <p className="text-[11px] text-ink-secondary mt-1 leading-relaxed">
               Interpretation: 100 metres across opposite parallel sides (~8,660 m² per regular
               cell). Click any cell on the map to inspect its real spatial intersection.
             </p>
           </div>
 
           {selectedHex ? (
-            <div className="bg-white border-2 border-cyan-500 rounded-2xl p-4 space-y-3 shadow-md">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+            <div className="bg-surface-card border-2 border-cyan-500 rounded-2xl p-4 space-y-3 shadow-md">
+              <div className="flex items-center justify-between border-b border-hairline pb-2">
                 <span className="text-[11px] font-mono font-bold text-cyan-800 bg-cyan-50 px-2 py-0.5 rounded-lg">
                   {selectedHex.hexId}
                 </span>
                 <button
                   onClick={onCloseHex}
-                  className="text-xs text-slate-400 hover:text-slate-700 font-bold"
+                  className="text-xs text-ink-muted hover:text-ink-secondary font-bold"
                 >
                   Clear Selection
                 </button>
@@ -1330,63 +1330,63 @@ export default function GreenRightPanel({
 
               {/* KPI Grid */}
               <div className="grid grid-cols-2 gap-2 text-xs">
-                <div className="p-2.5 bg-slate-50 rounded-xl border border-slate-200">
-                  <span className="text-[10px] text-slate-400 font-bold block uppercase">
+                <div className="p-2.5 bg-surface-subtle rounded-xl border border-hairline">
+                  <span className="text-[10px] text-ink-muted font-bold block uppercase">
                     Green Coverage
                   </span>
-                  <span className="text-base font-black text-emerald-700">
+                  <span className="text-base font-black text-jade-700">
                     {selectedHex.greenCoveragePercent}%
                   </span>
-                  <span className="text-[10px] text-slate-500 block">
+                  <span className="text-[10px] text-ink-muted block">
                     {selectedHex.intersectingAreaM2.toLocaleString()} m² of{' '}
                     {selectedHex.totalAreaM2.toLocaleString()} m²
                   </span>
                 </div>
 
-                <div className="p-2.5 bg-slate-50 rounded-xl border border-slate-200">
-                  <span className="text-[10px] text-slate-400 font-bold block uppercase">
+                <div className="p-2.5 bg-surface-subtle rounded-xl border border-hairline">
+                  <span className="text-[10px] text-ink-muted font-bold block uppercase">
                     NDVI Mean
                   </span>
-                  <span className="text-base font-black text-slate-900">
+                  <span className="text-base font-black text-ink">
                     {selectedHex.ndviMean ?? 'Unavailable'}
                   </span>
-                  <span className="text-[10px] text-slate-500 block">
+                  <span className="text-[10px] text-ink-muted block">
                     Class: {selectedHex.vegetationClass}
                   </span>
                 </div>
               </div>
 
               {/* Coordinates */}
-              <div className="p-2.5 bg-slate-50 rounded-xl border border-slate-200 text-[11px] space-y-1">
+              <div className="p-2.5 bg-surface-subtle rounded-xl border border-hairline text-[11px] space-y-1">
                 <div className="flex justify-between">
-                  <span className="text-slate-500 font-medium">Cell Centroid:</span>
-                  <span className="font-mono font-bold text-slate-800">
+                  <span className="text-ink-muted font-medium">Cell Centroid:</span>
+                  <span className="font-mono font-bold text-ink">
                     {selectedHex.centerLat.toFixed(5)}, {selectedHex.centerLon.toFixed(5)}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500 font-medium">Mapped Intersections:</span>
-                  <span className="font-bold text-slate-800">
+                  <span className="text-ink-muted font-medium">Mapped Intersections:</span>
+                  <span className="font-bold text-ink">
                     {selectedHex.mappedFeaturesCount} features
                   </span>
                 </div>
                 {selectedHex.intersectingFeatureNames.length > 0 && (
-                  <div className="pt-1 border-t border-slate-200 text-[10.5px] text-slate-600">
+                  <div className="pt-1 border-t border-hairline text-[10.5px] text-ink-secondary">
                     <strong>Intersecting:</strong>{' '}
                     {selectedHex.intersectingFeatureNames.join(', ')}
                   </div>
                 )}
                 <div className="flex justify-between pt-1">
-                  <span className="text-slate-500 font-medium">Observation Date:</span>
-                  <span className="text-slate-700">{selectedHex.observationDate}</span>
+                  <span className="text-ink-muted font-medium">Observation Date:</span>
+                  <span className="text-ink-secondary">{selectedHex.observationDate}</span>
                 </div>
               </div>
             </div>
           ) : (
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 text-center space-y-2">
-              <Hexagon className="w-8 h-8 text-slate-400 mx-auto" />
-              <div className="text-xs font-bold text-slate-700">No cell currently selected</div>
-              <p className="text-[11px] text-slate-500">
+            <div className="bg-surface-subtle border border-hairline rounded-2xl p-6 text-center space-y-2">
+              <Hexagon className="w-8 h-8 text-ink-muted mx-auto" />
+              <div className="text-xs font-bold text-ink-secondary">No cell currently selected</div>
+              <p className="text-[11px] text-ink-muted">
                 Ensure the &quot;100m Hex Grid&quot; toggle is enabled in map layers, then click any
                 hexagon on the map to inspect its real spatial intersection.
               </p>

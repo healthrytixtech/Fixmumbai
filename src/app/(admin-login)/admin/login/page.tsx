@@ -26,16 +26,16 @@ export default async function AdminLoginPage({ searchParams }: LoginPageProps) {
           : null;
 
   return (
-    <main className="min-h-screen bg-slate-950 flex items-center justify-center px-4">
-      <div className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-2xl">
+    <main className="min-h-screen bg-surface-page flex items-center justify-center px-4">
+      <div className="w-full max-w-md bg-surface-card border border-hairline rounded-2xl p-8 shadow-2xl">
         <div className="mb-8">
-          <div className="text-emerald-400 text-xs font-bold uppercase tracking-wider">
+          <div className="text-jade-400 text-xs font-bold uppercase tracking-wider">
             PriSEHAT-Pulse Authority Portal
           </div>
-          <h1 className="text-3xl font-black text-white mt-2">
+          <h1 className="text-3xl font-black text-ink mt-2">
             Authority Login
           </h1>
-          <p className="text-sm text-slate-400 mt-2">
+          <p className="text-sm text-ink-muted mt-2">
             Sign in with a Google account that has been explicitly added to the
             authority users table.
           </p>
@@ -49,7 +49,7 @@ export default async function AdminLoginPage({ searchParams }: LoginPageProps) {
 
         <a
           href={`${APP_BASE_PATH}/api/auth/google`}
-          className="w-full inline-flex items-center justify-center gap-3 bg-white hover:bg-slate-100 text-slate-900 font-bold py-3 px-4 rounded-xl transition"
+          className="w-full inline-flex items-center justify-center gap-3 bg-surface-card hover:bg-surface-subtle text-ink font-bold py-3 px-4 rounded-xl transition"
         >
           <svg viewBox="0 0 24 24" className="w-5 h-5" aria-hidden="true">
             <path fill="#4285F4" d="M21.35 12.27c0-.7-.06-1.37-.18-2.02H12v3.83h5.24a4.48 4.48 0 0 1-1.94 2.94v2.45h3.14c1.84-1.69 2.91-4.18 2.91-7.2Z" />
@@ -60,7 +60,7 @@ export default async function AdminLoginPage({ searchParams }: LoginPageProps) {
           Continue with Google
         </a>
 
-        <p className="text-[11px] leading-relaxed text-slate-500 mt-6">
+        <p className="text-[11px] leading-relaxed text-ink-muted mt-6">
           Access is controlled by the email addresses stored in the database.
           Adding an account does not require storing or handling its Google
           password.

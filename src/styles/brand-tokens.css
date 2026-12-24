@@ -1,0 +1,242 @@
+/* ==========================================================
+   HEALTHRYTIX — FIVE-GEM BRAND TOKENS
+   Version: 1.1  (adds a dark theme)
+   Scope: Healthrytix corporate website, PriSEHAT, Pulse,
+          ECO World and its four pillars.
+
+   Source of truth for this app's brand surface. Do not add
+   ad-hoc hex values in components — add a token here instead,
+   or use the Tailwind aliases in tailwind.config.js.
+
+   Two layers, and the difference matters:
+
+     1. THE GEMS are brand constants. Identical in both themes.
+        Neelam is Neelam whether the page is light or dark.
+
+     2. THE SEMANTIC TOKENS are roles — page surface, body text,
+        hairline, accent. These flip with the theme. They are
+        published as space-separated RGB channels so Tailwind can
+        apply an alpha value (bg-surface-card/80), which a plain
+        hex custom property cannot support.
+
+   A component should name the ROLE (bg-surface-card, text-ink,
+   border-hairline) unless it genuinely means the brand constant,
+   such as the logo tile. Role names are what make dark mode work.
+
+   Fonts are self-hosted and preloaded by next/font in
+   src/app/layout.tsx, which supplies --font-manrope and
+   --font-inter. No remote font request is made at runtime.
+
+   This file holds tokens and brand component classes only.
+   The element-level defaults from the brand sheet (body, h1-h6,
+   focus ring, form font inheritance) live in src/app/globals.css
+   inside @layer base, because css-loader hoists @import above
+   `@tailwind base` and Preflight would otherwise reset them.
+   ========================================================== */
+
+:root {
+  /* ======================================================
+     LAYER 1 — THE FIVE GEMS. Brand constants, never themed.
+     ====================================================== */
+
+  /* 01 — NEELAM | Sapphire: trust, intelligence, governance */
+  --gem-neelam-deep: #133863;
+  --gem-neelam-mid: #1E5699;
+  --gem-neelam-tint: #EBF2FA;
+
+  /* 02 — JADE | Botanical green: ecology, recovery, wellbeing */
+  --gem-jade: #1F7A5C;
+  --gem-jade-soft: #E6F4EF;
+
+  /* 03 — AMBER | Golden resin: heat, exposure, action */
+  --gem-amber: #D97706;
+  --gem-amber-hover: #B45309;
+  --gem-amber-soft: #FEF3C7;
+
+  /* 04 — QUARTZ | Clear crystal: canvas, clarity, transparency */
+  --gem-quartz: #F7F9FB;
+  --gem-quartz-border: #E2E8F0;
+  --color-white: #FFFFFF;
+
+  /* 05 — MICA | Layered earth: regional context, lifestyle */
+  --gem-mica: #EFECE6;
+  --gem-mica-muted: #8A8175;
+  --gem-earth-dark: #575047;
+
+  /* ======================================================
+     LAYER 2 — SEMANTIC ROLES. Light theme. RGB channels.
+     ====================================================== */
+
+  /* Surfaces */
+  --surface-page-rgb: 247 249 251;        /* Quartz          */
+  --surface-card-rgb: 255 255 255;        /* White           */
+  --surface-subtle-rgb: 236 241 247;      /* recessed inset  */
+  --surface-editorial-rgb: 239 236 230;   /* Mica            */
+  --surface-info-rgb: 235 242 250;        /* Neelam tint     */
+  --surface-positive-rgb: 230 244 239;    /* Jade soft       */
+  --surface-warning-rgb: 254 243 199;     /* Amber soft      */
+
+  /* Borders and focus */
+  --border-default-rgb: 226 232 240;      /* Quartz border   */
+  --border-strong-rgb: 199 210 223;
+  --focus-ring-rgb: 30 86 153;            /* Neelam mid      */
+
+  /* Text */
+  --text-primary-rgb: 19 56 99;           /* Neelam deep     */
+  --text-secondary-rgb: 87 80 71;         /* Earth dark      */
+  --text-muted-rgb: 138 129 117;          /* Mica muted      */
+  --text-inverse-rgb: 255 255 255;
+
+  /* Accent: the Neelam voice, for links and selected states */
+  --accent-rgb: 30 86 153;                /* Neelam mid      */
+
+  /* Telemetry semantics — retain these MEANINGS everywhere.
+     The hue is the meaning; the lightness adapts to the theme. */
+  --signal-heat-rgb: 217 119 6;           /* Amber           */
+  --signal-air-rgb: 30 86 153;            /* Neelam mid      */
+  --signal-green-space-rgb: 31 122 92;    /* Jade            */
+  --signal-place-rgb: 138 129 117;        /* Mica muted      */
+
+  /* Convenience hex forms, derived so they can never drift */
+  --surface-page: rgb(var(--surface-page-rgb));
+  --surface-card: rgb(var(--surface-card-rgb));
+  --surface-subtle: rgb(var(--surface-subtle-rgb));
+  --surface-editorial: rgb(var(--surface-editorial-rgb));
+  --surface-info: rgb(var(--surface-info-rgb));
+  --surface-positive: rgb(var(--surface-positive-rgb));
+  --surface-warning: rgb(var(--surface-warning-rgb));
+  --border-default: rgb(var(--border-default-rgb));
+  --border-strong: rgb(var(--border-strong-rgb));
+  --focus-ring: rgb(var(--focus-ring-rgb));
+  --text-primary: rgb(var(--text-primary-rgb));
+  --text-secondary: rgb(var(--text-secondary-rgb));
+  --text-muted: rgb(var(--text-muted-rgb));
+  --text-inverse: rgb(var(--text-inverse-rgb));
+  --accent: rgb(var(--accent-rgb));
+  --signal-heat: rgb(var(--signal-heat-rgb));
+  --signal-air: rgb(var(--signal-air-rgb));
+  --signal-green-space: rgb(var(--signal-green-space-rgb));
+  --signal-place: rgb(var(--signal-place-rgb));
+
+  /* Brand typography — next/font supplies the variables below. */
+  --font-heading: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Type scale */
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 1rem;     /* 16px */
+  --text-lg: 1.125rem;   /* 18px */
+  --text-xl: 1.25rem;    /* 20px */
+  --text-2xl: 1.5rem;    /* 24px */
+  --text-3xl: 2rem;      /* 32px */
+  --text-4xl: 2.75rem;   /* 44px */
+  --text-hero: clamp(2.25rem, 5vw, 4rem);
+
+  /* Weights */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  /* Line heights */
+  --leading-tight: 1.15;
+  --leading-heading: 1.25;
+  --leading-body: 1.6;
+
+  /* Layout */
+  --radius-sm: 6px;
+  --radius-button: 10px;
+  --radius-card: 16px;
+  --radius-panel: 20px;
+  --content-max: 1200px;
+
+  /* Shadows: restrained, low elevation */
+  --shadow-card: 0 4px 18px rgba(19, 56, 99, 0.06);
+  --shadow-dropdown: 0 10px 30px rgba(19, 56, 99, 0.12);
+
+  /* Primary action: dark Neelam text on Amber for contrast.
+     Deliberately identical in both themes — Amber carries 5.4:1
+     against #1B1B1B on light AND 5.6:1 against the dark page, so
+     the primary action never changes appearance. */
+  --button-primary-bg: var(--gem-amber);
+  --button-primary-text: #1B1B1B;
+  --button-primary-hover: var(--gem-amber-hover);
+  --button-secondary-bg: transparent;
+  --button-secondary-text: var(--accent);
+  --button-secondary-border: var(--accent);
+
+  /* ECO World pillar identities */
+  --pillar-governix: var(--gem-neelam-deep);
+  --pillar-businix: var(--gem-mica);
+  --pillar-businix-accent: var(--gem-jade);
+  --pillar-innovix: var(--gem-amber);
+  --pillar-wellnix: var(--gem-jade);
+
+  color-scheme: light;
+}
+
+/* ==========================================================
+   DARK THEME
+   Surfaces are Neelam-hued rather than neutral grey, so the
+   brand still reads at night. Accents move to the lighter end
+   of each gem's ramp to clear AA on the dark page:
+     text-primary 16.2:1   text-secondary 9.2:1   muted 5.3:1
+     accent/air   8.6:1    green 8.8:1            heat 10.7:1
+   ========================================================== */
+.dark {
+  --surface-page-rgb: 14 24 36;           /* deep Neelam ink */
+  --surface-card-rgb: 25 36 49;
+  --surface-subtle-rgb: 18 28 40;      /* recessed */
+  --surface-editorial-rgb: 37 33 25;      /* Mica, darkened  */
+  --surface-info-rgb: 28 49 76;
+  --surface-positive-rgb: 16 54 40;
+  --surface-warning-rgb: 69 41 17;
+
+  --border-default-rgb: 50 58 69;
+  --border-strong-rgb: 77 89 105;
+  --focus-ring-rgb: 157 182 215;          /* neelam-300      */
+
+  --text-primary-rgb: 241 244 247;
+  --text-secondary-rgb: 179 187 198;
+  --text-muted-rgb: 145 140 129;
+  --text-inverse-rgb: 14 24 36;
+
+  --accent-rgb: 157 182 215;              /* neelam-300      */
+
+  /* Same hues, lifted for a dark ground. Meanings unchanged. */
+  --signal-heat-rgb: 251 191 36;          /* amber-400       */
+  --signal-air-rgb: 157 182 215;          /* neelam-300      */
+  --signal-green-space-rgb: 154 190 167;  /* jade-300        */
+  --signal-place-rgb: 145 140 129;
+
+  /* Elevation reads as a darker spill, not a grey haze. */
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.45);
+  --shadow-dropdown: 0 10px 30px rgba(0, 0, 0, 0.55);
+
+  color-scheme: dark;
+}
+
+/* Primary button example */
+.button-primary {
+  background: var(--button-primary-bg);
+  color: var(--button-primary-text);
+  border: 1px solid var(--button-primary-bg);
+  border-radius: var(--radius-button);
+  font-weight: var(--weight-semibold);
+}
+
+.button-primary:hover {
+  background: var(--button-primary-hover);
+  border-color: var(--button-primary-hover);
+}
+
+/* Telemetry labels */
+.signal-heat { color: var(--signal-heat); }
+.signal-air { color: var(--signal-air); }
+.signal-green { color: var(--signal-green-space); }
+.signal-place { color: var(--signal-place); }
+
+/* Note: never communicate risk, verification, or health status by
+   colour alone. Pair colour with text, icons, labels, and patterns. */

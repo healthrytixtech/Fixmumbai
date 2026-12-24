@@ -1,22 +1,62 @@
 @import 'leaflet/dist/leaflet.css';
+@import '../styles/brand-tokens.css';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --foreground-rgb: 15, 23, 42;
-  --background-start-rgb: 255, 255, 255;
-  --background-end-rgb: 248, 250, 252;
-}
+/* Element-level defaults from the Healthrytix brand sheet.
+ * These live here rather than in brand-tokens.css because css-loader
+ * hoists @import above `@tailwind base`, so Preflight would reset them.
+ * Declaring them inside @layer base keeps them after Preflight in the
+ * cascade while still losing to any utility class. */
+@layer base {
+  /* color-scheme is set by the theme tokens (:root and .dark) so that
+   * native UI — form controls, scrollbars, the browser's own canvas —
+   * follows the chosen theme rather than the OS preference. */
+  html {
+    overflow-x: hidden;
+    max-width: 100vw;
+    background: var(--surface-page);
+  }
 
-html, body {
-  color: rgb(var(--foreground-rgb));
-  background-color: #FFFFFF;
-  min-height: 100vh;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  overflow-x: hidden;
-  max-width: 100vw;
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--surface-page);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-body);
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--text-primary);
+    font-family: var(--font-heading);
+    line-height: var(--leading-heading);
+  }
+
+  h1 {
+    font-size: var(--text-hero);
+    font-weight: var(--weight-extrabold);
+    line-height: var(--leading-tight);
+  }
+
+  h2, h3 {
+    font-weight: var(--weight-bold);
+  }
+
+  button, input, select, textarea {
+    font: inherit;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
 }
 
 @keyframes fadeIn {
@@ -31,6 +71,30 @@ html, body {
 .custom-leaflet-marker {
   background: transparent;
   border: none;
+}
+
+/* Leaflet paints its own light chrome. Keep the map's furniture on theme;
+ * the tiles themselves are handled per-map. */
+.dark .leaflet-container {
+  background: var(--surface-card);
+}
+.dark .leaflet-control-zoom a,
+.dark .leaflet-bar a {
+  background: var(--surface-card);
+  color: var(--text-primary);
+  border-color: var(--border-default);
+}
+.dark .leaflet-control-attribution {
+  background: rgb(var(--surface-card-rgb) / 0.8);
+  color: var(--text-muted);
+}
+.dark .leaflet-control-attribution a {
+  color: var(--accent);
+}
+.dark .leaflet-popup-content-wrapper,
+.dark .leaflet-popup-tip {
+  background: var(--surface-card);
+  color: var(--text-primary);
 }
 
 /* Custom scrollbar for clean dashboard panels */
@@ -50,11 +114,11 @@ html, body {
   background: transparent;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #E5EBE7;
+  background: var(--border-default);
   border-radius: 9999px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #CBD5E1;
+  background: var(--border-strong);
 }
 
 /* Safe area for mobile bottom nav (notch devices) */
@@ -77,3 +141,10 @@ html, body {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Respect a reduced-motion preference for the decorative entrances. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fadeIn,
+  .animate-slideUp {
+    animation: none;
+  }
+}
