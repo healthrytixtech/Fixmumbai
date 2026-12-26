@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, Manrope } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import Header from '@/components/navigation/Header';
 import Footer from '@/components/navigation/Footer';
@@ -7,23 +7,34 @@ import ParticleShell from '@/components/ui/ParticleShell';
 import AppCityProvider from '@/components/city/AppCityProvider';
 import { THEME_INIT_SCRIPT } from '@/lib/theme';
 
-/* Healthrytix brand typography. next/font downloads these at build time
- * and serves them from our own origin, so there is no runtime request to
- * fonts.googleapis.com and no third-party font cookie — which is what the
- * brand sheet asks for in production and what the pilot's privacy
- * baseline (no non-essential third-party calls) requires. */
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+/* Healthrytix brand typography, self-hosted from src/app/fonts.
+ *
+ * These are `next/font/local` rather than `next/font/google` on purpose.
+ * The Google loader downloads from fonts.googleapis.com during `next build`,
+ * so the build needs network access to Google and fails outright in CI when
+ * it is unavailable. Committing the files makes the build deterministic and
+ * offline-capable, satisfies the brand sheet's own instruction to self-host
+ * in production, and keeps the pilot's privacy baseline of no non-essential
+ * third-party calls — for the visitor's browser and for the build.
+ *
+ * Both are variable fonts, so one file per family covers every brand weight
+ * (Inter 400-700, Manrope 500-800). See src/app/fonts/README.md. */
+const inter = localFont({
+  src: './fonts/Inter-latin-variable.woff2',
+  weight: '100 900',
+  style: 'normal',
   variable: '--font-inter',
   display: 'swap',
+  fallback: ['ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
 });
 
-const manrope = Manrope({
-  subsets: ['latin'],
-  weight: ['500', '600', '700', '800'],
+const manrope = localFont({
+  src: './fonts/Manrope-latin-variable.woff2',
+  weight: '200 800',
+  style: 'normal',
   variable: '--font-manrope',
   display: 'swap',
+  fallback: ['ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
 });
 
 export const metadata: Metadata = {

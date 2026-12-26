@@ -23,9 +23,10 @@
    border-hairline) unless it genuinely means the brand constant,
    such as the logo tile. Role names are what make dark mode work.
 
-   Fonts are self-hosted and preloaded by next/font in
-   src/app/layout.tsx, which supplies --font-manrope and
-   --font-inter. No remote font request is made at runtime.
+   Fonts are self-hosted with next/font/local in src/app/layout.tsx,
+   which supplies --font-manrope and --font-inter. The woff2 files are
+   committed under src/app/fonts, so there is no font request to a
+   third party at runtime and none during the build either.
 
    This file holds tokens and brand component classes only.
    The element-level defaults from the brand sheet (body, h1-h6,
