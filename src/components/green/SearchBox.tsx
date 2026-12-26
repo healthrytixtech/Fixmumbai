@@ -77,7 +77,7 @@ export default function SearchBox({
   const getCategoryBadge = (res: GeocodeResult) => {
     switch (res.category) {
       case 'PARK':
-        return { label: 'Park', icon: <Trees className="w-3 h-3 text-emerald-600" />, bg: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
+        return { label: 'Park', icon: <Trees className="w-3 h-3 text-jade-600" />, bg: 'bg-jade-50 text-jade-700 border-jade-200' };
       case 'FOREST':
       case 'NATURE_RESERVE':
         return { label: 'Reserve', icon: <TreePine className="w-3 h-3 text-teal-600" />, bg: 'bg-teal-50 text-teal-700 border-teal-200' };
@@ -86,15 +86,15 @@ export default function SearchBox({
       case 'LOCALITY':
         return { label: 'Locality', icon: <MapPin className="w-3 h-3 text-blue-600" />, bg: 'bg-blue-50 text-blue-700 border-blue-200' };
       default:
-        return { label: 'Place', icon: <Compass className="w-3 h-3 text-slate-500" />, bg: 'bg-slate-50 text-slate-700 border-slate-200' };
+        return { label: 'Place', icon: <Compass className="w-3 h-3 text-ink-muted" />, bg: 'bg-surface-subtle text-ink-secondary border-hairline' };
     }
   };
 
   return (
     <div className="relative w-full max-w-md select-none font-sans">
       {/* Search Input Bar */}
-      <div className="flex items-center bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-2xl shadow-[0_6px_24px_rgba(0,0,0,0.12)] px-3.5 py-2.5 gap-2.5 focus-within:ring-2 focus-within:ring-emerald-500 focus-within:border-emerald-500 transition-all">
-        <Search className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+      <div className="flex items-center bg-surface-card/95 backdrop-blur-md border border-hairline/90 rounded-2xl shadow-[0_6px_24px_rgba(0,0,0,0.12)] px-3.5 py-2.5 gap-2.5 focus-within:ring-2 focus-within:ring-jade-500 focus-within:border-jade-500 transition-all">
+        <Search className="w-4 h-4 text-jade-600 flex-shrink-0" />
         
         <input
           ref={inputRef}
@@ -106,7 +106,7 @@ export default function SearchBox({
           }}
           onKeyDown={handleKeyDown}
           placeholder={`Search ${cityName} areas, parks...`}
-          className="flex-1 text-xs text-slate-800 bg-transparent outline-none placeholder:text-slate-400 font-medium"
+          className="flex-1 text-xs text-ink bg-transparent outline-none placeholder:text-ink-muted font-medium"
           aria-label={`Search ${cityName} locality or park`}
           aria-autocomplete="list"
           aria-controls="green-search-results"
@@ -114,7 +114,7 @@ export default function SearchBox({
         />
 
         {loading && (
-          <Loader2 className="w-3.5 h-3.5 text-emerald-600 animate-spin flex-shrink-0" />
+          <Loader2 className="w-3.5 h-3.5 text-jade-600 animate-spin flex-shrink-0" />
         )}
 
         {query.length > 0 && !loading && (
@@ -124,7 +124,7 @@ export default function SearchBox({
               setSelectedIndex(-1);
               inputRef.current?.focus();
             }}
-            className="w-5 h-5 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-600 transition"
+            className="w-5 h-5 rounded-full hover:bg-surface-subtle flex items-center justify-center text-ink-muted hover:text-ink-secondary transition"
             aria-label="Clear search"
           >
             <X className="w-3.5 h-3.5" />
@@ -136,14 +136,14 @@ export default function SearchBox({
             type="button"
             onClick={onFetchLocation}
             disabled={geoLoading}
-            className="w-6 h-6 rounded-lg text-[#087F5B] hover:bg-emerald-50 active:scale-90 transition-all flex items-center justify-center flex-shrink-0"
+            className="w-6 h-6 rounded-lg text-signal-green hover:bg-jade-50 active:scale-90 transition-all flex items-center justify-center flex-shrink-0"
             title="Fetch my location & check city"
             aria-label="Fetch my current location"
           >
             {geoLoading ? (
-              <Loader2 className="w-3.5 h-3.5 text-emerald-600 animate-spin" />
+              <Loader2 className="w-3.5 h-3.5 text-jade-600 animate-spin" />
             ) : (
-              <Navigation className="w-3.5 h-3.5 text-[#087F5B]" />
+              <Navigation className="w-3.5 h-3.5 text-signal-green" />
             )}
           </button>
         )}
@@ -155,7 +155,7 @@ export default function SearchBox({
           ref={listRef}
           id="green-search-results"
           role="listbox"
-          className="absolute top-full mt-2 left-0 right-0 bg-white/98 backdrop-blur-lg border border-slate-200 rounded-2xl shadow-[0_12px_36px_rgba(0,0,0,0.18)] z-[2000] max-h-80 overflow-y-auto overflow-x-hidden p-1.5 divide-y divide-slate-100"
+          className="absolute top-full mt-2 left-0 right-0 bg-surface-card/98 backdrop-blur-lg border border-hairline rounded-2xl shadow-[0_12px_36px_rgba(0,0,0,0.18)] z-[2000] max-h-80 overflow-y-auto overflow-x-hidden p-1.5 divide-y divide-hairline"
         >
           {results.map((r, i) => {
             const badge = getCategoryBadge(r);
@@ -171,18 +171,18 @@ export default function SearchBox({
                   }}
                   onMouseEnter={() => setSelectedIndex(i)}
                   className={`w-full text-left px-3.5 py-2.5 rounded-xl transition flex items-center justify-between gap-3 cursor-pointer ${
-                    isSelected ? 'bg-emerald-50 text-emerald-950' : 'hover:bg-slate-50 text-slate-800'
+                    isSelected ? 'bg-jade-50 text-jade-950' : 'hover:bg-surface-subtle text-ink'
                   }`}
                 >
                   <div className="flex items-start gap-2.5 min-w-0 flex-1">
-                    <div className="mt-0.5 p-1 rounded-lg bg-slate-100 flex-shrink-0">
+                    <div className="mt-0.5 p-1 rounded-lg bg-surface-subtle flex-shrink-0">
                       {badge.icon}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="font-bold text-xs leading-tight truncate text-slate-900">
+                      <div className="font-bold text-xs leading-tight truncate text-ink">
                         {r.name}
                       </div>
-                      <div className="text-[10.5px] text-slate-500 truncate leading-tight mt-0.5">
+                      <div className="text-[10.5px] text-ink-muted truncate leading-tight mt-0.5">
                         {r.displayName}
                       </div>
                     </div>

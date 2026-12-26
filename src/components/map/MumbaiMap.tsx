@@ -105,14 +105,14 @@ export default function MumbaiMap({
   if (!mounted) {
     return (
       <div
-        className="w-full bg-slate-50 rounded-3xl flex items-center justify-center text-slate-500 border border-[#E2E8F0] shadow-sm"
+        className="w-full bg-surface-subtle rounded-3xl flex items-center justify-center text-ink-muted border border-hairline shadow-sm"
         style={{ height }}
       >
         <div className="flex flex-col items-center gap-2.5">
-          <div className="w-10 h-10 rounded-2xl bg-[#EAF6EF] text-[#087F5B] flex items-center justify-center animate-bounce">
-            <MapPin className="w-5 h-5 text-[#087F5B]" />
+          <div className="w-10 h-10 rounded-2xl bg-surface-positive text-signal-green flex items-center justify-center animate-bounce">
+            <MapPin className="w-5 h-5 text-signal-green" />
           </div>
-          <span className="text-xs font-bold text-slate-700">Loading Mumbai Live Civic Map...</span>
+          <span className="text-xs font-bold text-ink-secondary">Loading Mumbai Live Civic Map...</span>
         </div>
       </div>
     );
@@ -131,7 +131,7 @@ export default function MumbaiMap({
       symbol = 'P';
     }
     if (status === 'VERIFIED' || status === 'RESOLUTION_SUBMITTED') {
-      color = '#087F5B'; // Deep green for Resolved
+      color = '#1F7A5C'; // Deep green for Resolved
       symbol = 'V';
     }
 
@@ -174,7 +174,7 @@ export default function MumbaiMap({
   const createWardBadgeIcon = (wardCode: string, index: number) => {
     const isRed = index % 3 === 0 || wardCode.includes('K') || wardCode.includes('L');
     const isTeal = index % 5 === 0;
-    const bgColor = isTeal ? '#087F5B' : isRed ? '#EF2929' : '#F59E0B';
+    const bgColor = isTeal ? '#1F7A5C' : isRed ? '#EF2929' : '#F59E0B';
     const textColor = '#FFFFFF';
     const label = wardCode.charAt(0);
 
@@ -187,7 +187,7 @@ export default function MumbaiMap({
         display: flex;
         align-items: center;
         justify-content: center;
-        border: 2px solid #FFFFFF;
+        border: 2px solid var(--surface-card);
         box-shadow: 0 3px 8px rgba(0,0,0,0.25);
         color: ${textColor};
         font-weight: 800;
@@ -234,7 +234,7 @@ export default function MumbaiMap({
 
   return (
     <div
-      className="relative w-full rounded-3xl overflow-hidden border border-[#E2E8F0] shadow-sm pulse-map bg-slate-50"
+      className="relative w-full rounded-3xl overflow-hidden border border-hairline shadow-sm pulse-map bg-surface-subtle"
       style={{ height }}
     >
       <style>{`
@@ -245,7 +245,7 @@ export default function MumbaiMap({
           background: rgba(255, 255, 255, 0.88) !important;
           backdrop-filter: blur(4px);
           border-radius: 8px 0 0 0;
-          color: #64748B;
+          color: var(--text-secondary);
         }
         .pulse-map .leaflet-control-zoom {
           display: none !important;
@@ -261,7 +261,7 @@ export default function MumbaiMap({
           className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition flex items-center gap-1 shadow-xs active:scale-95 ${
             showWards
               ? 'bg-[#075B43] text-white shadow-xs'
-              : 'bg-white/95 backdrop-blur text-slate-700 hover:bg-slate-100 border border-slate-200'
+              : 'bg-surface-card/95 backdrop-blur text-ink-secondary hover:bg-surface-subtle border border-hairline'
           }`}
         >
           <Navigation className="w-3 h-3 rotate-45" />
@@ -270,28 +270,28 @@ export default function MumbaiMap({
 
         <Link
           href="/air-quality"
-          className="px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition flex items-center gap-1 bg-white/95 backdrop-blur text-slate-700 hover:text-[#087F5B] hover:bg-slate-50 border border-slate-200 shadow-xs"
+          className="px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition flex items-center gap-1 bg-surface-card/95 backdrop-blur text-ink-secondary hover:text-signal-green hover:bg-surface-subtle border border-hairline shadow-xs"
         >
-          <Wind className="w-3 h-3 text-slate-500" />
+          <Wind className="w-3 h-3 text-ink-muted" />
           <span>Show Air Quality</span>
         </Link>
 
         <Link
           href={greenDensityHref}
-          className="px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition flex items-center gap-1 bg-white/95 backdrop-blur text-slate-700 hover:text-[#087F5B] hover:bg-slate-50 border border-slate-200 shadow-xs"
+          className="px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition flex items-center gap-1 bg-surface-card/95 backdrop-blur text-ink-secondary hover:text-signal-green hover:bg-surface-subtle border border-hairline shadow-xs"
         >
-          <Leaf className="w-3 h-3 text-[#087F5B]" />
+          <Leaf className="w-3 h-3 text-signal-green" />
           <span>Green Density</span>
         </Link>
       </div>
 
       {/* ── Left Map Zoom & Locate Controls (Matching Reference Image) ── */}
       <div className="absolute top-3 left-3 z-[400] flex flex-col gap-1.5">
-        <div className="bg-white/95 backdrop-blur rounded-lg border border-slate-200 shadow-sm flex flex-col overflow-hidden">
+        <div className="bg-surface-card/95 backdrop-blur rounded-lg border border-hairline shadow-sm flex flex-col overflow-hidden">
           <button
             type="button"
             onClick={() => mapInstance?.zoomIn()}
-            className="w-7 h-7 flex items-center justify-center text-slate-700 hover:bg-slate-100 transition border-b border-slate-100"
+            className="w-7 h-7 flex items-center justify-center text-ink-secondary hover:bg-surface-subtle transition border-b border-hairline"
             aria-label="Zoom In"
           >
             <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -299,7 +299,7 @@ export default function MumbaiMap({
           <button
             type="button"
             onClick={() => mapInstance?.zoomOut()}
-            className="w-7 h-7 flex items-center justify-center text-slate-700 hover:bg-slate-100 transition"
+            className="w-7 h-7 flex items-center justify-center text-ink-secondary hover:bg-surface-subtle transition"
             aria-label="Zoom Out"
           >
             <Minus className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -310,11 +310,11 @@ export default function MumbaiMap({
           type="button"
           onClick={handleLocateMe}
           disabled={locating}
-          className="w-7 h-7 rounded-lg bg-white/95 backdrop-blur border border-slate-200 shadow-sm flex items-center justify-center text-slate-700 hover:text-[#087F5B] hover:bg-slate-100 transition"
+          className="w-7 h-7 rounded-lg bg-surface-card/95 backdrop-blur border border-hairline shadow-sm flex items-center justify-center text-ink-secondary hover:text-signal-green hover:bg-surface-subtle transition"
           aria-label="Find my location"
           title="Locate my position"
         >
-          <Compass className={`w-3.5 h-3.5 ${locating ? 'animate-spin text-[#087F5B]' : ''}`} />
+          <Compass className={`w-3.5 h-3.5 ${locating ? 'animate-spin text-signal-green' : ''}`} />
         </button>
       </div>
 
@@ -323,11 +323,11 @@ export default function MumbaiMap({
         <button
           type="button"
           onClick={() => setMapType(mapType === 'streets' ? 'satellite' : 'streets')}
-          className="bg-white/95 backdrop-blur border border-slate-200 rounded-xl p-1 shadow-md flex items-center gap-2 pr-2.5 text-xs font-bold text-slate-800 hover:bg-slate-50 transition"
+          className="bg-surface-card/95 backdrop-blur border border-hairline rounded-xl p-1 shadow-md flex items-center gap-2 pr-2.5 text-xs font-bold text-ink hover:bg-surface-subtle transition"
           title="Toggle map layers"
         >
           <div
-            className="w-7 h-7 rounded-lg overflow-hidden bg-cover bg-center border border-slate-200 flex-shrink-0"
+            className="w-7 h-7 rounded-lg overflow-hidden bg-cover bg-center border border-hairline flex-shrink-0"
             style={{
               backgroundImage: mapType === 'streets'
                 ? `url(${withBasePath('/images/satellite-thumb.jpg')})`
@@ -335,7 +335,7 @@ export default function MumbaiMap({
             }}
           />
           <span className="capitalize">{mapType === 'streets' ? 'Satellite' : 'Streets'}</span>
-          <span className="text-[10px] text-slate-400">▼</span>
+          <span className="text-[10px] text-ink-muted">▼</span>
         </button>
       </div>
 
@@ -344,7 +344,7 @@ export default function MumbaiMap({
         <button
           type="button"
           onClick={handleRecenter}
-          className="w-9 h-9 rounded-xl bg-white/95 backdrop-blur border border-slate-200 shadow-md flex items-center justify-center text-slate-700 hover:text-[#087F5B] hover:bg-slate-100 transition"
+          className="w-9 h-9 rounded-xl bg-surface-card/95 backdrop-blur border border-hairline shadow-md flex items-center justify-center text-ink-secondary hover:text-signal-green hover:bg-surface-subtle transition"
           aria-label="Recenter map"
           title="Recenter city view"
         >
@@ -401,10 +401,10 @@ export default function MumbaiMap({
                 <div className="text-[10px] font-black text-[#EF2929] uppercase tracking-wider">
                   {w.regionZone} • BMC WARD {w.wardCode}
                 </div>
-                <div className="font-extrabold text-sm text-slate-900 leading-tight">{w.wardName}</div>
-                <div className="text-slate-600 text-[11px] font-semibold pt-1">Assistant Commissioner:</div>
-                <div className="text-slate-900 font-bold text-xs">{w.assistantCommissioner}</div>
-                <div className="text-slate-400 text-[10px] border-t border-slate-100 pt-1 mt-1 truncate">
+                <div className="font-extrabold text-sm text-ink leading-tight">{w.wardName}</div>
+                <div className="text-ink-secondary text-[11px] font-semibold pt-1">Assistant Commissioner:</div>
+                <div className="text-ink font-bold text-xs">{w.assistantCommissioner}</div>
+                <div className="text-ink-muted text-[10px] border-t border-hairline pt-1 mt-1 truncate">
                   {w.wardOfficeName}
                 </div>
               </div>
@@ -425,9 +425,9 @@ export default function MumbaiMap({
               }}
             >
               <Popup className="prisehat-pulse-leaflet-popup">
-                <div className="p-1 space-y-2 max-w-[260px] text-slate-900 font-sans">
+                <div className="p-1 space-y-2 max-w-[260px] text-ink font-sans">
                   {report.photoUrl && (
-                    <div className="relative h-28 w-full rounded-xl overflow-hidden bg-slate-100 border border-slate-200">
+                    <div className="relative h-28 w-full rounded-xl overflow-hidden bg-surface-subtle border border-hairline">
                       <img src={report.photoUrl} alt={report.categoryName} className="w-full h-full object-cover" />
                       <div className="absolute top-2 left-2">
                         <StatusBadge status={report.status} size="sm" />
@@ -436,32 +436,32 @@ export default function MumbaiMap({
                   )}
 
                   {!report.photoUrl && (
-                    <div className="flex items-center justify-between border-b pb-1 border-slate-200">
+                    <div className="flex items-center justify-between border-b pb-1 border-hairline">
                       <span className="font-mono font-bold text-xs text-[#EF2929]">{report.publicReportId}</span>
                       <StatusBadge status={report.status} size="sm" />
                     </div>
                   )}
 
                   <div>
-                    <div className="text-sm font-black text-slate-900 leading-tight">{report.categoryName}</div>
-                    <div className="text-[11px] text-slate-600 flex items-center gap-1 font-semibold mt-1">
-                      <Navigation className="w-3.5 h-3.5 text-[#087F5B] shrink-0" />
+                    <div className="text-sm font-black text-ink leading-tight">{report.categoryName}</div>
+                    <div className="text-[11px] text-ink-secondary flex items-center gap-1 font-semibold mt-1">
+                      <Navigation className="w-3.5 h-3.5 text-signal-green shrink-0" />
                       <span className="truncate">{report.locality}</span>
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between text-[10px] text-slate-500 font-medium border-t border-slate-100 pt-1.5">
+                  <div className="flex items-center justify-between text-[10px] text-ink-muted font-medium border-t border-hairline pt-1.5">
                     <span className="flex items-center gap-1">
-                      <Calendar className="w-3 h-3 text-slate-400" />
+                      <Calendar className="w-3 h-3 text-ink-muted" />
                       {report.createdAt ? new Date(report.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : 'Recent'}
                     </span>
-                    {report.wardCode && <span className="font-mono font-bold text-slate-700">Ward {report.wardCode}</span>}
+                    {report.wardCode && <span className="font-mono font-bold text-ink-secondary">Ward {report.wardCode}</span>}
                   </div>
 
                   <div className="pt-1">
                     <Link
                       href={`/report/${report.publicReportId}`}
-                      className="w-full bg-[#087F5B] hover:bg-[#075B43] text-white font-black text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition shadow-sm"
+                      className="w-full bg-jade hover:bg-[#075B43] text-white font-black text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition shadow-sm"
                     >
                       VIEW CASE FILE <ArrowRight className="w-3.5 h-3.5" />
                     </Link>

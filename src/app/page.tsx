@@ -94,7 +94,7 @@ export default async function HomePage() {
   } = await getHomepageData();
 
   return (
-    <div className="space-y-12 pb-16 bg-transparent text-[#17243B]">
+    <div className="space-y-12 pb-16 bg-transparent text-ink">
       {/* Redesigned Primary GIS Dashboard Experience */}
       <MapDashboardView
         initialReports={reports}
@@ -109,17 +109,17 @@ export default async function HomePage() {
       />
 
       {/* 6-STEP VISUAL ACCOUNTABILITY JOURNEY */}
-      <section className="bg-white/80 backdrop-blur-xs border-y border-[#E2E8F0] py-16">
+      <section className="bg-surface-card/80 backdrop-blur-xs border-y border-hairline py-16">
         <div className="max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="text-center max-w-2xl mx-auto space-y-2">
-            <div className="text-[#087F5B] text-xs font-black uppercase tracking-widest flex items-center justify-center gap-1.5">
+            <div className="text-accent text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5" />
               Public Accountability Journey
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#17243B] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-heading font-bold text-ink tracking-tight">
               Simple 6-Step Civic Process
             </h2>
-            <p className="text-xs sm:text-sm text-[#64748B] font-medium">
+            <p className="text-xs sm:text-sm text-ink-secondary font-medium">
               No account creation required. From ground photo capture to verified public municipal record.
             </p>
           </div>
@@ -135,13 +135,13 @@ export default async function HomePage() {
             ].map((s) => (
               <div
                 key={s.num}
-                className="bg-[#F8FAFC] p-5 rounded-3xl border border-[#E2E8F0] text-center space-y-2 shadow-xs hover:border-[#087F5B]/40 hover:bg-[#EAF6EF]/20 transition"
+                className="bg-surface-page p-5 rounded-panel border border-hairline text-center space-y-2 shadow-card hover:border-accent/40 hover:bg-surface-info transition"
               >
-                <div className="w-10 h-10 rounded-full bg-[#087F5B] text-white font-black text-sm flex items-center justify-center mx-auto shadow-md shadow-[#087F5B]/20">
+                <div className="w-10 h-10 rounded-full bg-neelam-deep dark:bg-neelam-700 text-white font-heading font-extrabold text-sm flex items-center justify-center mx-auto shadow-card">
                   {s.num}
                 </div>
-                <h3 className="text-sm font-black text-[#17243B] tracking-wide">{s.title}</h3>
-                <p className="text-xs text-[#64748B] font-medium">{s.desc}</p>
+                <h3 className="text-sm font-heading font-bold text-ink tracking-wide">{s.title}</h3>
+                <p className="text-xs text-ink-secondary font-medium">{s.desc}</p>
               </div>
             ))}
           </div>

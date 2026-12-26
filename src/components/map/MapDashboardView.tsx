@@ -185,7 +185,7 @@ export default function MapDashboardView({
   // Border accent color according to status
   const getStatusBorderClass = (reportStatus: string) => {
     if (reportStatus === 'VERIFIED' || reportStatus === 'RESOLUTION_SUBMITTED') {
-      return 'border-l-4 border-l-[#087F5B]';
+      return 'border-l-4 border-l-jade';
     }
     if (reportStatus === 'IN_PROGRESS' || reportStatus === 'ASSIGNED' || reportStatus === 'ACKNOWLEDGED') {
       return 'border-l-4 border-l-[#F59E0B]';
@@ -195,7 +195,7 @@ export default function MapDashboardView({
 
   const getStatusTextClass = (reportStatus: string) => {
     if (reportStatus === 'VERIFIED' || reportStatus === 'RESOLUTION_SUBMITTED') {
-      return 'text-[#087F5B]';
+      return 'text-signal-green';
     }
     if (reportStatus === 'IN_PROGRESS' || reportStatus === 'ASSIGNED' || reportStatus === 'ACKNOWLEDGED') {
       return 'text-[#F59E0B]';
@@ -204,7 +204,7 @@ export default function MapDashboardView({
   };
 
   return (
-    <div className="min-h-screen bg-transparent text-[#17243B]">
+    <div className="min-h-screen bg-transparent text-ink">
       {/* ── Main Container: Sidebar + Dashboard ── */}
       <div className="max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div className="flex flex-col lg:flex-row gap-6">
@@ -215,15 +215,15 @@ export default function MapDashboardView({
           <aside className="w-full lg:w-[280px] xl:w-[300px] flex-shrink-0 space-y-5">
 
             {/* Mobile Filter Toggle Button */}
-            <div className="lg:hidden flex items-center justify-between bg-white p-3.5 rounded-2xl border border-[#E2E8F0] shadow-sm">
-              <div className="flex items-center gap-2 font-black text-xs uppercase tracking-wider text-slate-800">
-                <Filter className="w-4 h-4 text-[#087F5B]" />
+            <div className="lg:hidden flex items-center justify-between bg-surface-card p-3.5 rounded-2xl border border-hairline shadow-sm">
+              <div className="flex items-center gap-2 font-black text-xs uppercase tracking-wider text-ink">
+                <Filter className="w-4 h-4 text-signal-green" />
                 <span>Civic Filters & Navigation</span>
               </div>
               <button
                 type="button"
                 onClick={() => setMobileFilterOpen(!mobileFilterOpen)}
-                className="px-3 py-1.5 rounded-xl bg-[#EAF6EF] text-[#087F5B] text-xs font-bold border border-[#087F5B]/20"
+                className="px-3 py-1.5 rounded-xl bg-surface-positive text-signal-green text-xs font-bold border border-jade/20"
               >
                 {mobileFilterOpen ? 'Hide Filters' : 'Show Filters'}
               </button>
@@ -233,9 +233,9 @@ export default function MapDashboardView({
             <div className={`space-y-5 ${mobileFilterOpen ? 'block' : 'hidden lg:block'}`}>
 
               {/* Group 1: Civic Insights Navigation */}
-              <div className="bg-white rounded-3xl p-5 border border-[#E2E8F0] shadow-xs space-y-3.5">
-                <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-slate-900 pb-1 border-b border-slate-100">
-                  <Leaf className="w-4 h-4 text-[#087F5B]" />
+              <div className="bg-surface-card rounded-3xl p-5 border border-hairline shadow-xs space-y-3.5">
+                <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-ink pb-1 border-b border-hairline">
+                  <Leaf className="w-4 h-4 text-signal-green" />
                   <span>Civic Insights</span>
                 </div>
 
@@ -243,31 +243,31 @@ export default function MapDashboardView({
                   {/* Live Civic GIS Map (Active) */}
                   <Link
                     href="/map"
-                    className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-[#EAF6EF] text-[#087F5B] border border-[#087F5B]/20 font-black shadow-xs transition"
+                    className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-surface-positive text-signal-green border border-jade/20 font-black shadow-xs transition"
                   >
-                    <MapPin className="w-4 h-4 text-[#087F5B]" />
+                    <MapPin className="w-4 h-4 text-signal-green" />
                     <span>Live Civic GIS Map</span>
                   </Link>
 
                   {/* Air Quality Layer */}
                   <Link
                     href="/air-quality"
-                    className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition"
+                    className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-ink-secondary hover:text-ink hover:bg-surface-subtle transition"
                   >
-                    <Wind className="w-4 h-4 text-slate-400" />
+                    <Wind className="w-4 h-4 text-ink-muted" />
                     <span>Air Quality Layer</span>
                   </Link>
 
                   {/* Green Density & Nature Explorer */}
                   <Link
                     href={`/green${cityId !== DEFAULT_CITY.id ? `?city=${cityId}` : ''}`}
-                    className="flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition group"
+                    className="flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-ink-secondary hover:text-ink hover:bg-surface-subtle transition group"
                   >
                     <div className="flex items-center gap-2.5">
-                      <Trees className="w-4 h-4 text-slate-400 group-hover:text-[#087F5B]" />
+                      <Trees className="w-4 h-4 text-ink-muted group-hover:text-signal-green" />
                       <span>Green Density & Nature</span>
                     </div>
-                    <span className="bg-[#087F5B] text-white text-[9px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider">
+                    <span className="bg-jade text-white text-[9px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider">
                       NEW
                     </span>
                   </Link>
@@ -275,10 +275,10 @@ export default function MapDashboardView({
               </div>
 
               {/* Group 2: Filters */}
-              <div className="bg-white rounded-3xl p-5 border border-[#E2E8F0] shadow-xs space-y-4">
-                <div className="flex items-center justify-between pb-1 border-b border-slate-100">
-                  <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-slate-900">
-                    <SlidersHorizontal className="w-4 h-4 text-[#087F5B]" />
+              <div className="bg-surface-card rounded-3xl p-5 border border-hairline shadow-xs space-y-4">
+                <div className="flex items-center justify-between pb-1 border-b border-hairline">
+                  <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-ink">
+                    <SlidersHorizontal className="w-4 h-4 text-signal-green" />
                     <span>Filters</span>
                   </div>
                   {(search || ward || category || status) && (
@@ -295,7 +295,7 @@ export default function MapDashboardView({
                 <div className="space-y-3.5 text-xs">
                   {/* Search Keywords / Case ID */}
                   <div>
-                    <label className="text-[11px] font-bold text-slate-600 block mb-1.5">
+                    <label className="text-[11px] font-bold text-ink-secondary block mb-1.5">
                       Search Keywords / Case ID
                     </label>
                     <div className="relative">
@@ -307,15 +307,15 @@ export default function MapDashboardView({
                           updateUrlParams(ward, category, status, e.target.value);
                         }}
                         placeholder="e.g. MUM-000182 or Andheri"
-                        className="w-full bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl pl-8 pr-3 py-2 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#087F5B] focus:bg-white font-medium transition text-xs"
+                        className="w-full bg-surface-page border border-hairline rounded-xl pl-8 pr-3 py-2 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-jade focus:bg-surface-card font-medium transition text-xs"
                       />
-                      <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" />
+                      <Search className="w-3.5 h-3.5 text-ink-muted absolute left-2.5 top-2.5" />
                     </div>
                   </div>
 
                   {/* Ward filter — the ward register is Mumbai's (BMC) only. */}
                   <div>
-                    <label className="text-[11px] font-bold text-slate-600 block mb-1.5">
+                    <label className="text-[11px] font-bold text-ink-secondary block mb-1.5">
                       {hero.wardAuthority} Ward
                     </label>
                     {cityWards.length > 0 ? (
@@ -325,7 +325,7 @@ export default function MapDashboardView({
                           setWard(e.target.value);
                           updateUrlParams(e.target.value, category, status, search);
                         }}
-                        className="w-full bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl px-3 py-2 text-slate-900 focus:outline-none focus:border-[#087F5B] focus:bg-white font-medium transition text-xs"
+                        className="w-full bg-surface-page border border-hairline rounded-xl px-3 py-2 text-slate-900 focus:outline-none focus:border-jade focus:bg-surface-card font-medium transition text-xs"
                       >
                         <option value="">All {cityWards.length} Wards</option>
                         {cityWards.map((w) => (
@@ -337,7 +337,7 @@ export default function MapDashboardView({
                     ) : (
                       /* No ward register for this city yet — say so rather than
                          offering another city's wards. */
-                      <div className="w-full bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl px-3 py-2 text-slate-500 font-medium text-xs">
+                      <div className="w-full bg-surface-page border border-hairline rounded-xl px-3 py-2 text-slate-500 font-medium text-xs">
                         No {hero.wardAuthority} ward register for {hero.shortName} yet
                       </div>
                     )}
@@ -345,7 +345,7 @@ export default function MapDashboardView({
 
                   {/* Issue Category */}
                   <div>
-                    <label className="text-[11px] font-bold text-slate-600 block mb-1.5">
+                    <label className="text-[11px] font-bold text-ink-secondary block mb-1.5">
                       Issue Category
                     </label>
                     <select
@@ -354,7 +354,7 @@ export default function MapDashboardView({
                         setCategory(e.target.value);
                         updateUrlParams(ward, e.target.value, status, search);
                       }}
-                      className="w-full bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl px-3 py-2 text-slate-900 focus:outline-none focus:border-[#087F5B] focus:bg-white font-medium transition text-xs"
+                      className="w-full bg-surface-page border border-hairline rounded-xl px-3 py-2 text-slate-900 focus:outline-none focus:border-jade focus:bg-surface-card font-medium transition text-xs"
                     >
                       <option value="">All Categories</option>
                       {categories.map((c) => (
@@ -367,7 +367,7 @@ export default function MapDashboardView({
 
                   {/* Resolution Status */}
                   <div>
-                    <label className="text-[11px] font-bold text-slate-600 block mb-1.5">
+                    <label className="text-[11px] font-bold text-ink-secondary block mb-1.5">
                       Resolution Status
                     </label>
                     <select
@@ -376,7 +376,7 @@ export default function MapDashboardView({
                         setStatus(e.target.value);
                         updateUrlParams(ward, category, e.target.value, search);
                       }}
-                      className="w-full bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl px-3 py-2 text-slate-900 focus:outline-none focus:border-[#087F5B] focus:bg-white font-medium transition text-xs"
+                      className="w-full bg-surface-page border border-hairline rounded-xl px-3 py-2 text-slate-900 focus:outline-none focus:border-jade focus:bg-surface-card font-medium transition text-xs"
                     >
                       <option value="">All Statuses</option>
                       <option value="SUBMITTED">Submitted</option>
@@ -394,18 +394,18 @@ export default function MapDashboardView({
               {/* Group 3: Greener Mumbai Promo Card */}
               <Link
                 href={`/green${cityId !== DEFAULT_CITY.id ? `?city=${cityId}` : ''}`}
-                className="group block bg-[#EAF6EF] rounded-3xl p-5 border border-[#087F5B]/20 relative overflow-hidden transition-all hover:shadow-md"
+                className="group block bg-surface-positive rounded-3xl p-5 border border-jade/20 relative overflow-hidden transition-all hover:shadow-md"
               >
                 <div className="relative z-10 space-y-2">
                   <div className="flex items-center justify-between">
-                    <div className="w-8 h-8 rounded-xl bg-white/90 flex items-center justify-center text-[#087F5B] shadow-xs">
-                      <Leaf className="w-4 h-4 text-[#087F5B] fill-[#087F5B]/30" />
+                    <div className="w-8 h-8 rounded-xl bg-surface-card/90 flex items-center justify-center text-signal-green shadow-xs">
+                      <Leaf className="w-4 h-4 text-signal-green fill-jade/30" />
                     </div>
-                    <ArrowRight className="w-4 h-4 text-[#087F5B] group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="w-4 h-4 text-signal-green group-hover:translate-x-1 transition-transform" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-black text-[#17243B]">Greener {hero.shortName}</h4>
-                    <p className="text-xs text-slate-600 font-medium leading-relaxed mt-0.5">
+                    <h4 className="text-sm font-black text-ink">Greener {hero.shortName}</h4>
+                    <p className="text-xs text-ink-secondary font-medium leading-relaxed mt-0.5">
                       Explore green cover &amp; nature across {hero.shortName} &rarr;
                     </p>
                   </div>
@@ -428,7 +428,7 @@ export default function MapDashboardView({
 
             {/* ── HERO BANNER: EXACT REFERENCE MATCH ── */}
             <div
-              className="relative rounded-3xl overflow-hidden shadow-sm border border-[#E2E8F0]"
+              className="relative rounded-3xl overflow-hidden shadow-sm border border-hairline"
               style={{ minHeight: '260px' }}
             >
               {/* 1. Full-bleed background photo — completely visible */}
@@ -467,15 +467,15 @@ export default function MapDashboardView({
                 {/* Top: Badge + City switcher + Heading + Subtitle */}
                 <div className="space-y-2 max-w-[420px]">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#087F5B] bg-white/90 text-[#087F5B] text-[11px] font-black uppercase tracking-wider">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#087F5B] animate-pulse" />
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-jade bg-surface-card/90 text-signal-green text-[11px] font-black uppercase tracking-wider">
+                      <span className="w-1.5 h-1.5 rounded-full bg-jade animate-pulse" />
                       LIVE CIVIC GIS MAP
                     </div>
                     <CitySwitcher />
                   </div>
 
                   <h1
-                    className="text-[26px] sm:text-[30px] font-black text-[#17243B] leading-tight tracking-tight"
+                    className="text-[26px] sm:text-[30px] font-black text-ink leading-tight tracking-tight"
                     style={{ textShadow: '0 1px 3px rgba(255,255,255,0.95), 0 2px 14px rgba(255,255,255,0.85), 0 4px 26px rgba(255,255,255,0.6)' }}
                   >
                     A cleaner, greener<br />and better {hero.shortName}
@@ -493,19 +493,19 @@ export default function MapDashboardView({
                 {/* Bottom row: Stats card left + CTA button right */}
                 <div className="flex items-end justify-between mt-6 flex-wrap gap-3">
                   {/* Stats pill card */}
-                  <div className="inline-flex flex-wrap items-center gap-x-5 gap-y-2 bg-white/90 backdrop-blur-sm border border-slate-200/80 rounded-2xl px-4 sm:px-5 py-3 shadow-sm">
+                  <div className="inline-flex flex-wrap items-center gap-x-5 gap-y-2 bg-surface-card/90 backdrop-blur-sm border border-hairline/80 rounded-2xl px-4 sm:px-5 py-3 shadow-sm">
                     {/* Public Reports — real count for the selected city */}
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-xl bg-[#EAF6EF] flex items-center justify-center flex-shrink-0">
-                        <FileText className="w-4 h-4 text-[#087F5B]" />
+                      <div className="w-8 h-8 rounded-xl bg-surface-positive flex items-center justify-center flex-shrink-0">
+                        <FileText className="w-4 h-4 text-signal-green" />
                       </div>
                       <div>
-                        <div className="text-xl font-black text-[#17243B] leading-none">
+                        <div className="text-xl font-black text-ink leading-none">
                           {cityStats ? cityStats.reportCount : totalCount}
                         </div>
-                        <div className="text-[11px] text-slate-500 font-semibold leading-tight">
+                        <div className="text-[11px] text-ink-muted font-semibold leading-tight">
                           Public Reports<br />
-                          <span className="text-[10px] text-slate-400">
+                          <span className="text-[10px] text-ink-muted">
                             {heroWardSubline(cityStats, cityId)}
                           </span>
                         </div>
@@ -513,20 +513,20 @@ export default function MapDashboardView({
                     </div>
 
                     {/* Divider */}
-                    <div className="w-px h-10 bg-slate-200" />
+                    <div className="w-px h-10 bg-hairline" />
 
                     {/* Green Density — real per-city site count */}
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-xl bg-[#EAF6EF] flex items-center justify-center flex-shrink-0">
-                        <Leaf className="w-4 h-4 text-[#087F5B]" />
+                      <div className="w-8 h-8 rounded-xl bg-surface-positive flex items-center justify-center flex-shrink-0">
+                        <Leaf className="w-4 h-4 text-signal-green" />
                       </div>
                       <div>
-                        <div className="text-xl font-black text-[#17243B] leading-none">
+                        <div className="text-xl font-black text-ink leading-none">
                           {cityStats ? cityStats.greenSitesCount : greenSitesCount}
                         </div>
-                        <div className="text-[11px] text-slate-500 font-semibold leading-tight">
+                        <div className="text-[11px] text-ink-muted font-semibold leading-tight">
                           Green Density<br />
-                          <span className="text-[10px] text-slate-400">explorer sites</span>
+                          <span className="text-[10px] text-ink-muted">explorer sites</span>
                         </div>
                       </div>
                     </div>
@@ -555,13 +555,13 @@ export default function MapDashboardView({
               </div>
 
               {/* Filtered Case List (takes 1 of 3 columns on xl) */}
-              <div className="bg-white rounded-3xl p-5 border border-[#E2E8F0] shadow-sm flex flex-col h-[590px]">
+              <div className="bg-surface-card rounded-3xl p-5 border border-hairline shadow-sm flex flex-col h-[590px]">
                 {/* List Header */}
-                <div className="flex items-center justify-between pb-3 border-b border-slate-100 flex-shrink-0">
-                  <h3 className="text-sm font-black text-[#17243B] tracking-tight">
+                <div className="flex items-center justify-between pb-3 border-b border-hairline flex-shrink-0">
+                  <h3 className="text-sm font-black text-ink tracking-tight">
                     Filtered Case List
                   </h3>
-                  <span className="text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">
+                  <span className="text-xs font-bold text-ink-muted bg-surface-subtle px-2.5 py-0.5 rounded-full">
                     {filteredReports.length} cases
                   </span>
                 </div>
@@ -569,13 +569,13 @@ export default function MapDashboardView({
                 {/* Case Cards Scrollable List */}
                 <div className="flex-1 overflow-y-auto space-y-3 pt-3 pr-1 custom-scrollbar">
                   {filteredReports.length === 0 ? (
-                    <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 text-center space-y-2 my-auto">
-                      <div className="text-slate-700 text-xs font-bold">No public reports match these filters</div>
-                      <p className="text-[11px] text-slate-500">Try clearing or selecting a different ward or status option.</p>
+                    <div className="bg-surface-subtle border border-hairline rounded-2xl p-6 text-center space-y-2 my-auto">
+                      <div className="text-ink-secondary text-xs font-bold">No public reports match these filters</div>
+                      <p className="text-[11px] text-ink-muted">Try clearing or selecting a different ward or status option.</p>
                       <button
                         type="button"
                         onClick={handleResetFilters}
-                        className="mt-2 text-xs font-bold text-[#087F5B] hover:underline"
+                        className="mt-2 text-xs font-bold text-signal-green hover:underline"
                       >
                         Reset All Filters
                       </button>
@@ -590,10 +590,10 @@ export default function MapDashboardView({
                         <div
                           key={r.id}
                           onClick={() => setSelectedReportId(r.publicReportId)}
-                          className={`p-4 rounded-2xl border transition-all cursor-pointer space-y-2 text-xs bg-white ${borderAccentClass} ${
+                          className={`p-4 rounded-2xl border transition-all cursor-pointer space-y-2 text-xs bg-surface-card ${borderAccentClass} ${
                             isSelected
-                              ? 'border-[#087F5B] ring-2 ring-[#087F5B]/20 shadow-md bg-[#EAF6EF]/20'
-                              : 'border-slate-200 hover:border-slate-300 hover:shadow-xs'
+                              ? 'border-jade ring-2 ring-jade/20 shadow-md bg-surface-positive'
+                              : 'border-hairline hover:border-hairline-strong hover:shadow-xs'
                           }`}
                         >
                           {/* Row 1: Case ID + Status Badge */}
@@ -605,18 +605,18 @@ export default function MapDashboardView({
                           </div>
 
                           {/* Row 2: Locality */}
-                          <div className="font-black text-[#17243B] text-sm leading-snug">
+                          <div className="font-black text-ink text-sm leading-snug">
                             {r.locality}
                           </div>
 
                           {/* Row 3: Category / Issue */}
-                          <div className="text-slate-600 text-[11px] font-medium leading-relaxed">
+                          <div className="text-ink-secondary text-[11px] font-medium leading-relaxed">
                             {r.categoryName}
                           </div>
 
                           {/* Row 4: Ward Code + View Case File Link */}
-                          <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                            <span className="font-bold text-slate-400">
+                          <div className="pt-2 border-t border-hairline flex items-center justify-between text-[11px]">
+                            <span className="font-bold text-ink-muted">
                               Ward {r.wardCode || 'N/A'}
                             </span>
                             <Link

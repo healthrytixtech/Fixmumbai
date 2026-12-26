@@ -5,6 +5,13 @@ import type { Map as LeafletMap } from 'leaflet';
 import type { WbgtCalculationResult } from '@/lib/wbgt/calculator';
 import { calculateWbgt } from '@/lib/wbgt/calculator';
 import { Flame, Thermometer, Droplets, Wind, Layers, MapPin, Eye, Info } from 'lucide-react';
+import { useIsDark } from '@/hooks/useIsDark';
+
+/** Esri's canvas basemap, in the Light Gray or Dark Gray variant. */
+function esriCanvasUrl(layer: 'Base' | 'Reference', dark: boolean): string {
+  const shade = dark ? 'Dark' : 'Light';
+  return `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_${shade}_Gray_${layer}/MapServer/tile/{z}/{y}/{x}`;
+}
 
 interface HeatStressMapProps {
   selectedLocation: {
@@ -159,6 +166,12 @@ export default function HeatStressMap({
   const markersGroupRef = useRef<any>(null);
   const targetMarkerRef = useRef<any>(null);
   const LRef = useRef<any>(null);
+  // Basemap tiles are raster images, so CSS cannot theme them. Esri ships a
+  // Dark Gray counterpart to the Light Gray canvas already in use, so the
+  // dark basemap adds no new tile vendor.
+  const baseTileRef = useRef<any>(null);
+  const refTileRef = useRef<any>(null);
+  const isDark = useIsDark();
 
   // Active heatmap layer mode: 'temp' (Surface Temperature)
   const heatmapMode = 'temp';
@@ -289,12 +302,12 @@ export default function HeatStressMap({
         m.bindTooltip(
           `
           <div style="font-family: system-ui, sans-serif; font-size: 12px; line-height: 1.4;">
-            <div style="font-weight: 800; font-size: 13px; color: #0F172A;">${c.name}, ${c.state}</div>
+            <div style="font-weight: 800; font-size: 13px; color: var(--text-primary);">${c.name}, ${c.state}</div>
             <div style="color: #475569; margin-top: 2px;">
               <strong>Surface Temp:</strong> 
               <span style="font-weight: 800; color: ${activeColor};">${displayVal}C</span>
             </div>
-            <div style="color: #64748B; font-size: 11px;">
+            <div style="color: var(--text-secondary); font-size: 11px;">
               Temp: ${c.temp}°C | Humidity: ${c.rh}%
             </div>
             <div style="font-size: 10px; font-weight: 700; color: #059669; margin-top: 2px;">
@@ -342,8 +355,8 @@ export default function HeatStressMap({
         animation: wbgtPulseRing 1.8s infinite;
       ">
         <div style="
-          background: #0F172A;
-          color: #F8FAFC;
+          background: var(--text-primary);
+          color: var(--surface-page);
           font-family: system-ui, sans-serif;
           font-size: 11px;
           font-weight: 900;
@@ -399,9 +412,9 @@ export default function HeatStressMap({
         attributionControl: false,
       });
 
-      // 2. High-contrast Crisp Base Map: CartoDB Positron / ArcGIS Gray Base
-      L.tileLayer(
-        'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+      // 2. High-contrast crisp canvas basemap, matched to the active theme
+      baseTileRef.current = L.tileLayer(
+        esriCanvasUrl('Base', document.documentElement.classList.contains('dark')),
         {
           maxZoom: 18,
           attribution: '&copy; Esri &copy; OpenStreetMap contributors | PriSEHAT-Pulse',
@@ -409,8 +422,8 @@ export default function HeatStressMap({
       ).addTo(map);
 
       // 3. Crisp State and District Reference Labels Layer
-      L.tileLayer(
-        'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
+      refTileRef.current = L.tileLayer(
+        esriCanvasUrl('Reference', document.documentElement.classList.contains('dark')),
         {
           maxZoom: 18,
           zIndex: 400,
@@ -471,6 +484,12 @@ export default function HeatStressMap({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Swap the basemap when the theme changes.
+  useEffect(() => {
+    baseTileRef.current?.setUrl(esriCanvasUrl('Base', isDark));
+    refTileRef.current?.setUrl(esriCanvasUrl('Reference', isDark));
+  }, [isDark]);
+
   // Update canvas & markers when telemetry or mode changes
   useEffect(() => {
     redrawHeatCanvas();
@@ -500,42 +519,42 @@ export default function HeatStressMap({
   ]);
 
   return (
-    <div className="relative w-full h-[540px] sm:h-[660px] rounded-3xl overflow-hidden border border-slate-300 shadow-xl bg-slate-100">
+    <div className="relative w-full h-[540px] sm:h-[660px] rounded-3xl overflow-hidden border border-hairline-strong shadow-xl bg-surface-subtle">
       <div ref={containerRef} className="w-full h-full z-0" />
 
       {/* Top Left: Location Inspection Card */}
-      <div className="absolute top-4 left-4 z-[500] bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl border border-slate-200 shadow-xl pointer-events-auto max-w-[280px] sm:max-w-md">
-        <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold text-slate-500 uppercase tracking-wider">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+      <div className="absolute top-4 left-4 z-[500] bg-surface-card/95 backdrop-blur-md px-4 py-3 rounded-2xl border border-hairline shadow-xl pointer-events-auto max-w-[280px] sm:max-w-md">
+        <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold text-ink-muted uppercase tracking-wider">
+          <span className="w-2 h-2 rounded-full bg-jade-500 animate-ping"></span>
           <span>Inspected Location</span>
         </div>
-        <div className="text-base sm:text-lg font-black text-slate-900 truncate mt-0.5">
+        <div className="text-base sm:text-lg font-black text-ink truncate mt-0.5">
           {selectedLocation.name}
         </div>
-        <div className="text-xs font-bold text-emerald-600">
+        <div className="text-xs font-bold text-jade-600">
           {selectedLocation.state ? `${selectedLocation.state}, ` : ''}India
         </div>
-        <div className="text-[11px] font-mono text-slate-500 mt-0.5">
+        <div className="text-[11px] font-mono text-ink-muted mt-0.5">
           Lat: {selectedLocation.lat.toFixed(4)}, Lon: {selectedLocation.lon.toFixed(4)}
         </div>
       </div>
 
       {/* Top Right: Status Badge & Surface Temp Mode Indicator */}
       <div className="absolute top-4 right-4 z-[500] flex flex-col items-end gap-2 pointer-events-auto">
-        <div className="bg-white/95 backdrop-blur-md px-3.5 py-2 rounded-2xl border border-slate-200 shadow-xl flex items-center gap-2 text-xs font-bold text-slate-800">
+        <div className="bg-surface-card/95 backdrop-blur-md px-3.5 py-2 rounded-2xl border border-hairline shadow-xl flex items-center gap-2 text-xs font-bold text-ink">
           <Thermometer className="w-4 h-4 text-blue-500 animate-pulse" />
           <span>Surface Temperature Heat Map</span>
         </div>
 
-        <div className="bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-xl border border-slate-200 shadow-sm flex items-center gap-1.5 text-xs font-bold text-blue-700">
+        <div className="bg-surface-card/95 backdrop-blur-md px-3 py-1.5 rounded-xl border border-hairline shadow-sm flex items-center gap-1.5 text-xs font-bold text-blue-700">
           <Thermometer className="w-3.5 h-3.5 text-blue-600" />
           <span>Surface Temp</span>
         </div>
       </div>
 
       {/* Bottom Center: Thermal Heat Spectrum Legend */}
-      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-[500] bg-white/95 backdrop-blur-md border border-slate-200 px-5 py-3 rounded-2xl shadow-2xl pointer-events-auto max-w-[94%] sm:max-w-lg w-full">
-        <div className="flex items-center justify-between text-xs font-bold text-slate-800 mb-1.5">
+      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-[500] bg-surface-card/95 backdrop-blur-md border border-hairline px-5 py-3 rounded-2xl shadow-2xl pointer-events-auto max-w-[94%] sm:max-w-lg w-full">
+        <div className="flex items-center justify-between text-xs font-bold text-ink mb-1.5">
           <span className="flex items-center gap-1.5">
             <Thermometer className="w-3.5 h-3.5 text-blue-500" />
             <span>Surface Temperature Gradient</span>
@@ -549,7 +568,7 @@ export default function HeatStressMap({
         <div className="w-full h-3 rounded-full bg-gradient-to-r from-[#2563EB] via-[#10B981] via-[#EAB308] via-[#EA580C] to-[#DC2626] shadow-inner" />
 
         {/* Legend Temperature Labels */}
-        <div className="flex justify-between text-[10px] font-mono font-bold text-slate-600 mt-1">
+        <div className="flex justify-between text-[10px] font-mono font-bold text-ink-secondary mt-1">
           <span className="text-blue-700">&lt; 24°C (Cool)</span>
           <span className="text-emerald-700">24-28°C (Mild)</span>
           <span className="text-amber-700">28-32°C (Warm)</span>

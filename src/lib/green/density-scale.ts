@@ -108,7 +108,7 @@ export function getGreenDensityColor(count: number): string {
  */
 export function getGreenDensityTextColor(count: number): string {
   const tier = getGreenDensityTier(count);
-  return tier ? tier.textColor : '#14231D';
+  return tier ? tier.textColor : '#133863';
 }
 
 /** Metadata for zero coverage / blue space styling */

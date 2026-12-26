@@ -56,13 +56,13 @@ export default function GreenSidebar(props: GreenSidebarProps) {
 
   return (
     <aside
-      className="hidden lg:flex flex-col w-[260px] bg-white flex-shrink-0 border-r border-[#E5EBE7] h-full overflow-hidden text-[#14231D] select-none"
+      className="hidden lg:flex flex-col w-[260px] bg-surface-card flex-shrink-0 border-r border-hairline h-full overflow-hidden text-ink select-none"
       role="navigation"
       aria-label="Map explorer navigation"
     >
       {/* ── Navigation: MAP EXPLORER ──────────────────────────────────────── */}
       <div className="px-3 pt-3.5 pb-1.5 flex-shrink-0">
-        <p className="text-[10px] font-black text-[#64746B] uppercase tracking-widest px-1">
+        <p className="text-[10px] font-black text-ink-secondary uppercase tracking-widest px-1">
           Map Explorer
         </p>
       </div>
@@ -82,23 +82,23 @@ export default function GreenSidebar(props: GreenSidebarProps) {
               href={mode.href}
               className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl transition-all group ${
                 isActive
-                  ? 'bg-[#EAF7F0] text-[#087F5B] font-bold shadow-xs border border-[#087F5B]/20'
-                  : 'text-[#64746B] hover:text-[#14231D] hover:bg-slate-50 border border-transparent'
+                  ? 'bg-surface-positive text-signal-green font-bold shadow-xs border border-jade/20'
+                  : 'text-ink-secondary hover:text-ink hover:bg-surface-subtle border border-transparent'
               }`}
               aria-current={isActive ? 'page' : undefined}
             >
               <div
                 className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors ${
                   isActive
-                    ? 'bg-[#087F5B] text-white shadow-xs'
-                    : 'bg-slate-100 text-[#64746B] group-hover:bg-slate-200 group-hover:text-[#14231D]'
+                    ? 'bg-jade text-white shadow-xs'
+                    : 'bg-surface-subtle text-ink-secondary group-hover:bg-hairline group-hover:text-ink'
                 }`}
               >
                 <Icon className="w-4 h-4" />
               </div>
               <div className="min-w-0 flex-1">
                 <p className="text-xs font-bold leading-tight">{mode.label}</p>
-                <p className="text-[10px] text-[#64746B] leading-tight truncate">
+                <p className="text-[10px] text-ink-secondary leading-tight truncate">
                   {mode.sublabel}
                 </p>
               </div>
@@ -111,8 +111,8 @@ export default function GreenSidebar(props: GreenSidebarProps) {
 
 
       {/* ── Footer Attribution ────────────────────────────────────────────── */}
-      <div className="px-3 pb-3 border-t border-[#E5EBE7] bg-white flex-shrink-0 pt-2.5">
-        <p className="text-[9px] text-[#64746B] leading-snug font-medium">
+      <div className="px-3 pb-3 border-t border-hairline bg-surface-card flex-shrink-0 pt-2.5">
+        <p className="text-[9px] text-ink-secondary leading-snug font-medium">
           PriSEHAT-Pulse Environmental Intelligence · Sentinel-2 NDVI &amp; BMC civic data.
         </p>
       </div>

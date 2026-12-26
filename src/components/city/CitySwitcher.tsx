@@ -132,7 +132,7 @@ export default function CitySwitcher({ className = '' }: { className?: string })
           setActiveIndex(currentIndex);
           setOpen((v) => !v);
         }}
-        className="inline-flex items-center gap-1.5 rounded-full border border-[#087F5B]/25 bg-white/90 backdrop-blur-sm pl-2.5 pr-2 py-1.5 text-[#087F5B] shadow-sm transition-all duration-200 hover:bg-white hover:border-[#087F5B]/45 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#087F5B] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent active:scale-[0.98] motion-reduce:transition-none"
+        className="inline-flex items-center gap-1.5 rounded-full border border-jade/25 bg-surface-card/90 backdrop-blur-sm pl-2.5 pr-2 py-1.5 text-signal-green shadow-sm transition-all duration-200 hover:bg-surface-card hover:border-jade/45 focus:outline-none focus-visible:ring-2 focus-visible:ring-jade focus-visible:ring-offset-2 focus-visible:ring-offset-transparent active:scale-[0.98] motion-reduce:transition-none"
       >
         <MapPin className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
         <span className="text-[11px] sm:text-xs font-black uppercase tracking-wider whitespace-nowrap">
@@ -153,7 +153,7 @@ export default function CitySwitcher({ className = '' }: { className?: string })
           role="listbox"
           aria-label="Select city"
           aria-activedescendant={`${listboxId}-${ids[activeIndex]}`}
-          className="absolute z-30 mt-1.5 right-0 min-w-[164px] rounded-2xl border border-[#E5EBE7] bg-white/95 backdrop-blur-md shadow-[0_10px_30px_rgba(8,127,91,0.18)] py-1 overflow-hidden animate-fadeIn"
+          className="absolute z-30 mt-1.5 right-0 min-w-[164px] rounded-2xl border border-hairline bg-surface-card/95 backdrop-blur-md shadow-[0_10px_30px_rgba(8,127,91,0.18)] py-1 overflow-hidden animate-fadeIn"
         >
           {options.map((o, i) => {
             const selected = o.id === cityId;
@@ -168,11 +168,11 @@ export default function CitySwitcher({ className = '' }: { className?: string })
                 onMouseEnter={() => setActiveIndex(i)}
                 onClick={() => commit(o.id)}
                 className={`flex items-center justify-between gap-2 px-3 py-2 text-xs font-bold cursor-pointer transition-colors ${
-                  highlighted ? 'bg-[#EAF7F0] text-[#087F5B]' : 'text-[#14231D]'
+                  highlighted ? 'bg-surface-positive text-signal-green' : 'text-ink'
                 }`}
               >
                 <span className="truncate">{shortName(o.id)}</span>
-                {selected && <Check className="w-3.5 h-3.5 flex-shrink-0 text-[#087F5B]" aria-hidden="true" />}
+                {selected && <Check className="w-3.5 h-3.5 flex-shrink-0 text-signal-green" aria-hidden="true" />}
               </li>
             );
           })}

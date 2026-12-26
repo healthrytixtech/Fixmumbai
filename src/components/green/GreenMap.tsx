@@ -223,14 +223,14 @@ export default function GreenMap({
         const originHtml = `
           <div style="
             width:28px;height:28px;border-radius:50%;
-            background:#2563EB;border:3px solid #ffffff;
+            background:#2563EB;border:3px solid var(--surface-card);
             box-shadow:0 2px 8px rgba(37,99,235,0.5);
             display:flex;align-items:center;justify-content:center;
             font:800 10px system-ui;color:#ffffff;
           ">📍</div>`;
         const originIcon = L.divIcon({ className: '', html: originHtml, iconSize: [28, 28], iconAnchor: [14, 14] });
         originMarkerRef.current = L.marker([routeOrigin.lat, routeOrigin.lon], { icon: originIcon })
-          .bindPopup(`<div style="font:800 12px system-ui;color:#0f172a">Origin</div><div style="font:11px system-ui;color:#64748b">${routeOrigin.label}</div><div style="font:10px monospace;color:#64748b">${routeOrigin.lat.toFixed(5)}, ${routeOrigin.lon.toFixed(5)}</div>`, { maxWidth: 200 })
+          .bindPopup(`<div style="font:800 12px system-ui;color:var(--text-primary)">Origin</div><div style="font:11px system-ui;color:var(--text-secondary)">${routeOrigin.label}</div><div style="font:10px monospace;color:var(--text-secondary)">${routeOrigin.lat.toFixed(5)}, ${routeOrigin.lon.toFixed(5)}</div>`, { maxWidth: 200 })
           .addTo(map);
       }
 
@@ -239,14 +239,14 @@ export default function GreenMap({
         const destHtml = `
           <div style="
             width:28px;height:28px;border-radius:50%;
-            background:#16a34a;border:3px solid #ffffff;
+            background:#16a34a;border:3px solid var(--surface-card);
             box-shadow:0 2px 8px rgba(22,163,74,0.5);
             display:flex;align-items:center;justify-content:center;
             font:800 10px system-ui;color:#ffffff;
           ">🏁</div>`;
         const destIcon = L.divIcon({ className: '', html: destHtml, iconSize: [28, 28], iconAnchor: [14, 14] });
         destinationMarkerRef.current = L.marker([routeDestination.lat, routeDestination.lon], { icon: destIcon })
-          .bindPopup(`<div style="font:800 12px system-ui;color:#0f172a">Destination</div><div style="font:11px system-ui;color:#64748b">${routeDestination.label}</div><div style="font:10px monospace;color:#64748b">${routeDestination.lat.toFixed(5)}, ${routeDestination.lon.toFixed(5)}</div>`, { maxWidth: 200 })
+          .bindPopup(`<div style="font:800 12px system-ui;color:var(--text-primary)">Destination</div><div style="font:11px system-ui;color:var(--text-secondary)">${routeDestination.label}</div><div style="font:10px monospace;color:var(--text-secondary)">${routeDestination.lat.toFixed(5)}, ${routeDestination.lon.toFixed(5)}</div>`, { maxWidth: 200 })
           .addTo(map);
       }
 
@@ -274,11 +274,11 @@ export default function GreenMap({
       const pulseHtml = `
         <div style="position:relative;width:32px;height:32px;display:flex;align-items:center;justify-content:center;">
           <div style="position:absolute;inset:-8px;background:rgba(245,158,11,0.35);border-radius:50%;animation:greenCentreHalo 2s infinite ease-out;"></div>
-          <div style="width:20px;height:20px;background:#f59e0b;border:3px solid #ffffff;border-radius:50%;box-shadow:0 2px 8px rgba(245,158,11,0.5);position:relative;z-index:2;"></div>
+          <div style="width:20px;height:20px;background:#f59e0b;border:3px solid var(--surface-card);border-radius:50%;box-shadow:0 2px 8px rgba(245,158,11,0.5);position:relative;z-index:2;"></div>
         </div>`;
       const pulseIcon = L.divIcon({ className: '', html: pulseHtml, iconSize: [32, 32], iconAnchor: [16, 16] });
       const marker = L.marker([highlightMarker.lat, highlightMarker.lon], { icon: pulseIcon })
-        .bindPopup(`<div style="font:800 12px system-ui;color:#0f172a">${highlightMarker.name}</div><div style="font:10px monospace;color:#64748b">${highlightMarker.lat.toFixed(5)}, ${highlightMarker.lon.toFixed(5)}</div>`, { maxWidth: 200 })
+        .bindPopup(`<div style="font:800 12px system-ui;color:var(--text-primary)">${highlightMarker.name}</div><div style="font:10px monospace;color:var(--text-secondary)">${highlightMarker.lat.toFixed(5)}, ${highlightMarker.lon.toFixed(5)}</div>`, { maxWidth: 200 })
         .addTo(map);
 
       highlightMarkerRef.current = marker;
@@ -593,13 +593,13 @@ export default function GreenMap({
         const pinHtml = `
           <div style="position:relative;width:24px;height:24px;display:flex;align-items:center;justify-content:center;">
             <div style="position:absolute;inset:-6px;background:rgba(37,99,235,0.35);border-radius:50%;animation:greenCentreHalo 2s infinite ease-out;"></div>
-            <div style="width:16px;height:16px;background:#2563EB;border:3px solid #ffffff;border-radius:50%;box-shadow:0 2px 8px rgba(37,99,235,0.5);position:relative;z-index:2;"></div>
+            <div style="width:16px;height:16px;background:#2563EB;border:3px solid var(--surface-card);border-radius:50%;box-shadow:0 2px 8px rgba(37,99,235,0.5);position:relative;z-index:2;"></div>
           </div>`;
         const pinIcon = L.divIcon({ className: '', html: pinHtml, iconSize: [24, 24], iconAnchor: [12, 12] });
         const marker = L.marker([centre.lat, centre.lon], { icon: pinIcon })
           .bindPopup(
-            `<div style="font:800 13px/1.3 system-ui,sans-serif;color:#0f172a">${centre.name}</div>` +
-            `<div style="font:11px/1.4 monospace;color:#64748b;margin-top:3px">${centre.lat.toFixed(5)}, ${centre.lon.toFixed(5)}</div>` +
+            `<div style="font:800 13px/1.3 system-ui,sans-serif;color:var(--text-primary)">${centre.name}</div>` +
+            `<div style="font:11px/1.4 monospace;color:var(--text-secondary);margin-top:3px">${centre.lat.toFixed(5)}, ${centre.lon.toFixed(5)}</div>` +
             (centre.accuracyM ? `<div style="font-size:11px;color:#2563eb;margin-top:2px">GPS accuracy: ±${Math.round(centre.accuracyM)} m</div>` : '')
           )
           .addTo(map);
@@ -680,7 +680,7 @@ export default function GreenMap({
           } else if (pct > 0) {
             fillColor = '#f59e0b'; // light green/yellow
             fillOpacity = 0.22;
-            strokeColor = '#d97706';
+            strokeColor = '#D97706';
             weight = 0.9;
             dashArray = undefined;
           }
@@ -704,9 +704,9 @@ export default function GreenMap({
         onEachFeature: (feature, layer) => {
           const m = feature.properties as HexCellMetric;
           layer.bindTooltip(
-            `<div style="font:800 11px system-ui;color:#0f172a">100m Cell: ${m.hexId}</div>` +
+            `<div style="font:800 11px system-ui;color:var(--text-primary)">100m Cell: ${m.hexId}</div>` +
             `<div style="font:600 10px system-ui;color:#16a34a">${m.greenCoveragePercent}% green cover (${m.intersectingAreaM2.toLocaleString()} m²)</div>` +
-            `<div style="font:500 10px monospace;color:#64748b">NDVI mean: ${m.ndviMean ?? 'N/A'}</div>`,
+            `<div style="font:500 10px monospace;color:var(--text-secondary)">NDVI mean: ${m.ndviMean ?? 'N/A'}</div>`,
             { sticky: true, opacity: 0.95 }
           );
 
@@ -752,7 +752,7 @@ export default function GreenMap({
       list.forEach((nursery) => {
         const isSelected = nursery.id === selectedNurseryId;
         const size = isSelected ? 28 : 22;  // Smaller, less obtrusive markers
-        const bg = '#d97706';
+        const bg = '#D97706';
 
         const markerHtml = `
           <div style="
@@ -787,11 +787,11 @@ export default function GreenMap({
                 ${nursery.verificationStatus === 'VERIFIED' ? '✓ Handbook Verified' : '⚠️ Location Needs Check'}
               </span>
             </div>
-            <div style="font:900 13px/1.3 system-ui;color:#0f172a;margin-bottom:3px">${nursery.name}</div>
+            <div style="font:900 13px/1.3 system-ui;color:var(--text-primary);margin-bottom:3px">${nursery.name}</div>
             <div style="font:500 10.5px/1.4 system-ui;color:#475569;margin-bottom:6px">${nursery.sourceAddress}</div>
             <div style="font:600 10px system-ui;color:#059669;margin-bottom:8px">🌱 Plants: ${nursery.speciesAvailable.slice(0, 3).join(', ')}</div>
             <button onclick="window._nurserySelectClick&&window._nurserySelectClick('${nursery.id}')"
-              style="width:100%;padding:6px 10px;background:#d97706;color:#ffffff;border:none;border-radius:8px;font:800 11px system-ui;cursor:pointer">
+              style="width:100%;padding:6px 10px;background:#D97706;color:#ffffff;border:none;border-radius:8px;font:800 11px system-ui;cursor:pointer">
               Inspect Nursery in Sidebar →
             </button>
           </div>`;
@@ -897,9 +897,9 @@ export default function GreenMap({
 
         const popupHtml =
           `<div style="min-width:190px;font-family:system-ui,sans-serif">` +
-          `<div style="font:900 13px/1.3 system-ui;color:#0f172a;margin-bottom:4px">${space.name || 'Unnamed'}</div>` +
+          `<div style="font:900 13px/1.3 system-ui;color:var(--text-primary);margin-bottom:4px">${space.name || 'Unnamed'}</div>` +
           `<div style="font:600 11px/1 system-ui;color:${isWalkable ? '#2563eb' : '#166534'};margin-bottom:3px">${space.category} · ${isWalkable ? '✓ Walkable Blue Space' : 'Green space (Density: 1)'}</div>` +
-          `<div style="font-size:11px;color:#64748b;margin-bottom:7px">${(space.distanceM / 1000).toFixed(2)} km · ${walkLabel}</div>` +
+          `<div style="font-size:11px;color:var(--text-secondary);margin-bottom:7px">${(space.distanceM / 1000).toFixed(2)} km · ${walkLabel}</div>` +
           `<button onclick="window._greenSpaceClick&&window._greenSpaceClick('${space.id}')" ` +
           `style="width:100%;padding:7px 12px;background:${isWalkable ? '#2563EB' : '#15803d'};color:#fff;border:none;border-radius:8px;` +
           `font:800 11px/1 system-ui;cursor:pointer;letter-spacing:.03em">View Details →</button>` +
@@ -968,7 +968,7 @@ export default function GreenMap({
             // 1-9   -> Mint Green (#98FB98)
             const tier = getGreenDensityTier(count);
             const badgeColor = tier?.color ?? '#98FB98';
-            const textColor = tier?.textColor ?? '#14231D';
+            const textColor = tier?.textColor ?? '#133863';
 
             const clusterSize = count < 10 ? 28 : count < 25 ? 32 : count < 52 ? 36 : count < 100 ? 40 : 44;
             const fontSize = count < 10 ? 11 : count < 100 ? 12 : 13;
@@ -1087,19 +1087,19 @@ export default function GreenMap({
           with smaller dimensions (w-8 h-8 buttons) to prevent overlap with bottom controls.
           Desktop (sm+): Kept at bottom-left (bottom-16 left-4, w-9 h-9 buttons). */}
       <div className="absolute top-[60px] sm:top-auto sm:bottom-16 left-2.5 sm:left-4 z-[1000] flex flex-col gap-1.5">
-        <div className="bg-white rounded-lg sm:rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.10)] sm:shadow-[0_2px_12px_rgba(0,0,0,0.12)] border border-slate-200/90 overflow-hidden flex flex-col w-8 sm:w-9">
+        <div className="bg-surface-card rounded-lg sm:rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.10)] sm:shadow-[0_2px_12px_rgba(0,0,0,0.12)] border border-hairline/90 overflow-hidden flex flex-col w-8 sm:w-9">
           <button
             onClick={handleZoomIn}
-            className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-slate-700 hover:bg-slate-50 active:bg-slate-100 font-bold transition focus:outline-none"
+            className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-ink-secondary hover:bg-surface-subtle active:bg-surface-subtle font-bold transition focus:outline-none"
             title="Zoom In"
             aria-label="Zoom in"
           >
             <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </button>
-          <div className="border-t border-slate-100" />
+          <div className="border-t border-hairline" />
           <button
             onClick={handleZoomOut}
-            className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-slate-700 hover:bg-slate-50 active:bg-slate-100 font-bold transition focus:outline-none"
+            className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-ink-secondary hover:bg-surface-subtle active:bg-surface-subtle font-bold transition focus:outline-none"
             title="Zoom Out"
             aria-label="Zoom out"
           >
@@ -1111,14 +1111,14 @@ export default function GreenMap({
           <button
             onClick={onFetchLocation}
             disabled={geoLoading}
-            className="w-8 h-8 sm:w-9 sm:h-9 bg-white rounded-lg sm:rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.10)] sm:shadow-[0_2px_12px_rgba(0,0,0,0.12)] border border-slate-200/90 flex items-center justify-center text-slate-700 hover:text-[#087F5B] hover:bg-emerald-50 active:bg-emerald-100 font-bold transition focus:outline-none"
+            className="w-8 h-8 sm:w-9 sm:h-9 bg-surface-card rounded-lg sm:rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.10)] sm:shadow-[0_2px_12px_rgba(0,0,0,0.12)] border border-hairline/90 flex items-center justify-center text-slate-700 hover:text-signal-green hover:bg-jade-50 active:bg-jade-100 font-bold transition focus:outline-none"
             title="Fetch My Location & Check City"
             aria-label="Fetch my current location"
           >
             {geoLoading ? (
-              <div className="w-3.5 h-3.5 border-2 border-[#087F5B] border-t-transparent rounded-full animate-spin" />
+              <div className="w-3.5 h-3.5 border-2 border-jade border-t-transparent rounded-full animate-spin" />
             ) : (
-              <Navigation className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#087F5B]" />
+              <Navigation className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-signal-green" />
             )}
           </button>
         )}
@@ -1126,14 +1126,14 @@ export default function GreenMap({
 
       {/* Scale Bar — bottom-left, safely above bottom navigation (58px) and attribution bar */}
       <div className="absolute bottom-[76px] sm:bottom-4 left-2.5 sm:left-4 z-[1000]">
-        <div className="bg-white/90 backdrop-blur-xs px-2 py-0.5 sm:py-1 rounded-md sm:rounded-lg border border-slate-200/80 shadow-xs select-none pointer-events-none w-24 sm:w-32">
-          <div className="flex justify-between text-[8px] sm:text-[9.5px] font-bold text-slate-700 w-full px-0.5 mb-0.5">
+        <div className="bg-surface-card/90 backdrop-blur-xs px-2 py-0.5 sm:py-1 rounded-md sm:rounded-lg border border-hairline/80 shadow-xs select-none pointer-events-none w-24 sm:w-32">
+          <div className="flex justify-between text-[8px] sm:text-[9.5px] font-bold text-ink-secondary w-full px-0.5 mb-0.5">
             <span>0</span>
             <span>2.5</span>
             <span>5 km</span>
           </div>
-          <div className="h-1 sm:h-1.5 border-l-2 border-r-2 border-b-2 border-slate-700 w-full relative">
-            <div className="absolute left-1/2 top-0 bottom-0 w-0.5 bg-slate-700 -translate-x-1/2" />
+          <div className="h-1 sm:h-1.5 border-l-2 border-r-2 border-b-2 border-hairline w-full relative">
+            <div className="absolute left-1/2 top-0 bottom-0 w-0.5 bg-surface-subtle -translate-x-1/2" />
           </div>
         </div>
       </div>
@@ -1141,11 +1141,11 @@ export default function GreenMap({
 
       {/* NDVI unavailable honest state */}
       {ndviUnavailable && filters.layerVisibility.ndvi && (
-        <div className="absolute top-28 sm:top-16 left-2.5 sm:left-4 z-[1000] bg-slate-800/90 backdrop-blur-sm text-white text-[11px] px-3 py-2 rounded-xl shadow-lg flex items-center gap-2 max-w-[240px] border border-slate-700">
+        <div className="absolute top-28 sm:top-16 left-2.5 sm:left-4 z-[1000] bg-surface-subtle/90 backdrop-blur-sm text-ink text-[11px] px-3 py-2 rounded-xl shadow-lg flex items-center gap-2 max-w-[240px] border border-hairline">
           <span className="text-base leading-none">🛰️</span>
           <div>
             <div className="font-bold leading-tight">Satellite NDVI</div>
-            <div className="text-slate-300 font-medium leading-tight mt-0.5">
+            <div className="text-ink-secondary font-medium leading-tight mt-0.5">
               Real tiles loading — enable NDVI in layers panel once ready
             </div>
           </div>
@@ -1154,7 +1154,7 @@ export default function GreenMap({
 
       {/* Hex grid zoom hint — only show when grid is ON but zoom too low */}
       {filters.layerVisibility.hexGrid && zoomLevel < 13 && (
-        <div className="absolute bottom-28 sm:bottom-20 left-3 sm:left-4 z-[1000] bg-white/90 backdrop-blur-sm text-slate-600 text-[10.5px] px-2.5 py-1.5 rounded-lg shadow border border-slate-200 flex items-center gap-1.5 select-none pointer-events-none">
+        <div className="absolute bottom-28 sm:bottom-20 left-3 sm:left-4 z-[1000] bg-surface-card/90 backdrop-blur-sm text-ink-secondary text-[10.5px] px-2.5 py-1.5 rounded-lg shadow border border-hairline flex items-center gap-1.5 select-none pointer-events-none">
           <span>⬡</span>
           <span>Zoom in (≥13) to see 100m hex grid</span>
         </div>

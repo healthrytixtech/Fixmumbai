@@ -142,7 +142,7 @@ export default function AirQualityPhotoModal({
     let yPos = height - bannerHeight + baseFontSize * 1.35;
 
     // Line 1: Location & Coordinates
-    ctx.fillStyle = '#F8FAFC';
+    ctx.fillStyle = '#F7F9FB';
     ctx.fillText(`📍 ${locationName} (${lat.toFixed(4)}°, ${lon.toFixed(4)}°)`, padLeft, yPos);
 
     // Line 2: AQI Telemetry
@@ -232,8 +232,8 @@ export default function AirQualityPhotoModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-150">
-      <div className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[92vh]">
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-surface-subtle/80 backdrop-blur-sm animate-in fade-in duration-150">
+      <div className="relative w-full max-w-lg bg-surface-card rounded-3xl shadow-2xl border border-hairline overflow-hidden flex flex-col max-h-[92vh]">
         {/* Hidden mobile camera capture input */}
         <input
           type="file"
@@ -245,16 +245,16 @@ export default function AirQualityPhotoModal({
         />
 
         {/* Modal Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/80">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-hairline bg-surface-subtle/80">
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-xl bg-red-100 text-red-600">
               <Camera className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-extrabold text-slate-900 leading-tight">
+              <h3 className="text-base font-extrabold text-ink leading-tight">
                 Take Air Quality Photo
               </h3>
-              <p className="text-xs text-slate-500 font-medium truncate max-w-[240px] sm:max-w-xs">
+              <p className="text-xs text-ink-muted font-medium truncate max-w-[240px] sm:max-w-xs">
                 {locationName} • {aqiValue !== null ? `AQI ${aqiValue}` : category}
               </p>
             </div>
@@ -262,7 +262,7 @@ export default function AirQualityPhotoModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 rounded-full transition"
+            className="p-1.5 text-ink-muted hover:text-ink-secondary hover:bg-hairline/60 rounded-full transition"
           >
             <X className="w-5 h-5" />
           </button>
@@ -271,12 +271,12 @@ export default function AirQualityPhotoModal({
         {/* Modal Body / Camera Viewfinder */}
         <div className="p-6 space-y-4 overflow-y-auto">
           {/* Real-time Environment Context Pill */}
-          <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200/80 flex items-center justify-between text-xs font-mono">
-            <div className="flex items-center gap-2 text-slate-700">
+          <div className="p-3 bg-surface-subtle rounded-2xl border border-hairline/80 flex items-center justify-between text-xs font-mono">
+            <div className="flex items-center gap-2 text-ink-secondary">
               <MapPin className="w-4 h-4 text-red-500 shrink-0" />
               <span className="font-bold truncate max-w-[190px] sm:max-w-xs">{locationName}</span>
             </div>
-            <div className="flex items-center gap-1.5 font-bold text-slate-900 shrink-0">
+            <div className="flex items-center gap-1.5 font-bold text-ink shrink-0">
               <Wind className="w-3.5 h-3.5 text-blue-500" />
               <span>{aqiValue !== null ? `AQI ${aqiValue}` : category}</span>
             </div>
@@ -290,7 +290,7 @@ export default function AirQualityPhotoModal({
           )}
 
           {/* Viewfinder / Preview Container */}
-          <div className="relative w-full aspect-[4/3] bg-slate-950 rounded-2xl overflow-hidden border border-slate-800 flex items-center justify-center shadow-inner">
+          <div className="relative w-full aspect-[4/3] bg-surface-subtle rounded-2xl overflow-hidden border border-hairline flex items-center justify-center shadow-inner">
             {isCameraActive ? (
               <>
                 <video
@@ -301,7 +301,7 @@ export default function AirQualityPhotoModal({
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute top-3 left-3 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-mono text-white flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
+                  <span className="w-2 h-2 rounded-full bg-jade-500 animate-ping" />
                   LIVE CAMERA
                 </div>
                 <div className="absolute bottom-4 inset-x-0 flex items-center justify-center gap-3">
@@ -324,18 +324,18 @@ export default function AirQualityPhotoModal({
             ) : photoUrl ? (
               <div className="relative w-full h-full">
                 <img src={photoUrl} alt="Captured Air Quality" className="w-full h-full object-cover" />
-                <div className="absolute top-3 right-3 bg-emerald-600 text-white px-2.5 py-1 rounded-full text-[10px] font-bold flex items-center gap-1 shadow-md">
+                <div className="absolute top-3 right-3 bg-jade-700 text-white px-2.5 py-1 rounded-full text-[10px] font-bold flex items-center gap-1 shadow-md">
                   <CheckCircle2 className="w-3 h-3" /> Watermarked
                 </div>
               </div>
             ) : (
               <div className="text-center p-6 space-y-3">
-                <div className="w-14 h-14 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 mx-auto">
+                <div className="w-14 h-14 rounded-full bg-surface-card border border-hairline flex items-center justify-center text-ink-muted mx-auto">
                   <Camera className="w-7 h-7" />
                 </div>
                 <div className="space-y-1">
-                  <div className="text-sm font-bold text-slate-200">No Photo Captured</div>
-                  <div className="text-xs text-slate-500 max-w-xs mx-auto">
+                  <div className="text-sm font-bold text-ink-secondary">No Photo Captured</div>
+                  <div className="text-xs text-ink-muted max-w-xs mx-auto">
                     Click below to open your camera and capture live air quality & smoke/smog evidence.
                   </div>
                 </div>
@@ -349,14 +349,14 @@ export default function AirQualityPhotoModal({
               <button
                 type="button"
                 onClick={startCamera}
-                className="w-full py-3 px-4 bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold rounded-2xl transition flex items-center justify-center gap-2 shadow-sm"
+                className="w-full py-3 px-4 bg-surface-card hover:bg-surface-subtle text-ink text-xs font-extrabold rounded-2xl transition flex items-center justify-center gap-2 shadow-sm"
               >
                 <Camera className="w-4 h-4" /> OPEN LIVE CAMERA
               </button>
               <button
                 type="button"
                 onClick={() => cameraInputRef.current?.click()}
-                className="w-full py-3 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold rounded-2xl transition flex items-center justify-center gap-2"
+                className="w-full py-3 px-4 bg-surface-subtle hover:bg-hairline text-ink-secondary text-xs font-extrabold rounded-2xl transition flex items-center justify-center gap-2"
               >
                 <Upload className="w-4 h-4" /> UPLOAD OR NATIVE
               </button>
@@ -370,14 +370,14 @@ export default function AirQualityPhotoModal({
                 <button
                   type="button"
                   onClick={startCamera}
-                  className="py-2.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold rounded-xl transition flex items-center justify-center gap-1.5"
+                  className="py-2.5 px-3 bg-surface-subtle hover:bg-hairline text-ink-secondary text-xs font-extrabold rounded-xl transition flex items-center justify-center gap-1.5"
                 >
                   <RefreshCw className="w-3.5 h-3.5" /> Retake
                 </button>
                 <button
                   type="button"
                   onClick={downloadPhoto}
-                  className="py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold rounded-xl transition flex items-center justify-center gap-1.5 shadow-sm"
+                  className="py-2.5 px-3 bg-jade-700 hover:bg-jade-800 text-white text-xs font-extrabold rounded-xl transition flex items-center justify-center gap-1.5 shadow-sm"
                 >
                   <Download className="w-3.5 h-3.5" /> Save Photo
                 </button>
@@ -385,7 +385,7 @@ export default function AirQualityPhotoModal({
 
               <Link
                 href="/report"
-                className="w-full py-3 px-4 bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold rounded-2xl transition flex items-center justify-center gap-2 shadow-md text-center"
+                className="w-full py-3 px-4 bg-surface-card hover:bg-surface-subtle text-ink text-xs font-extrabold rounded-2xl transition flex items-center justify-center gap-2 shadow-md text-center"
               >
                 <span>File Civic Pollution Report with Photo</span>
                 <ArrowRight className="w-4 h-4 text-red-400" />

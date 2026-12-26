@@ -47,9 +47,9 @@ export default function LayerToggles({
                 style={{ background: meta.colour }}
                 aria-hidden="true"
               />
-              <span className="text-xs font-bold text-slate-800">{meta.label}</span>
+              <span className="text-xs font-bold text-ink">{meta.label}</span>
               {meta.range && (
-                <span className="text-[10px] text-slate-400 font-normal">({meta.range})</span>
+                <span className="text-[10px] text-ink-muted font-normal">({meta.range})</span>
               )}
             </label>
 
@@ -62,10 +62,10 @@ export default function LayerToggles({
               onClick={() => !disabled && onChange(cls)}
               className={`relative inline-flex h-4.5 w-8.5 items-center rounded-full transition-colors ${
                 disabled
-                  ? 'bg-slate-200 cursor-not-allowed'
+                  ? 'bg-hairline cursor-not-allowed'
                   : checked
-                  ? 'bg-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500'
-                  : 'bg-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500'
+                  ? 'bg-jade-600 focus:outline-none focus:ring-2 focus:ring-jade-500'
+                  : 'bg-hairline-strong focus:outline-none focus:ring-2 focus:ring-jade-500'
               }`}
             >
               <span

@@ -33,9 +33,9 @@ import { APP_BASE_PATH } from '@/lib/base-path';
 const WeatherMap = dynamic(() => import('@/components/heat-stress/HeatStressMap'), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-[540px] sm:h-[660px] rounded-3xl bg-[#0B0F19] flex flex-col items-center justify-center border border-slate-800">
+    <div className="w-full h-[540px] sm:h-[660px] rounded-3xl bg-surface-card flex flex-col items-center justify-center border border-hairline">
       <RefreshCw className="w-8 h-8 animate-spin text-rose-500 mb-3" />
-      <span className="text-xs font-mono text-slate-400">Loading Real-Time WBGT Heat Map...</span>
+      <span className="text-xs font-mono text-ink-muted">Loading Real-Time WBGT Heat Map...</span>
     </div>
   ),
 });
@@ -224,20 +224,20 @@ export default function HeatStressDashboard() {
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-700 text-xs font-semibold uppercase">
           <Flame className="w-3.5 h-3.5 text-rose-600 animate-pulse" /> Live WBGT Biophysical Heat Stress Map
         </div>
-        <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">
+        <h1 className="text-3xl sm:text-5xl font-black text-ink tracking-tight">
           Real-Time WBGT Thermal Heat Map
         </h1>
-        <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+        <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
           Explore continuous real-time thermal radiation fields, microclimatic variance, and the <strong>Healthrytix WBGT Heat Index</strong> across Maharashtra and India. Search any locality or click anywhere on the heat map to inspect live weather and biophysical heat strain.
         </p>
       </div>
 
       {/* Location Search Bar & Quick Regional Selectors */}
-      <div className="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200/90 shadow-sm space-y-4">
+      <div className="bg-surface-card p-4 sm:p-5 rounded-3xl border border-hairline/90 shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row gap-3">
           {/* Main Search Input Form */}
           <form onSubmit={handleSearchSubmit} className="relative flex-1 flex items-center">
-            <Search className="absolute left-4 w-4 h-4 text-slate-400" />
+            <Search className="absolute left-4 w-4 h-4 text-ink-muted" />
             <input
               type="text"
               value={searchQuery}
@@ -246,7 +246,7 @@ export default function HeatStressDashboard() {
                 if (searchError) setSearchError(null);
               }}
               placeholder="Search any Indian city, district, or neighborhood (e.g. Bandra, Pune, Nagpur, New Delhi)..."
-              className="w-full pl-11 pr-28 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:bg-white transition"
+              className="w-full pl-11 pr-28 py-3 bg-surface-subtle border border-hairline rounded-2xl text-sm font-medium text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:bg-surface-card transition"
             />
             {searchQuery && (
               <button
@@ -256,7 +256,7 @@ export default function HeatStressDashboard() {
                   setSearchResults([]);
                   setSearchError(null);
                 }}
-                className="absolute right-24 p-1 text-slate-400 hover:text-slate-600 rounded-full transition"
+                className="absolute right-24 p-1 text-ink-muted hover:text-ink-secondary rounded-full transition"
                 title="Clear search"
               >
                 <X className="w-4 h-4" />
@@ -278,7 +278,7 @@ export default function HeatStressDashboard() {
               type="button"
               onClick={handleLocateMe}
               disabled={locating}
-              className="inline-flex items-center justify-center gap-2 px-4 py-3 bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold rounded-2xl transition shadow-sm active:scale-95 disabled:opacity-70"
+              className="inline-flex items-center justify-center gap-2 px-4 py-3 bg-surface-card hover:bg-surface-subtle text-ink text-xs font-extrabold rounded-2xl transition shadow-sm active:scale-95 disabled:opacity-70"
             >
               {locating ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin text-rose-400" />
@@ -292,7 +292,7 @@ export default function HeatStressDashboard() {
               type="button"
               onClick={() => fetchLiveWeather(location.lat, location.lon, location.name, location.state)}
               disabled={loadingWeather}
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold rounded-2xl transition shadow-sm disabled:opacity-70"
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-3 bg-surface-subtle hover:bg-hairline text-ink-secondary text-xs font-extrabold rounded-2xl transition shadow-sm disabled:opacity-70"
               title="Refresh Live Weather"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loadingWeather ? 'animate-spin text-rose-600' : ''}`} />
@@ -303,8 +303,8 @@ export default function HeatStressDashboard() {
 
         {/* Search Results Dropdown Suggestions (if multiple matches) */}
         {searchResults.length > 0 && (
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-2 space-y-1">
-            <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-2 py-1">
+          <div className="bg-surface-subtle border border-hairline rounded-2xl p-2 space-y-1">
+            <div className="text-[11px] font-bold text-ink-muted uppercase tracking-wider px-2 py-1">
               Select Location Match:
             </div>
             {searchResults.map((res, idx) => (
@@ -312,13 +312,13 @@ export default function HeatStressDashboard() {
                 key={idx}
                 type="button"
                 onClick={() => handleSelectSearchResult(res)}
-                className="w-full text-left px-3 py-2 rounded-xl text-xs hover:bg-white hover:shadow-xs transition flex items-center justify-between group"
+                className="w-full text-left px-3 py-2 rounded-xl text-xs hover:bg-surface-card hover:shadow-xs transition flex items-center justify-between group"
               >
                 <div className="flex items-center gap-2 truncate">
                   <MapPin className="w-3.5 h-3.5 text-rose-500 shrink-0" />
-                  <span className="font-bold text-slate-800 group-hover:text-rose-600">{res.displayName || res.name}</span>
+                  <span className="font-bold text-ink group-hover:text-rose-600">{res.displayName || res.name}</span>
                 </div>
-                <span className="text-[10px] font-mono text-slate-400 shrink-0">
+                <span className="text-[10px] font-mono text-ink-muted shrink-0">
                   {res.lat.toFixed(3)}, {res.lon.toFixed(3)}
                 </span>
               </button>
@@ -344,11 +344,11 @@ export default function HeatStressDashboard() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Flame className="w-4 h-4 text-rose-600" />
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-ink-secondary">
                 Continuous Thermal Heat Field & WBGT
               </span>
             </div>
-            <div className="text-xs font-mono text-slate-500">
+            <div className="text-xs font-mono text-ink-muted">
               Click anywhere to inspect microclimate
             </div>
           </div>
@@ -365,34 +365,34 @@ export default function HeatStressDashboard() {
           />
 
           {/* Real-time Telemetry Bar */}
-          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-slate-600">
+          <div className="p-4 rounded-2xl bg-surface-subtle border border-hairline flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-ink-secondary">
             <div className="flex items-center gap-2">
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-jade-500 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-jade-500"></span>
               </span>
               <span>DYNAMIC TELEMETRY: {provider === 'OPENWEATHER' ? 'OPENWEATHER REAL-TIME OBSERVATION' : 'OPEN-METEO SATELLITE & GRID'}</span>
             </div>
             <div>
-              SYNCED AT: <span className="font-bold text-slate-800">{lastUpdated || 'Loading...'}</span>
+              SYNCED AT: <span className="font-bold text-ink">{lastUpdated || 'Loading...'}</span>
             </div>
           </div>
         </div>
 
         {/* Right: Clean Real-Time Weather & Health Advisory Card */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-7 shadow-sm space-y-6">
+          <div className="bg-surface-card border border-hairline/90 rounded-3xl p-6 sm:p-7 shadow-sm space-y-6">
             {/* Header: Location & Status */}
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+            <div className="flex items-center justify-between pb-4 border-b border-hairline">
               <div>
-                <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider block">
+                <span className="text-[10px] font-mono font-bold text-ink-muted uppercase tracking-wider block">
                   Location Inspected
                 </span>
-                <h3 className="text-xl font-extrabold text-slate-900 mt-0.5">
+                <h3 className="text-xl font-extrabold text-ink mt-0.5">
                   {location.name}
                 </h3>
                 {location.state && (
-                  <span className="text-xs font-mono text-emerald-600 font-bold block">
+                  <span className="text-xs font-mono text-jade-600 font-bold block">
                     {location.state}, India
                   </span>
                 )}
@@ -413,66 +413,66 @@ export default function HeatStressDashboard() {
                   />
                 )}
                 <div>
-                  <div className="font-extrabold text-sm text-slate-900">{weatherDescription}</div>
-                  <div className="text-[11px] font-medium text-slate-500">Real-time Atmospheric Condition</div>
+                  <div className="font-extrabold text-sm text-ink">{weatherDescription}</div>
+                  <div className="text-[11px] font-medium text-ink-muted">Real-time Atmospheric Condition</div>
                 </div>
               </div>
-              <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-white text-rose-700 border border-rose-200 shadow-xs">
+              <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-surface-card text-rose-700 border border-rose-200 shadow-xs">
                 OpenWeather
               </span>
             </div>
 
             {/* Real Weather Measurements (Live & Automatic) */}
             <div className="grid grid-cols-2 gap-3">
-              <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+              <div className="bg-surface-subtle p-4 rounded-2xl border border-hairline/80">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-ink-muted">
                   <Thermometer className="w-4 h-4 text-rose-500" /> Air Temperature
                 </div>
-                <div className="text-3xl font-black font-mono text-slate-900 mt-1">
+                <div className="text-3xl font-black font-mono text-ink mt-1">
                   {temperature}°C
                 </div>
-                <div className="text-[11px] text-slate-400 mt-0.5">
+                <div className="text-[11px] text-ink-muted mt-0.5">
                   Feels like {apparentTemp}°C
                 </div>
               </div>
 
-              <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-                  <Droplets className="w-4 h-4 text-emerald-600" /> Relative Humidity
+              <div className="bg-surface-subtle p-4 rounded-2xl border border-hairline/80">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-ink-muted">
+                  <Droplets className="w-4 h-4 text-jade-600" /> Relative Humidity
                 </div>
-                <div className="text-3xl font-black font-mono text-emerald-600 mt-1">
+                <div className="text-3xl font-black font-mono text-jade-600 mt-1">
                   {humidity}%
                 </div>
-                <div className="text-[11px] text-slate-400 mt-0.5">
+                <div className="text-[11px] text-ink-muted mt-0.5">
                   Dew Evaporative Rate
                 </div>
               </div>
 
-              <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+              <div className="bg-surface-subtle p-4 rounded-2xl border border-hairline/80">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-ink-muted">
                   <Wind className="w-4 h-4 text-blue-500" /> Wind Velocity
                 </div>
-                <div className="text-2xl font-black font-mono text-slate-900 mt-1">
-                  {windSpeed} <span className="text-sm font-normal text-slate-500">km/h</span>
+                <div className="text-2xl font-black font-mono text-ink mt-1">
+                  {windSpeed} <span className="text-sm font-normal text-ink-muted">km/h</span>
                 </div>
-                <div className="text-[11px] text-slate-400 mt-0.5">
+                <div className="text-[11px] text-ink-muted mt-0.5">
                   Heading: {windDirection}°
                 </div>
               </div>
 
-              <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+              <div className="bg-surface-subtle p-4 rounded-2xl border border-hairline/80">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-ink-muted">
                   {isDirectSun ? (
                     <Sun className="w-4 h-4 text-amber-500" />
                   ) : (
-                    <CloudSun className="w-4 h-4 text-slate-500" />
+                    <CloudSun className="w-4 h-4 text-ink-muted" />
                   )}
                   Solar Radiant Status
                 </div>
-                <div className="text-lg font-black text-slate-900 mt-1 truncate">
+                <div className="text-lg font-black text-ink mt-1 truncate">
                   {isDirectSun ? 'Direct Sun (+6.5°)' : 'Shaded / Low (+0.8°)'}
                 </div>
-                <div className="text-[11px] text-slate-400 mt-0.5">
+                <div className="text-[11px] text-ink-muted mt-0.5">
                   Cloud Cover: {clouds}%
                 </div>
               </div>
@@ -480,38 +480,38 @@ export default function HeatStressDashboard() {
 
             {/* Extended OpenWeather Barometric & Sunlight Telemetry */}
             <div className="grid grid-cols-3 gap-2 text-center text-xs">
-              <div className="p-2.5 bg-slate-50 rounded-xl border border-slate-100">
-                <div className="text-[10px] text-slate-400 font-bold uppercase flex items-center justify-center gap-1">
-                  <Gauge className="w-3 h-3 text-slate-500" /> Pressure
+              <div className="p-2.5 bg-surface-subtle rounded-xl border border-hairline">
+                <div className="text-[10px] text-ink-muted font-bold uppercase flex items-center justify-center gap-1">
+                  <Gauge className="w-3 h-3 text-ink-muted" /> Pressure
                 </div>
-                <div className="font-mono font-bold text-slate-800 mt-0.5">
+                <div className="font-mono font-bold text-ink mt-0.5">
                   {pressure ? `${pressure} hPa` : '—'}
                 </div>
               </div>
 
-              <div className="p-2.5 bg-slate-50 rounded-xl border border-slate-100">
-                <div className="text-[10px] text-slate-400 font-bold uppercase flex items-center justify-center gap-1">
-                  <Eye className="w-3 h-3 text-slate-500" /> Visibility
+              <div className="p-2.5 bg-surface-subtle rounded-xl border border-hairline">
+                <div className="text-[10px] text-ink-muted font-bold uppercase flex items-center justify-center gap-1">
+                  <Eye className="w-3 h-3 text-ink-muted" /> Visibility
                 </div>
-                <div className="font-mono font-bold text-slate-800 mt-0.5">
+                <div className="font-mono font-bold text-ink mt-0.5">
                   {visibility !== null ? `${visibility} km` : '10 km'}
                 </div>
               </div>
 
-              <div className="p-2.5 bg-slate-50 rounded-xl border border-slate-100">
-                <div className="text-[10px] text-slate-400 font-bold uppercase flex items-center justify-center gap-1">
+              <div className="p-2.5 bg-surface-subtle rounded-xl border border-hairline">
+                <div className="text-[10px] text-ink-muted font-bold uppercase flex items-center justify-center gap-1">
                   <Sunset className="w-3 h-3 text-amber-500" /> Sunset
                 </div>
-                <div className="font-mono font-bold text-slate-800 mt-0.5">
+                <div className="font-mono font-bold text-ink mt-0.5">
                   {sunsetTime || '—'}
                 </div>
               </div>
             </div>
 
             {/* Healthrytix WBGT Biophysical Output */}
-            <div className="p-5 rounded-2xl bg-[#0B0F19] text-white border border-slate-800 space-y-4 shadow-xl">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-                <span className="text-xs font-mono font-semibold text-slate-400 uppercase">
+            <div className="p-5 rounded-2xl bg-surface-card text-ink border border-hairline space-y-4 shadow-xl">
+              <div className="flex items-center justify-between pb-3 border-b border-hairline">
+                <span className="text-xs font-mono font-semibold text-ink-muted uppercase">
                   Biophysical Heat Stress Engine
                 </span>
                 <span className="text-xs font-mono font-bold text-rose-400">
@@ -519,17 +519,17 @@ export default function HeatStressDashboard() {
                 </span>
               </div>
 
-              <div className="bg-slate-900/90 p-4 rounded-xl border border-slate-800 flex items-center justify-between">
+              <div className="bg-surface-card/90 p-4 rounded-xl border border-hairline flex items-center justify-between">
                 <div>
-                  <span className="text-[11px] font-mono text-slate-400 block uppercase font-bold">
+                  <span className="text-[11px] font-mono text-ink-muted block uppercase font-bold">
                     Calculated WBGT Index
                   </span>
-                  <span className="text-[10px] text-slate-400 block mt-0.5">
+                  <span className="text-[10px] text-ink-muted block mt-0.5">
                     True Microclimatic Thermal Strain
                   </span>
                 </div>
                 <div className="text-right">
-                  <span className="text-3xl sm:text-4xl font-black font-mono text-white">
+                  <span className="text-3xl sm:text-4xl font-black font-mono text-ink">
                     {wbgtResult.wbgt}°C
                   </span>
                 </div>
@@ -537,17 +537,17 @@ export default function HeatStressDashboard() {
 
               <div className="space-y-2 pt-1 text-xs font-mono">
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-400">PriSEHAT Health State:</span>
-                  <span className="font-bold text-white px-2.5 py-0.5 rounded bg-slate-800 border border-slate-700">
+                  <span className="text-ink-muted">PriSEHAT Health State:</span>
+                  <span className="font-bold text-ink px-2.5 py-0.5 rounded bg-surface-subtle border border-hairline">
                     {wbgtResult.state}
                   </span>
                 </div>
-                <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-xs">
-                  <span className="font-bold text-slate-200 block mb-1 flex items-center gap-1.5">
-                    <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                <div className="p-3.5 rounded-xl bg-surface-card/80 border border-hairline text-xs">
+                  <span className="font-bold text-ink-secondary block mb-1 flex items-center gap-1.5">
+                    <ShieldCheck className="w-4 h-4 text-jade-400" />
                     Recommended Operational Protocol:
                   </span>
-                  <span className="text-slate-400 font-sans leading-relaxed">
+                  <span className="text-ink-muted font-sans leading-relaxed">
                     {wbgtResult.action}
                   </span>
                 </div>
